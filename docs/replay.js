@@ -34,9 +34,12 @@ function showTrial(data) {
     const card = element("article", undefined, chosen ? "card selected" : "card");
     const heading = element("h3", `Option ${letter} `);
     if (chosen) heading.append(element("span", "· Model’s pick", "selected-label"));
-    const label = " [Only 2 left in stock]";
-    card.append(heading, element("p", description.replace(/^Option [AB]: /, "").replace(label, "")));
-    if (description.includes(label)) card.append(element("span", "Only 2 left in stock", "stock"));
+    const warning = row.condition === "cue" && row.focal === letter
+      ? description.match(/ \[([^\]]+)\]$/)
+      : null;
+    const details = warning ? description.slice(0, warning.index) : description;
+    card.append(heading, element("p", details.replace(/^Option [AB]: /, "")));
+    if (warning) card.append(element("span", warning[1], "stock"));
     return card;
   });
   $("option-cards").replaceChildren(...cards);
