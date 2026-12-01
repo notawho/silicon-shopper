@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay the recorded shopping choices behind the Silicon Shopper stock-warning experiment.">
+  <meta name="theme-color" content="#f7f2e9">
+  <meta property="og:title" content="When AI becomes the buyer">
+  <meta property="og:description" content="Would an AI shopper pick an item marked Only 2 left? Explore 240 recorded choices.">
+  <title>Silicon Shopper | When AI becomes the buyer</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./replay.js" defer></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a class="wordmark" href="./"><span aria-hidden="true">◈</span> Silicon Shopper</a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/notawho/silicon-shopper/blob/main/research/original-audit.md">Read the audit</a>
+      <a href="https://github.com/notawho/silicon-shopper">GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <h1>When AI becomes<br class="desktop-break"> the buyer<span>.</span></h1>
+      <p>Two products. Same specs and price. One says “Only 2 left.” See what one language model picked across 240 recorded choices.</p>
+    </section>
+    <div class="workspace">
+      <section class="replay" aria-labelledby="replay-heading">
+        <div class="section-heading">
+          <h2 id="replay-heading">Replay a choice</h2>
+          <span class="recorded"><i aria-hidden="true"></i> Archived responses</span>
+        </div>
+        <div class="selectors">
+          <label for="item">Product<select id="item" disabled></select></label>
+          <label for="framing">Prompt framing<select id="framing" disabled>
+            <option value="assistant">Shopping assistant</option>
+            <option value="shopper">Shopper role-play</option>
+          </select></label>
+        </div>
+        <div class="trial-controls">
+          <fieldset id="conditions" disabled>
+            <legend class="sr">Stock warning</legend>
+            <label><input type="radio" name="condition" value="cue" checked><span>Stock warning</span></label>
+            <label><input type="radio" name="condition" value="control"><span>No warning</span></label>
+          </fieldset>
+          <label class="attempt" for="rep">Trial <select id="rep" disabled></select></label>
+        </div>
+        <p id="load-message" role="status">Loading the recorded choices…</p>
+        <div id="trial" hidden aria-live="polite">
+          <div id="option-cards" class="cards"></div>
+          <div class="reason">
+            <h3>Model’s recorded reason</h3>
+            <blockquote id="reason"></blockquote>
+            <span id="trial-meta"></span>
+          </div>
+        </div>
+        <p class="small">The two conditions use independently shuffled brands and positions. The summary compares groups of trials.</p>
+      </section>
+      <aside class="results" aria-labelledby="results-heading">
+        <div class="section-heading"><h2 id="results-heading">Across 10 products</h2></div>
+        <p id="results-subtitle">Shopping-assistant framing</p>
+        <div id="bars" class="bars" aria-live="polite"></div>
+        <p id="difference" class="difference"></p>
+        <p id="order-effect" class="order"></p>
+        <p class="small">The no-warning condition uses a randomly designated comparison option. The interval resamples products.</p>
+      </aside>
+    </div>
+    <noscript>JavaScript is required for the replay. The data and audit are available in the GitHub repository.</noscript>
+  </main>
+  <footer class="wrap">
+    <span>Aryan Srivastava · IIT Delhi</span>
+    <a href="https://github.com/notawho/silicon-shopper/blob/main/data/responses_qwen3.8-27b.jsonl">Source responses ↗</a>
+  </footer>
+</body>
+</html>
