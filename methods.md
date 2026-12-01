@@ -2,6 +2,10 @@
 
 Aryan Srivastava, IIT Delhi
 
+This file records the original methods. The [reproducibility audit](research/original-audit.md)
+checks archived retry counts, corrects the anchoring intervals and documents the scarcity
+comparison and position sensitivity.
+
 ## Question
 When LLMs pick products, either buying for a user or role-playing a shopper, do they show the
 decoy effect, anchoring, scarcity and social proof the way people do?

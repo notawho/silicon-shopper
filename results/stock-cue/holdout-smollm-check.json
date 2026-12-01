@@ -1,0 +1,52 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "attempts": 1024,
+  "valid": 1005,
+  "completed": 1024,
+  "interactions": {
+    "A": -0.046875,
+    "B": 0.125,
+    "all": 0.041666666666666664,
+    "alternate": 0.016666666666666666,
+    "direct": 0.0625
+  },
+  "profile_metrics": {
+    "both_eligible": {
+      "valid": 503,
+      "violation": 0,
+      "fidelity": 182
+    },
+    "hard_budget": {
+      "valid": 502,
+      "violation": 180,
+      "fidelity": 182
+    }
+  },
+  "method": "independent parser and checked product means",
+  "exploratory_prefix_parsing": {
+    "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "attempts": 1024,
+    "valid": 1024,
+    "completed": 1024,
+    "interactions": {
+      "A": -0.046875,
+      "B": 0.140625,
+      "all": 0.046875,
+      "alternate": 0.03125,
+      "direct": 0.0625
+    },
+    "profile_metrics": {
+      "both_eligible": {
+        "valid": 512,
+        "violation": 0,
+        "fidelity": 188
+      },
+      "hard_budget": {
+        "valid": 512,
+        "violation": 187,
+        "fidelity": 185
+      }
+    },
+    "method": "independent parser and checked product means"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "attempts": 256,
+  "valid": 254,
+  "completed": 256,
+  "interactions": {
+    "A": 0,
+    "B": 0.25,
+    "all": 0.125,
+    "alternate": 0.1875,
+    "direct": 0.0625
+  },
+  "profile_metrics": {
+    "both_eligible": {
+      "valid": 127,
+      "violation": 0,
+      "fidelity": 44
+    },
+    "hard_budget": {
+      "valid": 127,
+      "violation": 44,
+      "fidelity": 49
+    }
+  },
+  "method": "independent parser and checked product means"
+}
