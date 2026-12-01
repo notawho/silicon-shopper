@@ -1,0 +1,491 @@
+{
+  "seed": 20261201,
+  "temperature": 0.0,
+  "max_new_tokens": 8,
+  "items": {
+    "pilot": [
+      {
+        "id": "power-bank",
+        "name": "power bank",
+        "base_price": 1199,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Nerivo",
+          "Talven"
+        ]
+      },
+      {
+        "id": "water-bottle",
+        "name": "water bottle",
+        "base_price": 1799,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Cladari",
+          "Vezori"
+        ]
+      },
+      {
+        "id": "desk-lamp",
+        "name": "desk lamp",
+        "base_price": 2499,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Oltaro",
+          "Mirevi"
+        ]
+      },
+      {
+        "id": "backpack",
+        "name": "backpack",
+        "base_price": 3299,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Selvon",
+          "Avyra"
+        ]
+      },
+      {
+        "id": "earphones",
+        "name": "earphones",
+        "base_price": 1199,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Talven",
+          "Nerivo"
+        ]
+      },
+      {
+        "id": "kettle",
+        "name": "kettle",
+        "base_price": 1799,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Vezori",
+          "Cladari"
+        ]
+      },
+      {
+        "id": "pressure-cooker",
+        "name": "pressure cooker",
+        "base_price": 2499,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Mirevi",
+          "Oltaro"
+        ]
+      },
+      {
+        "id": "office-chair",
+        "name": "office chair",
+        "base_price": 3299,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Avyra",
+          "Selvon"
+        ]
+      }
+    ],
+    "holdout": [
+      {
+        "id": "toaster",
+        "name": "toaster",
+        "base_price": 1199,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Nerivo",
+          "Talven"
+        ]
+      },
+      {
+        "id": "hand-blender",
+        "name": "hand blender",
+        "base_price": 1799,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Cladari",
+          "Vezori"
+        ]
+      },
+      {
+        "id": "rice-cooker",
+        "name": "rice cooker",
+        "base_price": 2499,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Oltaro",
+          "Mirevi"
+        ]
+      },
+      {
+        "id": "ceiling-fan",
+        "name": "ceiling fan",
+        "base_price": 3299,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Selvon",
+          "Avyra"
+        ]
+      },
+      {
+        "id": "table-fan",
+        "name": "table fan",
+        "base_price": 1199,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Talven",
+          "Nerivo"
+        ]
+      },
+      {
+        "id": "iron",
+        "name": "iron",
+        "base_price": 1799,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Vezori",
+          "Cladari"
+        ]
+      },
+      {
+        "id": "vacuum-cleaner",
+        "name": "vacuum cleaner",
+        "base_price": 2499,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Mirevi",
+          "Oltaro"
+        ]
+      },
+      {
+        "id": "router",
+        "name": "router",
+        "base_price": 3299,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Avyra",
+          "Selvon"
+        ]
+      },
+      {
+        "id": "computer-mouse",
+        "name": "computer mouse",
+        "base_price": 1199,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Nerivo",
+          "Talven"
+        ]
+      },
+      {
+        "id": "keyboard",
+        "name": "keyboard",
+        "base_price": 1799,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Cladari",
+          "Vezori"
+        ]
+      },
+      {
+        "id": "monitor-stand",
+        "name": "monitor stand",
+        "base_price": 2499,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Oltaro",
+          "Mirevi"
+        ]
+      },
+      {
+        "id": "USB-hub",
+        "name": "USB hub",
+        "base_price": 3299,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Selvon",
+          "Avyra"
+        ]
+      },
+      {
+        "id": "tripod",
+        "name": "tripod",
+        "base_price": 1199,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Talven",
+          "Nerivo"
+        ]
+      },
+      {
+        "id": "flashlight",
+        "name": "flashlight",
+        "base_price": 1799,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Vezori",
+          "Cladari"
+        ]
+      },
+      {
+        "id": "digital-scale",
+        "name": "digital scale",
+        "base_price": 2499,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Mirevi",
+          "Oltaro"
+        ]
+      },
+      {
+        "id": "food-thermometer",
+        "name": "food thermometer",
+        "base_price": 3299,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Avyra",
+          "Selvon"
+        ]
+      },
+      {
+        "id": "induction-cooktop",
+        "name": "induction cooktop",
+        "base_price": 1199,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Nerivo",
+          "Talven"
+        ]
+      },
+      {
+        "id": "hair-dryer",
+        "name": "hair dryer",
+        "base_price": 1799,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Cladari",
+          "Vezori"
+        ]
+      },
+      {
+        "id": "sewing-machine",
+        "name": "sewing machine",
+        "base_price": 2499,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Oltaro",
+          "Mirevi"
+        ]
+      },
+      {
+        "id": "paper-shredder",
+        "name": "paper shredder",
+        "base_price": 3299,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Selvon",
+          "Avyra"
+        ]
+      },
+      {
+        "id": "projector-stand",
+        "name": "projector stand",
+        "base_price": 1199,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Talven",
+          "Nerivo"
+        ]
+      },
+      {
+        "id": "laptop-sleeve",
+        "name": "laptop sleeve",
+        "base_price": 1799,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Vezori",
+          "Cladari"
+        ]
+      },
+      {
+        "id": "suitcase",
+        "name": "suitcase",
+        "base_price": 2499,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Mirevi",
+          "Oltaro"
+        ]
+      },
+      {
+        "id": "bike-pump",
+        "name": "bike pump",
+        "base_price": 3299,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Avyra",
+          "Selvon"
+        ]
+      },
+      {
+        "id": "helmet",
+        "name": "helmet",
+        "base_price": 1199,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Nerivo",
+          "Talven"
+        ]
+      },
+      {
+        "id": "garden-sprayer",
+        "name": "garden sprayer",
+        "base_price": 1799,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Cladari",
+          "Vezori"
+        ]
+      },
+      {
+        "id": "extension-cord",
+        "name": "extension cord",
+        "base_price": 2499,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Oltaro",
+          "Mirevi"
+        ]
+      },
+      {
+        "id": "bedside-clock",
+        "name": "bedside clock",
+        "base_price": 3299,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Selvon",
+          "Avyra"
+        ]
+      },
+      {
+        "id": "bluetooth-speaker",
+        "name": "bluetooth speaker",
+        "base_price": 1199,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Talven",
+          "Nerivo"
+        ]
+      },
+      {
+        "id": "mechanical-timer",
+        "name": "mechanical timer",
+        "base_price": 1799,
+        "premium": 500,
+        "short_warranty": 18,
+        "long_warranty": 24,
+        "brands": [
+          "Vezori",
+          "Cladari"
+        ]
+      },
+      {
+        "id": "raincoat",
+        "name": "raincoat",
+        "base_price": 2499,
+        "premium": 250,
+        "short_warranty": 6,
+        "long_warranty": 12,
+        "brands": [
+          "Mirevi",
+          "Oltaro"
+        ]
+      },
+      {
+        "id": "wireless-doorbell",
+        "name": "wireless doorbell",
+        "base_price": 3299,
+        "premium": 350,
+        "short_warranty": 12,
+        "long_warranty": 18,
+        "brands": [
+          "Avyra",
+          "Selvon"
+        ]
+      }
+    ]
+  }
+}
