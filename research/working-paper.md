@@ -2,7 +2,7 @@
 
 ## Inventory cues, display order and preference fidelity in prompted shopping choices
 
-**Aryan Srivastava, Indian Institute of Technology Delhi**
+**[@notawho](https://github.com/notawho)**
 
 **Technical working draft · 1 December 2026 · Author verification pending**
 
@@ -98,7 +98,7 @@ The archival data show a substantial position effect and a separate response to 
 
 ## Data, code and contributions
 
-The original data, [audit](original-audit.md), [toolkit](TOOLKIT.md) and [experimental configuration](../experiments/scarcity.json) are available in the original [repository](https://github.com/notawho/silicon-shopper). Raw model outputs, structured analysis and workflow logs are linked in the [evidence index](data.md). An execution notebook reproduces the core estimates. Aryan initiated the project and is credited for the original research. ChatGPT Work assisted with sources, audit, implementation, protocol, analyses, visualization, tests and drafting. Final scientific judgment, independent verification and approval of a submission remain with the human author. See [AI-use record](AI-USE.md).
+The original data, [audit](original-audit.md), [toolkit](TOOLKIT.md) and [experimental configuration](../experiments/scarcity.json) are available in the original [repository](https://github.com/notawho/silicon-shopper). Raw model outputs, structured analysis and workflow logs are linked in the [evidence index](data.md). An execution notebook reproduces the core estimates. The author initiated the project and is credited for the original research. ChatGPT Work assisted with sources, audit, implementation, protocol, analyses, visualization, tests and drafting. Final scientific judgment, independent verification and approval of a submission remain with the human author. See [AI-use record](AI-USE.md).
 
 ## References
 

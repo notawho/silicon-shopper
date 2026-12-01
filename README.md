@@ -55,4 +55,4 @@ For the demo, run `python -m http.server 8080 --directory docs` and open <http:/
 - [Commercial implications for shopping agents and merchants](research/commercial.md)
 - [Project status and AI-use record](PROJECT_STATUS.md) · [Citation](CITATION.cff)
 
-Aryan Srivastava, IIT Delhi
+[@notawho](https://github.com/notawho)

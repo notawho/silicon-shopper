@@ -20,5 +20,5 @@ The two new model runs used standard GitHub public CPU runners. Project spending
 
 ## Remaining work
 
-- Aryan should reproduce the evidence independently and own any revision or submission. The draft has no faculty endorsement. To pursue a broader mechanism claim, check baseline preference fidelity on stronger preregistered checkpoints and consider a neutral wording control.
+- The author should reproduce the evidence independently and own any revision or submission. The draft has no faculty endorsement. To pursue a broader mechanism claim, check baseline preference fidelity on stronger preregistered checkpoints and consider a neutral wording control.
 - The commercial opportunities need operator interviews and tests on authorized fixtures. A human-participant comparison, manuscript submission or communications campaign would be separate work.

@@ -39,4 +39,4 @@ Intervals are descriptive 95% percentile intervals from 20,000 product-cluster b
 - **Ratings.** The trial bundles more ratings with a lower average rating. It measures the choice between those two offers. Perceived estimate reliability is an alternative to a social-proof interpretation.
 - **Design.** The same generated stimulus was presented in each framing. The two framings provide paired observations of one model. The order and brands were randomized by trial, then reused across framings. Brand and order were independently randomized in labeled and unlabeled scarcity cases and were not exactly counterbalanced. Repeated generations do not represent independent consumers. The archive contains no human comparison or tool-mediated purchase.
 
-The documented reanalysis was developed with AI assistance. Before relying on it in a submission, Aryan should independently inspect the archive, rerun the audit and confirm model and retry provenance.
+The documented reanalysis was developed with AI assistance. Before relying on it in a submission, the author should independently inspect the archive, rerun the audit and confirm model and retry provenance.
