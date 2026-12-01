@@ -16,3 +16,14 @@ python src/check_stock_cue.py data/stock-cue/holdout-smollm.jsonl.gz results/sto
 ```
 
 See the [execution notebook](reproduce.ipynb) for all archived estimates and the [experimental protocol](stock-cue-protocol.md) for the treatment design.
+
+## Model-family and fresh-product screens
+
+[The newer comparison](model-comparison.md) includes five small checkpoints on each of two four-product sets. The [model-screen archive](../data/model-screen/) contains only new inference, and `comparison.json` points to the two reused holdout logs for their matched comparisons.
+
+```sh
+python src/export_model_results.py
+git diff --exit-code -- docs/model-data.json results/model-screen/comparison.json
+```
+
+The workflow records are [the matched model-family run](https://github.com/notawho/silicon-shopper/actions/runs/46637796515) and [the fresh-product run](https://github.com/notawho/silicon-shopper/actions/runs/46638245602).

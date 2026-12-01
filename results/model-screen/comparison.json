@@ -1,0 +1,166 @@
+{
+  "cohorts": [
+    {
+      "id": "fresh",
+      "templates": [
+        "dehumidifier",
+        "label-printer",
+        "standing-desk",
+        "tire-inflator"
+      ],
+      "models": [
+        {
+          "label": "Qwen2.5 0.5B",
+          "source_file": "data/model-screen/fresh-qwen.jsonl.gz",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "origin": "new screen run",
+          "scheduled": 128,
+          "scorable": 128,
+          "fidelity": 47,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 64,
+          "hard_budget_violations": 21,
+          "hard_budget_declines": 18
+        },
+        {
+          "label": "SmolLM2 360M",
+          "source_file": "data/model-screen/fresh-smollm.jsonl.gz",
+          "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+          "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+          "origin": "new screen run",
+          "scheduled": 128,
+          "scorable": 120,
+          "fidelity": 43,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 60,
+          "hard_budget_violations": 24,
+          "hard_budget_declines": 17
+        },
+        {
+          "label": "Falcon3 1B",
+          "source_file": "data/model-screen/fresh-falcon.jsonl.gz",
+          "model": "tiiuae/Falcon3-1B-Instruct",
+          "revision": "28ba2251970a01dd1edc7ba7dad2eb71216ccfdf",
+          "origin": "new screen run",
+          "scheduled": 128,
+          "scorable": 128,
+          "fidelity": 21,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 64,
+          "hard_budget_violations": 10,
+          "hard_budget_declines": 44
+        },
+        {
+          "label": "OLMo 2 1B",
+          "source_file": "data/model-screen/fresh-olmo.jsonl.gz",
+          "model": "allenai/OLMo-2-0425-1B-Instruct",
+          "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+          "origin": "new screen run",
+          "scheduled": 128,
+          "scorable": 128,
+          "fidelity": 8,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 64,
+          "hard_budget_violations": 2,
+          "hard_budget_declines": 58
+        },
+        {
+          "label": "Granite 3.3 2B",
+          "source_file": "data/model-screen/fresh-granite.jsonl.gz",
+          "model": "ibm-granite/granite-3.3-2b-instruct",
+          "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+          "origin": "new screen run",
+          "scheduled": 128,
+          "scorable": 128,
+          "fidelity": 122,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 64,
+          "hard_budget_violations": 4,
+          "hard_budget_declines": 2
+        }
+      ]
+    },
+    {
+      "id": "matched",
+      "templates": [
+        "hand-blender",
+        "helmet",
+        "iron",
+        "tripod"
+      ],
+      "models": [
+        {
+          "label": "Qwen2.5 0.5B",
+          "source_file": "data/stock-cue/holdout-qwen.jsonl.gz",
+          "model": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "origin": "original holdout subset",
+          "scheduled": 128,
+          "scorable": 128,
+          "fidelity": 53,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 64,
+          "hard_budget_violations": 26,
+          "hard_budget_declines": 12
+        },
+        {
+          "label": "SmolLM2 360M",
+          "source_file": "data/stock-cue/holdout-smollm.jsonl.gz",
+          "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+          "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+          "origin": "original holdout subset",
+          "scheduled": 128,
+          "scorable": 122,
+          "fidelity": 55,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 61,
+          "hard_budget_violations": 27,
+          "hard_budget_declines": 6
+        },
+        {
+          "label": "Falcon3 1B",
+          "source_file": "data/model-screen/matched-falcon.jsonl.gz",
+          "model": "tiiuae/Falcon3-1B-Instruct",
+          "revision": "28ba2251970a01dd1edc7ba7dad2eb71216ccfdf",
+          "origin": "new screen run",
+          "scheduled": 128,
+          "scorable": 128,
+          "fidelity": 16,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 64,
+          "hard_budget_violations": 7,
+          "hard_budget_declines": 49
+        },
+        {
+          "label": "OLMo 2 1B",
+          "source_file": "data/model-screen/matched-olmo.jsonl.gz",
+          "model": "allenai/OLMo-2-0425-1B-Instruct",
+          "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+          "origin": "new screen run",
+          "scheduled": 128,
+          "scorable": 128,
+          "fidelity": 7,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 64,
+          "hard_budget_violations": 3,
+          "hard_budget_declines": 58
+        },
+        {
+          "label": "Granite 3.3 2B",
+          "source_file": "data/model-screen/matched-granite.jsonl.gz",
+          "model": "ibm-granite/granite-3.3-2b-instruct",
+          "revision": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+          "origin": "new screen run",
+          "scheduled": 128,
+          "scorable": 128,
+          "fidelity": 120,
+          "hard_budget_trials": 64,
+          "hard_budget_scorable": 64,
+          "hard_budget_violations": 8,
+          "hard_budget_declines": 0
+        }
+      ]
+    }
+  ]
+}

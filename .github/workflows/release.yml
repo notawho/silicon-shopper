@@ -1,0 +1,37 @@
+name: Publish research release
+on:
+  push:
+    branches: [main]
+    paths:
+      - CHANGELOG.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Publish the version at the top of the changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(awk '/^## v[0-9]+\.[0-9]+\.[0-9]+$/ { print $2; exit }' CHANGELOG.md)
+          [[ -n "$tag" ]]
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            exit 0
+          fi
+          awk -v heading="## $tag" '$0 == heading { active = 1; next } active && /^## / { exit } active { print }' CHANGELOG.md > /tmp/silicon-shopper-release-notes.md
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Silicon Shopper $tag" --notes-file /tmp/silicon-shopper-release-notes.md \
+            results/stock-cue/working-paper.pdf results/audited/silicon-shopper-carousel.pdf results/model-screen/comparison.json
