@@ -36,7 +36,7 @@ img { display: block; max-width: 100%; }
 .top nav a:hover, footer > a:hover { text-decoration: underline; }
 .exhibit, .comparison, .research { scroll-margin-top: 16px; }
 .intro { display: grid; grid-template-columns: 1.7fr 1fr; align-items: end; gap: 2rem; margin: clamp(1.6rem, 4vw, 3.9rem) 0 clamp(1.35rem, 3vw, 2.8rem); }
-.intro h1 { margin: 0; font: 500 clamp(3.3rem, 9vw, 8.2rem)/.78 var(--serif); letter-spacing: -.086em; }
+.intro h1 { margin: 0; font: 500 clamp(3.3rem, 9vw, 8.2rem)/.78 var(--serif); letter-spacing: -.075em; }
 .intro h1 em { color: var(--blue); font-weight: inherit; }
 .intro-copy { padding-bottom: .3rem; max-width: 28rem; }
 .intro-copy p { margin: 0; font-size: clamp(1rem, 1.75vw, 1.28rem); line-height: 1.4; }
@@ -83,7 +83,7 @@ img { display: block; max-width: 100%; }
 .card[draggable="true"]:active { cursor: grabbing; }
 .card:hover, .card:focus-visible { border-color: var(--lavender); box-shadow: 0 8px #1d183f, 0 15px 33px #120f38ab; }
 .product-view { isolation: isolate; display: grid; place-items: center; height: clamp(8.25rem, 21vw, 15.8rem); position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 47%, #e7e0ff, #a29ad8 100%); width: 100%; }
-.product-view img { position: relative; width: auto; height: 86%; max-width: 79%; object-fit: contain; transform: perspective(370px) rotateY(var(--turn, 0deg)); transition: transform .22s ease-out; filter: drop-shadow(0 9px 7px #30275b4c); }
+.product-view img { position: absolute; top: 6%; left: 13%; width: 74%; height: 84%; object-fit: contain; transform: perspective(370px) rotateY(var(--turn, 0deg)); transition: transform .22s ease-out; filter: drop-shadow(0 9px 7px #30275b4c); }
 .card:hover[draggable="true"] .product-view img { transform: perspective(370px) rotateY(var(--turn, 0deg)) translateY(-5px) scale(1.055); }
 .pedestal { width: 75%; height: 28%; border-radius: 50%; position: absolute; bottom: 8%; background: #c0b9ed; border: 1px solid #ece7fb; box-shadow: 0 10px 0 #756aa9, 0 18px 20px #31255959; }
 .letter, .stock { position: absolute; z-index: 1; font: 650 .68rem/1.22 var(--mono); border-radius: 4px; padding: .34rem .45rem; }
@@ -187,6 +187,7 @@ footer { border: 0; border-top: 1px solid var(--line); }
 
 @media (max-width: 485px) {
   .top { min-height: 53px; }
+  .intro h1 br { display: initial; }
   .top nav a { font-size: .65rem; }
   .top nav a[href="#research"] { display: none; }
   .switchboard { display: grid; grid-template-columns: 1fr; gap: .55rem; }
