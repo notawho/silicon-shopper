@@ -1,7 +1,7 @@
 # Research extension: When does scarcity repel AI purchasing agents?
 
 **Status:** Proposed follow-up study; not yet run.  
-**Researcher:** Aryan Srivastava, B.S. Chemistry, IIT Delhi  
+**Researcher:** [@notawho](https://github.com/notawho)
 **Previous study:** [Silicon Shopper](../README.md) (November 2026)
 
 ## Motivation

@@ -1,6 +1,6 @@
 # Publication and feedback routes
 
-Checked on 1 December 2026. The analysis is a technical report on archived prompts and a limited multi-checkpoint benchmark. It is suitable for researcher feedback after Aryan independently verifies the data, code, claims and contributions. Suitability for a scholarly venue depends on the relevance of the result, model capabilities and the author’s substantive revisions.
+Checked on 1 December 2026. The analysis is a technical report on archived prompts and a limited multi-checkpoint benchmark. It is suitable for researcher feedback after the author independently verifies the data, code, claims and contributions. Suitability for a scholarly venue depends on the relevance of the result, model capabilities and the author’s substantive revisions.
 
 | Route | Current facts | Fit and preparation |
 |---|---|---|
@@ -12,4 +12,4 @@ Checked on 1 December 2026. The analysis is a technical report on archived promp
 
 A repository report makes the work inspectable. SSRN and arXiv distribute working papers and preprints. A conference abstract review, a preprint and peer-reviewed journal publication each have different review status.
 
-Before submission, Aryan should verify the original run provenance, independently rerun the analyses, read the core references, assess whether the tested models’ baseline accuracy supports a mechanism claim, and revise the prose and evidence statements. A faculty reader may catch issues in the sampling and estimand. The draft manuscript includes the scope of AI contributions. Research on human choices would require the appropriate ethics process and informed consent.
+Before submission, the author should verify the original run provenance, independently rerun the analyses, read the core references, assess whether the tested models’ baseline accuracy supports a mechanism claim, and revise the prose and evidence statements. A faculty reader may catch issues in the sampling and estimand. The draft manuscript includes the scope of AI contributions. Research on human choices would require the appropriate ethics process and informed consent.

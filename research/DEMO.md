@@ -26,3 +26,7 @@ The push uses GitHub’s branch-based publishing. Check the Pages run and the li
 ## Figures
 
 Download the [five-slide carousel](../results/audited/silicon-shopper-carousel.pdf) or use the separate charts for [stock warnings](../results/audited/scarcity.png), [decoy effects](../results/audited/decoy.png), [anchors](../results/audited/anchoring.png) and [ratings](../results/audited/social_proof.png). The [social preview](../results/audited/social-preview.png) is 1,200 × 630 pixels and can be uploaded as a repository social-preview image through the GitHub settings. Regenerate the charts from `results/audit.json` with `python src/plot_audit.py`.
+
+## Design references
+
+The replay asks visitors to choose before revealing the recorded answer. That interaction draws on the principle of learning by playing in [The Evolution of Trust](https://ncase.me/trust/), the linked individual trials and aggregate readout in [Seeing Theory](https://seeing-theory.brown.edu/basic-probability/index.html), and the staged disclosure in [The Pudding’s *Where in the USA is this?*](https://pudding.cool/games/where/). The checkout photography, basket mark and offer/receipt layout are original to this project. The image assets are illustrations and were generated for the replay.

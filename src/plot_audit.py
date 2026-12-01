@@ -61,7 +61,7 @@ def estimates(data, effect, title, subtitle, axis_label, limits, transform, null
 
 def render_title(size=(8.8, 5.4)):
     fig = plt.figure(figsize=size, facecolor=PAPER)
-    fig.text(.07, .86, "SILICON SHOPPER  /  ARYAN SRIVASTAVA", fontsize=12, weight="bold", color=RED)
+    fig.text(.07, .86, "SILICON SHOPPER  /  @notawho", fontsize=12, weight="bold", color=RED)
     fig.text(.07, .77, "When AI becomes\nthe buyer.", fontsize=43, va="top",
              fontfamily="DejaVu Serif", color=INK, linespacing=1.0)
     fig.text(.07, .37, "2 / 60", fontsize=40, weight="bold", color=RED)
@@ -99,7 +99,7 @@ def main():
                   "Assistant: 59/60. Role-play: 58/59. The offers differed in both star average and review count.\n" + intervals),
     ]
     with PdfPages(OUT / "silicon-shopper-carousel.pdf", metadata={
-        "Title": "When AI becomes the buyer", "Author": "Aryan Srivastava, IIT Delhi"
+        "Title": "When AI becomes the buyer", "Author": "notawho"
     }) as pdf:
         for fig in [title, *plots]:
             pdf.savefig(fig)

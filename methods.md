@@ -1,6 +1,6 @@
 # Methods - do LLM shopping agents show human choice biases?
 
-Aryan Srivastava, IIT Delhi
+[@notawho](https://github.com/notawho)
 
 This file records the original methods. The [reproducibility audit](research/original-audit.md)
 checks archived retry counts, corrects the anchoring intervals and documents the scarcity
