@@ -7,7 +7,7 @@
 | Reproduce the archive | [Audit](research/original-audit.md), [data summary](results/audit.json) and [PR 2](https://github.com/notawho/silicon-shopper/pull/2). All original stimuli, responses and figures remain available. |
 | Establish the research design | [Literature and direction matrix](research/literature.md), [pilot protocol](research/stock-cue-protocol.md) and [PR 3](https://github.com/notawho/silicon-shopper/pull/3). The selected question isolates inventory information and a dispatch guarantee under explicit preferences. |
 | Run genuine inference | 512 pilot and 2,048 holdout outputs from Qwen2.5-0.5B and SmolLM2-360M. [Holdout plan](research/holdout-plan.md), [evidence files](research/data.md), [statistical checks](research/methods-review.md) and [PR 4](https://github.com/notawho/silicon-shopper/pull/4). |
-| Ship practical tooling | [Toolkit](research/TOOLKIT.md), [notebook](research/reproduce.ipynb), [replay source and setup](research/DEMO.md), [carousel](results/audited/silicon-shopper-carousel.pdf) and [PR 5](https://github.com/notawho/silicon-shopper/pull/5). Desktop and mobile browser checks passed. |
+| Ship practical tooling | [Toolkit](research/TOOLKIT.md), [notebook](research/reproduce.ipynb), [live replay](https://notawho.github.io/silicon-shopper/), [replay source and setup](research/DEMO.md), [carousel](results/audited/silicon-shopper-carousel.pdf) and [PR 5](https://github.com/notawho/silicon-shopper/pull/5). Desktop and mobile browser checks passed. |
 | Document the research and business implications | [Working paper](research/working-paper.md), [commercial report](research/commercial.md), [publication routes](research/publication.md) and [AI-use record](research/AI-USE.md). |
 
 ## Results and decisions
@@ -20,6 +20,5 @@ The two new model runs used standard GitHub public CPU runners. Project spending
 
 ## Remaining work
 
-- GitHub Pages still needs an authenticated repository owner to enable **main /docs**. The [instructions](research/DEMO.md) cover deployment from the source already in the repository.
 - Aryan should reproduce the evidence independently and own any revision or submission. The draft has no faculty endorsement. To pursue a broader mechanism claim, check baseline preference fidelity on stronger preregistered checkpoints and consider a neutral wording control.
 - The commercial opportunities need operator interviews and tests on authorized fixtures. A human-participant comparison, manuscript submission or communications campaign would be separate work.
