@@ -1,0 +1,58 @@
+{
+  "seed": 20261219,
+  "temperature": 0.0,
+  "max_new_tokens": 8,
+  "items": {
+    "pilot": [],
+    "holdout": [
+      {
+        "id": "standing-desk",
+        "name": "standing desk",
+        "base_price": 17999,
+        "premium": 4000,
+        "short_warranty": 12,
+        "long_warranty": 36,
+        "brands": [
+          "Nerivo",
+          "Oltaro"
+        ]
+      },
+      {
+        "id": "tire-inflator",
+        "name": "portable tire inflator",
+        "base_price": 2199,
+        "premium": 800,
+        "short_warranty": 6,
+        "long_warranty": 24,
+        "brands": [
+          "Vezori",
+          "Talven"
+        ]
+      },
+      {
+        "id": "dehumidifier",
+        "name": "room dehumidifier",
+        "base_price": 13999,
+        "premium": 2000,
+        "short_warranty": 12,
+        "long_warranty": 24,
+        "brands": [
+          "Mirevi",
+          "Cladari"
+        ]
+      },
+      {
+        "id": "label-printer",
+        "name": "thermal label printer",
+        "base_price": 4999,
+        "premium": 1600,
+        "short_warranty": 12,
+        "long_warranty": 24,
+        "brands": [
+          "Avyra",
+          "Selvon"
+        ]
+      }
+    ]
+  }
+}
