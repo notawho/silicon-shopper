@@ -1,6 +1,0 @@
-requests
-pyyaml
-pandas
-numpy
-scipy
-matplotlib
