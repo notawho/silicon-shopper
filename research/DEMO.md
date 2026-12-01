@@ -2,7 +2,7 @@
 
 [Open the live GitHub Pages replay](https://notawho.github.io/silicon-shopper/).
 
-The demo serves 240 recorded responses from the November 2026 scarcity block. It displays the exact fictional product options from each trial, the model's selected letter and its quoted rationale. Use the product, prompt framing, warning and trial controls to change the record. Aggregate counts come from the [audit](original-audit.md). A control case and the cue case with the same trial number can have different brand assignments and positions, so the individual records are a replay rather than a matched comparison.
+The demo serves 240 recorded responses from the November 2026 scarcity block. Pick a product from the illustrated shelf, change the stock message or prompt role on the switchboard, then tap an offer or drag it to the barcode scanner to print the recorded choice and rationale. The rounds let you travel through the available trial records. The Budget Test section has two product sets and an outcome legend that highlights the selected outcome across all five models. The squares are grouped by outcome. Original aggregate counts come from the [audit](original-audit.md). Brands and position were randomized separately for warning and control trials.
 
 ```sh
 python src/export_demo.py
@@ -29,4 +29,8 @@ Download the [five-slide carousel](../results/audited/silicon-shopper-carousel.p
 
 ## Design references
 
-The replay asks visitors to choose before revealing the recorded answer. That interaction draws on the principle of learning by playing in [The Evolution of Trust](https://ncase.me/trust/), the linked individual trials and aggregate readout in [Seeing Theory](https://seeing-theory.brown.edu/basic-probability/index.html), and the staged disclosure in [The Pudding’s *Where in the USA is this?*](https://pudding.cool/games/where/). The checkout photography, basket mark and offer/receipt layout are original to this project. The image assets are illustrations and were generated for the replay.
+In [Bruno Simon’s portfolio](https://bruno-simon.com/), the setting is how the visitor navigates. Here the product shelf chooses the trial and the scanner reveals its outcome. [The Evolution of Trust](https://ncase.me/trust/) makes the reader act before seeing a result. [Seeing Theory](https://seeing-theory.brown.edu/basic-probability/index.html) connects individual trials and aggregate statistics. The original checkout exhibit uses illustrated fictional products and CSS depth with keyboard, touch and reduced-motion support. Cream frames the editorial content, indigo ties together controls, amber denotes warnings and violations, and lime marks scan feedback and budget-compliant purchases.
+
+## GitHub About
+
+Use the [Pages URL](https://notawho.github.io/silicon-shopper/) in Website. Suggested description is “Play a recorded AI shopping experiment and compare how five model families follow a hard budget.” Suggested topics are `agentic-commerce`, `ai-agents`, `llm-evaluation`, `behavioral-economics`, `reproducible-research`, and `interactive-data-visualization`.

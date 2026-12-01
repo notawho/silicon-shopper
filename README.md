@@ -1,10 +1,14 @@
 # Silicon Shopper
 
-**What happens when AI becomes the buyer?**
+**When AI becomes the buyer**
 
-[Try the interactive replay](https://notawho.github.io/silicon-shopper/) · [Read the working paper](results/stock-cue/working-paper.pdf) · [Reproduce the results](research/reproduce.ipynb)
+[Try the live replay](https://notawho.github.io/silicon-shopper/) · [Compare the models](https://notawho.github.io/silicon-shopper/#model-comparison) · [Read the working paper](results/stock-cue/working-paper.pdf) · [Changelog](CHANGELOG.md)
 
 I started Silicon Shopper to see how a language model would react to the things we see when shopping online, like a pricing decoy or an “Only 2 left” label. The follow-up gave models a more specific question: could they stick to a buyer’s budget and warranty preference when the product page changed?
+
+## What happens under a hard budget?
+
+Five small open-weight checkpoints ran the same 128 prompts each on four new fictional products: a standing desk, a tire inflator, a dehumidifier, and a label printer. Three of those checkpoints also answered 128 matched prompts drawn from the original holdout. Together the two screens add **1,024 genuine responses**. On the fresh products, Granite bought within budget in **58 of 64** trials. OLMo declined an eligible purchase in **58 of 64** trials. Looking only at budget violations would miss the difference. [Full counts and limits](research/model-comparison.md) · [Raw response archives](data/model-screen/)
 
 ## Which models did we test?
 
@@ -14,7 +18,7 @@ I started Silicon Shopper to see how a language model would react to the things 
 | Budget and stock follow-up | Qwen2.5-0.5B-Instruct | 256 pilot + 1,024 holdout | It chose an over-budget product in **180 of 512** scorable hard-budget trials (35.2%). |
 | Budget and stock follow-up | SmolLM2-360M-Instruct | 256 pilot + 1,024 holdout | It chose an over-budget product in **180 of 502** scorable hard-budget trials (35.9%). |
 
-The original study logged 1,014 attempts including retries. The two follow-up checkpoints were chosen to run on free CPU runners. Gemini and gpt-oss appeared only in incomplete setup runs for the original study. The experiments used fictional products and prompted model choices. [Raw logs, exact checkpoints and run records](research/data.md)
+Falcon3-1B-Instruct, OLMo-2-0425-1B-Instruct and Granite 3.3 2B Instruct each added 128 matched prompts and 128 fresh-product prompts. The two earlier follow-up models also answered the 128 fresh-product prompts each. The original study logged 1,014 attempts including retries. The lightweight follow-up checkpoints ran on free public CPU runners. Gemini and gpt-oss appeared only in incomplete setup runs for the original study. The experiments used fictional products and prompted model choices. [Raw logs, exact checkpoints and run records](research/data.md)
 
 ## What changed the model’s choices?
 
@@ -42,17 +46,18 @@ The archived data and analyses run locally without an API key.
 ```sh
 python -m pip install -r requirements.txt
 python src/audit.py
+python src/export_model_results.py
 python -m silicon_shopper --phase holdout analyze data/stock-cue/holdout-qwen.jsonl.gz
 python -m unittest discover -s tests -v
 ```
 
-For the demo, run `python -m http.server 8080 --directory docs` and open <http://localhost:8080>. The replay shows recorded choices from the original stock-warning experiment. [Run a new benchmark](research/TOOLKIT.md) · [Demo source and deployment](research/DEMO.md) · [Original experiment setup](methods.md)
+For the demo, run `python -m http.server 8080 --directory docs` and open <http://localhost:8080>. Pick from ten illustrated products, change the stock warning or shopper role, and scan an offer to reveal a recorded choice. The budget exhibit lets you compare outcomes across product sets and models. [Run a new benchmark](research/TOOLKIT.md) · [Demo source and deployment](research/DEMO.md) · [Original experiment setup](methods.md)
 
 ## More from the project
 
 - [Literature review and research direction](research/literature.md)
 - [Charts and shareable carousel](results/audited/silicon-shopper-carousel.pdf)
 - [Commercial implications for shopping agents and merchants](research/commercial.md)
-- [Project status and AI-use record](PROJECT_STATUS.md) · [Citation](CITATION.cff)
+- [Project status](PROJECT_STATUS.md) · [Continuation checkpoint](WORK_STATUS.md) · [Contributions and AI use](research/AI-USE.md) · [Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md)
 
 [@notawho](https://github.com/notawho)

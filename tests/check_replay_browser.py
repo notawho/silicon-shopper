@@ -8,7 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 def main():
     url = os.environ.get("REPLAY_URL", "http://127.0.0.1:8080")
     with sync_playwright() as api:
-        browser = api.chromium.launch()
+        browser = api.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         page = browser.new_page(viewport={"width": 1440, "height": 1040})
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
@@ -17,40 +17,60 @@ def main():
         expect(page.locator(".bar-heading strong").first).to_have_text("3%")
         expect(page.locator(".card.selected")).to_have_count(0)
         expect(page.locator(".stock")).to_have_count(1)
-        expect(page.locator("#item option")).to_have_count(10)
-        assert page.locator(".hero-visual img").evaluate("(image) => image.naturalWidth") > 0
-        assert page.locator(".top .wordmark img").evaluate("(image) => image.naturalWidth") > 0
+        expect(page.locator(".stockroom-item")).to_have_count(10)
+        assert page.locator(".product-view img").first.evaluate("(image) => image.decode().then(() => image.naturalWidth)") > 0
+        expect(page.locator("select")).to_have_count(0)
         page.screenshot(path="runs/demo-desktop.png", full_page=True)
 
-        page.locator(".card").first.click()
+        page.locator('.card[data-letter="A"]').drag_to(page.locator("#scanner-screen"))
         expect(page.locator("#receipt")).to_be_visible()
         expect(page.locator(".card.selected")).to_have_count(1)
         expect(page.locator("#verdict-detail")).to_contain_text("You picked A")
         expect(page.locator("#trial-meta")).to_contain_text("Trial ID")
-        page.locator("#next-trial").click()
-        expect(page.locator("#rep")).to_have_value("1")
+        page.get_by_role("button", name="Play next round").click()
+        expect(page.locator("#round")).to_have_text("2 / 6")
         expect(page.locator("#receipt")).to_be_hidden()
-        page.get_by_text("No warning", exact=True).click()
+        page.get_by_role("button", name="Previous round").click()
+        expect(page.locator("#round")).to_have_text("1 / 6")
+        page.get_by_role("radio", name="No warning").check()
         expect(page.locator(".stock")).to_have_count(0)
-        page.select_option("#framing", "shopper")
+        page.get_by_role("radio", name="Shop itself").check()
         expect(page.locator(".bar-heading strong").first).to_have_text("13%")
-        page.select_option("#item", index=2)
-        page.select_option("#rep", index=5)
-        page.get_by_role("button", name="Reveal AI choice").click()
-        expect(page.locator("#verdict")).to_contain_text("The model picked")
+        page.get_by_role("button", name="Coffee mugs").click()
+        expect(page.locator("#scenario")).to_have_text("ceramic coffee mug set (4)")
+        expect(page.locator('.card[data-letter="A"]')).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.locator("#receipt")).to_be_visible()
         before = page.locator("#trial-meta").inner_text()
-        page.locator("#shuffle").click()
+        page.get_by_role("button", name="Shuffle trial").click()
         expect(page.locator("#receipt")).to_be_hidden()
-        page.get_by_role("button", name="Reveal AI choice").click()
-        assert page.locator("#trial-meta").inner_text() != before or page.locator("#framing").input_value() != "shopper"
+        page.get_by_role("button", name="Just show AI’s pick").click()
+        expect(page.locator("#verdict")).to_contain_text("The model picked")
+        assert page.locator("#trial-meta").inner_text() != before
+        expect(page.locator(".model-row")).to_have_count(5)
+        expect(page.locator("#model-results .model-note")).to_contain_text("Standing desk")
+        expect(page.locator(".model-track span")).to_have_count(320)
+        page.get_by_role("button", name="Declined").click()
+        expect(page.locator(".model-track span.decline.muted")).to_have_count(0)
+        expect(page.locator(".model-track span.within.muted").first).to_be_visible()
+        page.get_by_role("button", name="Four original holdout products").click()
+        expect(page.locator("#model-results .model-note")).to_contain_text("hand blender")
+        expect(page.get_by_role("button", name="Declined")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator(".model-counts").first).to_contain_text("Unscorable")
+
+        phone = browser.new_page(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True, reduced_motion="reduce")
+        phone.on("pageerror", lambda error: errors.append(str(error)))
+        phone.goto(url)
+        expect(phone.locator("#trial")).to_be_visible()
+        assert phone.locator("body").evaluate("(el) => el.scrollWidth") == 375
+        phone.screenshot(path="runs/demo-mobile.png", full_page=True)
+        phone.locator('.card[data-letter="B"]').tap()
+        expect(phone.locator("#verdict-detail")).to_contain_text("You picked B")
         assert not errors, errors
-        page.set_viewport_size({"width": 375, "height": 812})
-        assert page.locator("body").evaluate("(el) => el.scrollWidth") == 375
-        page.screenshot(path="runs/demo-mobile.png", full_page=True)
         page.route("**/replay-data.json", lambda route: route.fulfill(status=404, body="missing"))
         page.reload()
-        expect(page.get_by_role("status")).to_contain_text("Could not load")
-        print("Replay verified on desktop and mobile, including prediction, skip, shuffle and missing data")
+        expect(page.locator("#load-message")).to_contain_text("Could not load")
+        print("Replay verified on desktop and mobile, including drag, tap, keyboard, chart filters and missing data")
 
 
 if __name__ == "__main__":

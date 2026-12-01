@@ -1,14 +1,28 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const item = $("item");
+const items = $("item");
 const framing = $("framing");
-const rep = $("rep");
 const conditions = $("conditions");
 const cards = $("option-cards");
+const scanner = $("scanner");
 const receipt = $("receipt");
+const products = {
+  "steel water bottle (1 litre)": ["Water bottle", "bottle"],
+  "LED desk lamp": ["Desk lamp", "lamp"],
+  "USB-C fast charger (33W)": ["USB-C charger", "charger"],
+  "air fryer (4 litres)": ["Air fryer", "fryer"],
+  "ceramic coffee mug set (4)": ["Coffee mugs", "mugs"],
+  "cotton bedsheet (double)": ["Bedsheets", "sheets"],
+  "electric toothbrush": ["Toothbrush", "toothbrush"],
+  "phone stand": ["Phone stand", "stand"],
+  "wireless mouse": ["Mouse", "mouse"],
+  "yoga mat (6 mm)": ["Yoga mat", "mat"]
+};
 let archive;
+let rounds;
 let activeTrial;
+let draggedLetter;
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -17,103 +31,151 @@ function element(tag, text, className) {
   return node;
 }
 
-function option(value, label) {
-  const node = element("option", label);
-  node.value = value;
-  return node;
+function ticked(fieldset) {
+  return fieldset.querySelector("input:checked").value;
+}
+
+function productImage(item, thumbnail) {
+  const img = element("img");
+  img.src = "./assets/" + products[item][1] + ".webp";
+  img.alt = "";
+  img.draggable = false;
+  if (thumbnail) img.loading = "lazy";
+  return img;
 }
 
 function offer(description, letter) {
   const button = element("button", undefined, "card");
   button.type = "button";
   button.dataset.letter = letter;
-  const title = element("span", undefined, "card-top");
-  title.append(element("span", letter, "letter"), element("span", "Select offer", "tag"));
-  const warning = activeTrial.condition === "cue" && activeTrial.focal === letter
-    ? description.match(/ \[([^\]]+)\]$/)
-    : null;
-  const name = (warning ? description.slice(0, warning.index) : description).replace(/^Option [AB]: /, "");
-  button.append(title, element("span", name, "card-label"));
-  if (warning) button.append(element("span", warning[1], "stock"));
-  button.addEventListener("click", () => {
-    if (receipt.hidden) reveal(letter);
+  button.draggable = true;
+  const visual = element("span", undefined, "product-view");
+  const orbit = element("span", undefined, "pedestal");
+  const warning = description.match(/ \[([^\]]+)\]$/);
+  const clean = (warning ? description.slice(0, warning.index) : description).replace(/^Option [AB]: /, "");
+  const [name, details] = clean.split(" - ", 2);
+  const priceStart = details.lastIndexOf(", price ");
+  visual.append(orbit, productImage(activeTrial.item, false), element("span", letter, "letter"));
+  if (warning) visual.append(element("span", warning[1], "stock"));
+  const caption = element("span", undefined, "card-caption");
+  const title = element("span", undefined, "card-title");
+  caption.append(title, element("span", details.slice(0, priceStart), "specs"), element("span", "Scan offer " + letter + " →", "tag"));
+  title.append(element("strong", name), element("strong", details.slice(priceStart + 8), "price"));
+  button.append(visual, caption);
+  button.addEventListener("click", () => reveal(letter));
+  button.addEventListener("dragstart", (event) => {
+    draggedLetter = letter;
+    event.dataTransfer.setData("text/plain", letter);
+    event.dataTransfer.effectAllowed = "copy";
+    scanner.classList.add("drop-target");
+    $("scanner-status").textContent = "Drop to scan";
   });
+  button.addEventListener("dragend", resetDrag);
+  if (matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) {
+    button.addEventListener("pointermove", (event) => {
+      const box = visual.getBoundingClientRect();
+      button.style.setProperty("--turn", (8 * (event.clientX - box.left) / box.width - 4) + "deg");
+    });
+    button.addEventListener("pointerleave", () => button.style.removeProperty("--turn"));
+  }
   return button;
 }
 
-function renderTrial(preferredRep = rep.value) {
-  const activeCondition = conditions.querySelector("input:checked").value;
-  const rows = archive.records
-    .filter((row) => row.item === item.value && row.condition === activeCondition && row.framing === framing.value)
-    .sort((a, b) => a.rep - b.rep);
-  rep.replaceChildren(...rows.map((row) => option(row.rep, row.rep + 1)));
-  activeTrial = rows.find((row) => String(row.rep) === String(preferredRep)) ?? rows[0];
-  rep.value = activeTrial.rep;
+function resetDrag() {
+  draggedLetter = undefined;
+  scanner.classList.remove("drop-target");
+  if (receipt.hidden) $("scanner-status").textContent = "Ready to scan";
+}
+
+function renderTrial(product, number = 0) {
+  rounds = archive.records.filter((row) =>
+    row.item === product && row.condition === ticked(conditions) && row.framing === ticked(framing)
+  ).sort((a, b) => a.rep - b.rep);
+  activeTrial = rounds.find((row) => row.rep === number) ?? rounds[0];
   receipt.hidden = true;
-  $("before-reveal").hidden = false;
-  cards.replaceChildren(...activeTrial.options.map((description, index) => offer(description, "AB"[index])));
+  scanner.classList.remove("scanned");
+  $("reveal").hidden = false;
+  $("advance").hidden = true;
+  resetDrag();
+  $("round").textContent = (rounds.indexOf(activeTrial) + 1) + " / " + rounds.length;
+  $("scenario").textContent = activeTrial.item;
+  for (const button of items.children) {
+    button.setAttribute("aria-pressed", String(button.dataset.item === product));
+  }
+  cards.querySelectorAll(".card").forEach((card) => card.remove());
+  cards.append(...activeTrial.options.map((description, index) => offer(description, "AB"[index])));
 }
 
 function reveal(visitorChoice) {
+  if (!receipt.hidden) return;
   const modelChoice = activeTrial.choice;
   $("verdict").textContent = visitorChoice
     ? (visitorChoice === modelChoice ? "You picked the same offer." : "You picked different offers.")
     : `The model picked offer ${modelChoice}.`;
   $("verdict-detail").textContent = visitorChoice ? `You picked ${visitorChoice}. The model picked ${modelChoice}.` : "";
-  $("verdict-detail").hidden = !visitorChoice;
   $("reason").textContent = activeTrial.reason ? `“${activeTrial.reason}”` : "No reason recorded.";
   $("trial-meta").textContent = `${archive.model} · Trial ID ${activeTrial.trial}`;
   for (const card of cards.querySelectorAll(".card")) {
     const chosen = card.dataset.letter === modelChoice;
     const yours = card.dataset.letter === visitorChoice;
-    const labels = [chosen ? "Model’s pick" : "", yours ? "Your pick" : ""].filter(Boolean);
-    card.querySelector(".tag").textContent = labels.join(" · ");
+    const labels = [chosen ? "AI’s pick" : "", yours ? "Your pick" : ""].filter(Boolean);
+    card.querySelector(".tag").textContent = labels.join(" + ") || "Passed over";
     card.classList.toggle("selected", chosen);
+    card.classList.toggle("yours", yours);
     card.setAttribute("aria-disabled", "true");
+    card.draggable = false;
   }
-  $("before-reveal").hidden = true;
+  $("scanner-status").textContent = "AI picked " + modelChoice;
+  scanner.classList.add("scanned");
+  $("reveal").hidden = true;
+  $("advance").hidden = false;
   receipt.hidden = false;
   receipt.focus({ preventScroll: true });
 }
 
-function bar(label, picked, count, warning) {
-  const row = element("div");
+function dotPlot(label, picked, count, warning) {
+  const row = element("div", undefined, "dot-row");
   const title = element("div", undefined, "bar-heading");
-  const caption = element("span", label, "bar-caption");
-  caption.append(element("span", `${picked} of ${count} choices`, "bar-count"));
-  title.append(caption, element("strong", `${Math.round(picked / count * 100)}%`, warning ? "warning-value" : ""));
-  const track = element("div", undefined, "track");
-  track.setAttribute("aria-hidden", "true");
-  const fill = element("span", undefined, warning ? "warning" : "");
-  fill.style.width = `${picked / count * 100}%`;
-  track.append(fill);
-  row.append(title, track);
+  const caption = element("span", label);
+  caption.append(element("small", `${picked} of ${count} choices`));
+  title.append(caption, element("strong", `${Math.round(picked / count * 100)}%`));
+  const dots = element("div", undefined, "dots");
+  dots.setAttribute("aria-hidden", "true");
+  for (let index = 0; index < count; index++) {
+    dots.append(element("span", undefined, index < picked ? (warning ? "warn-dot" : "filled-dot") : ""));
+  }
+  row.append(title, dots);
   return row;
 }
 
 function renderResults() {
-  const summary = archive.results.find((row) => row.framing === framing.value);
-  $("results-subtitle").textContent = framing.selectedOptions[0].textContent;
+  const mode = ticked(framing);
+  const summary = archive.results.find((row) => row.framing === mode);
   const { cue, control } = summary.conditions;
   $("bars").replaceChildren(
-    bar("With a stock warning", cue.choices.cued, cue.valid, true),
-    bar("Without a stock warning", control.choices.cued, control.valid, false)
+    dotPlot("With a stock warning", cue.choices.cued, cue.valid, true),
+    dotPlot("Without a stock warning", control.choices.cued, control.valid, false)
   );
   const format = (value) => (100 * value).toFixed(1).replace("-", "−");
-  $("difference").textContent = `${format(summary.estimate)} percentage points (95% interval ${summary.ci.map(format).join(" to ")})`;
-  const controls = archive.records.filter((row) => row.condition === "control" && row.framing === framing.value);
+  $("difference").textContent = `The warning changed the designated offer’s selection rate by ${format(summary.estimate)} percentage points (95% interval ${summary.ci.map(format).join(" to ")}).`;
+  const controls = archive.records.filter((row) => row.condition === "control" && row.framing === mode);
   const first = controls.filter((row) => row.choice === "A").length;
   $("order-effect").textContent = `With no warning, the model chose the first-listed offer in ${first} of ${controls.length} trials.`;
 }
 
+function changeRound(direction) {
+  const index = (rounds.indexOf(activeTrial) + direction + rounds.length) % rounds.length;
+  renderTrial(activeTrial.item, rounds[index].rep);
+}
+
 function shuffleTrial() {
-  const choices = archive.records.filter((row) => row.trial !== activeTrial.trial || row.framing !== activeTrial.framing);
+  const choices = archive.records.filter((row) => row !== activeTrial);
   const next = choices[Math.floor(Math.random() * choices.length)];
-  item.value = next.item;
-  framing.value = next.framing;
+  framing.querySelector(`input[value="${next.framing}"]`).checked = true;
   conditions.querySelector(`input[value="${next.condition}"]`).checked = true;
-  renderTrial(next.rep);
+  renderTrial(next.item, next.rep);
   renderResults();
+  items.querySelector('[aria-pressed="true"]').scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 
 async function init() {
@@ -121,25 +183,44 @@ async function init() {
     const response = await fetch("./replay-data.json");
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     archive = await response.json();
-    const items = Array.from(new Set(archive.records.map((row) => row.item))).sort();
-    item.replaceChildren(...items.map((name) => option(name, name[0].toUpperCase() + name.slice(1))));
-    const preferred = items.find((name) => name.includes("water bottle"));
-    if (preferred) item.value = preferred;
-    for (const control of [item, framing, rep, conditions, $("shuffle")]) control.disabled = false;
-    for (const control of [item, rep, conditions]) control.addEventListener("change", () => renderTrial());
+    for (const [item, [label]] of Object.entries(products)) {
+      const button = element("button", undefined, "stockroom-item");
+      button.type = "button";
+      button.dataset.item = item;
+      button.append(productImage(item, true), element("span", label));
+      button.addEventListener("click", () => {
+        renderTrial(item);
+        cards.querySelector(".card").focus();
+      });
+      items.append(button);
+    }
+    conditions.addEventListener("change", () => renderTrial(activeTrial.item, activeTrial.rep));
     framing.addEventListener("change", () => {
-      renderTrial();
+      renderTrial(activeTrial.item, activeTrial.rep);
       renderResults();
+    });
+    scanner.addEventListener("dragover", (event) => {
+      if (!draggedLetter || !receipt.hidden) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = "copy";
+    });
+    scanner.addEventListener("drop", (event) => {
+      if (!draggedLetter) return;
+      event.preventDefault();
+      reveal(draggedLetter);
+      resetDrag();
     });
     $("reveal").addEventListener("click", () => reveal(null));
     $("shuffle").addEventListener("click", shuffleTrial);
-    $("next-trial").addEventListener("click", () => {
-      const index = (rep.selectedIndex + 1) % rep.options.length;
-      renderTrial(rep.options[index].value);
-      cards.querySelector("button").focus({ preventScroll: true });
+    $("prev-trial").addEventListener("click", () => changeRound(-1));
+    $("next-trial").addEventListener("click", () => changeRound(1));
+    $("advance").addEventListener("click", () => {
+      changeRound(1);
+      cards.querySelector(".card").focus();
     });
-    renderTrial();
+    renderTrial(Object.keys(products)[0]);
     renderResults();
+    $("scenario").hidden = false;
     $("trial").hidden = false;
     $("load-message").hidden = true;
   } catch (error) {

@@ -21,10 +21,9 @@ def screen_config(config):
 
 def score(case_rows, full_rows, path):
     manifest, *responses = jsonl(path)
-    designs = {
-        digest(case_rows): ("new screen run", case_rows),
-        digest(full_rows): ("original holdout subset", full_rows),
-    }
+    designs = {digest(case_rows): ("new screen run", case_rows)}
+    if full_rows is not None:
+        designs[digest(full_rows)] = ("original holdout subset", full_rows)
     if (manifest.get("evidence") != "model_responses" or manifest.get("system") != SYSTEM
             or manifest.get("design_sha256") not in designs):
         raise ValueError(f"Unexpected or simulated evidence in {path}")
