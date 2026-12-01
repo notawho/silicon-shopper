@@ -26,3 +26,7 @@ Alternatively use `--provider groq --model qwen/qwen3.8-27b` with the `GROQ_API_
 - An infrastructure error is written with its exception type and stops the run. Resolve the provider issue and repeat the command. A model's unscorable answer is kept as evidence. If the process was forcibly killed, confirm no writer is active before removing its adjacent `.lock` file. Inspect the last line for truncation first.
 - The log stores prompts, raw answers, timestamps, latency, runtime versions and Git SHA. API adapters come from the original repository. No paid API is called by the default audit, tests or reference run.
 - Build a new benchmark programmatically with `silicon_shopper.design.make_trials`, evaluate with `grade` and read a model log with `silicon_shopper.analysis.analyze`. The provided example operationalizes one warranty–budget rule. Different product attributes and utility functions require a documented new design.
+
+For publication artifacts, archive completed JSONL logs with gzip and analyze the resulting
+file directly. The runner writes to plain JSONL so appends and resume checks stay reliable.
+The [evidence index](data.md) has exact commands for the published logs.

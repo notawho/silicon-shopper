@@ -29,6 +29,23 @@ jobs:
       - run: |
           python src/audit.py --output runs-audit.json
           diff -u results/audit.json runs-audit.json
+      - name: Reproduce recorded model outputs
+        run: |
+          for phase in pilot holdout; do
+            for model in qwen smollm; do
+              log="data/stock-cue/$phase-$model.jsonl.gz"
+              result="results/stock-cue/$phase-$model.json"
+              python -m silicon_shopper --phase "$phase" analyze "$log" --output runs-model.json
+              diff -u "$result" runs-model.json
+              if [[ "$phase-$model" == "holdout-smollm" ]]; then
+                options=(--recognize-option-prefix)
+              else
+                options=()
+              fi
+              python src/check_stock_cue.py "$log" "$result" "${options[@]}" > runs-check.json
+              diff -u "results/stock-cue/$phase-$model-check.json" runs-check.json
+            done
+          done
   model-pilot:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/silicon-shopper-2')
     runs-on: ubuntu-24.04

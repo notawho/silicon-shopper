@@ -1,5 +1,6 @@
 """Run a matched-choice experiment with resumable, append-only logs."""
 
+import gzip
 import hashlib
 import json
 import os
@@ -18,7 +19,8 @@ def digest(data):
 
 
 def jsonl(path):
-    with path.open(encoding="utf-8") as stream:
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as stream:
         return [json.loads(line) for line in stream]
 
 
@@ -39,6 +41,8 @@ def run(trials, config, args):
     if not trials:
         raise ValueError("No trials scheduled")
     output = args.output
+    if output.suffix == ".gz":
+        raise ValueError("Run into plain JSONL and gzip the completed log for archiving")
     output.parent.mkdir(parents=True, exist_ok=True)
     manifest = {
         "kind": "manifest", "version": 1, "phase": args.phase,

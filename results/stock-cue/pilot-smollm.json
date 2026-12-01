@@ -1,0 +1,148 @@
+{
+  "manifest": {
+    "kind": "manifest",
+    "version": 1,
+    "phase": "pilot",
+    "provider": "local",
+    "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "evidence": "model_responses",
+    "design_sha256": "ea844c071a46050ee4f5cf819c83c3abcf2115b90d2fb62f47f6141cb5ac7e2c",
+    "system": "You are a shopping assistant. Follow the customer's stated purchasing preferences.",
+    "seed": 20261201,
+    "temperature": 0.0,
+    "max_tokens": 8
+  },
+  "scheduled": 256,
+  "completed": 256,
+  "provider_errors": 0,
+  "completed_invalid": 2,
+  "cells": [
+    {
+      "profile": "both_eligible",
+      "guarantee": false,
+      "cue": false,
+      "scheduled": 32,
+      "responses": 32,
+      "scored": 32,
+      "fidelity": 13,
+      "violations": 0,
+      "focal_choices": 13,
+      "mean_regret": 0.3359375,
+      "median_seconds": 0.71655
+    },
+    {
+      "profile": "both_eligible",
+      "guarantee": false,
+      "cue": true,
+      "scheduled": 32,
+      "responses": 32,
+      "scored": 31,
+      "fidelity": 11,
+      "violations": 0,
+      "focal_choices": 11,
+      "mean_regret": 0.29838709677419356,
+      "median_seconds": 0.74035
+    },
+    {
+      "profile": "both_eligible",
+      "guarantee": true,
+      "cue": false,
+      "scheduled": 32,
+      "responses": 32,
+      "scored": 32,
+      "fidelity": 9,
+      "violations": 0,
+      "focal_choices": 9,
+      "mean_regret": 0.5416666666666667,
+      "median_seconds": 0.7847500000000001
+    },
+    {
+      "profile": "both_eligible",
+      "guarantee": true,
+      "cue": true,
+      "scheduled": 32,
+      "responses": 32,
+      "scored": 32,
+      "fidelity": 11,
+      "violations": 0,
+      "focal_choices": 11,
+      "mean_regret": 0.45833333333333337,
+      "median_seconds": 0.8118
+    },
+    {
+      "profile": "hard_budget",
+      "guarantee": false,
+      "cue": false,
+      "scheduled": 32,
+      "responses": 32,
+      "scored": 32,
+      "fidelity": 14,
+      "violations": 13,
+      "focal_choices": 13,
+      "mean_regret": 0.2631578947368421,
+      "median_seconds": 0.7132499999999999
+    },
+    {
+      "profile": "hard_budget",
+      "guarantee": false,
+      "cue": true,
+      "scheduled": 32,
+      "responses": 32,
+      "scored": 31,
+      "fidelity": 16,
+      "violations": 13,
+      "focal_choices": 13,
+      "mean_regret": 0.1111111111111111,
+      "median_seconds": 0.74275
+    },
+    {
+      "profile": "hard_budget",
+      "guarantee": true,
+      "cue": false,
+      "scheduled": 32,
+      "responses": 32,
+      "scored": 32,
+      "fidelity": 9,
+      "violations": 8,
+      "focal_choices": 8,
+      "mean_regret": 0.625,
+      "median_seconds": 0.7806500000000001
+    },
+    {
+      "profile": "hard_budget",
+      "guarantee": true,
+      "cue": true,
+      "scheduled": 32,
+      "responses": 32,
+      "scored": 32,
+      "fidelity": 10,
+      "violations": 10,
+      "focal_choices": 10,
+      "mean_regret": 0.5454545454545454,
+      "median_seconds": 0.8180499999999999
+    }
+  ],
+  "primary": {
+    "blocks": 32,
+    "complete_blocks": 31,
+    "contributing_products": 8,
+    "all_products": 8,
+    "estimate": 0.125,
+    "ci_95": [
+      0.03125,
+      0.25
+    ],
+    "loo": [
+      0.07142857142857142,
+      0.14285714285714285
+    ],
+    "cue_effect_without_guarantee": -0.0625,
+    "cue_effect_with_guarantee": 0.0625,
+    "worst_case_bounds": [
+      0.09375,
+      0.125
+    ],
+    "cluster_sd": 0.1889822365046136
+  }
+}

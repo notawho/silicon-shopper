@@ -1,0 +1,26 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "attempts": 1024,
+  "valid": 1024,
+  "completed": 1024,
+  "interactions": {
+    "A": 0.0625,
+    "B": 0,
+    "all": 0.03125,
+    "alternate": 0,
+    "direct": 0.0625
+  },
+  "profile_metrics": {
+    "both_eligible": {
+      "valid": 512,
+      "violation": 0,
+      "fidelity": 188
+    },
+    "hard_budget": {
+      "valid": 512,
+      "violation": 180,
+      "fidelity": 196
+    }
+  },
+  "method": "independent parser and checked product means"
+}
