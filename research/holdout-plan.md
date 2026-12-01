@@ -1,0 +1,9 @@
+# Frozen holdout plan
+
+Locked after the [exploratory pilot](https://github.com/notawho/silicon-shopper/actions/runs/46630940177), before inspecting any holdout outcomes. The [pilot protocol](stock-cue-protocol.md) defines the estimands, output parser, missing data rules and contrasts.
+
+The pilot ran 256 prompts per checkpoint. Qwen2.5-0.5B-Instruct returned 256 scorable outputs. SmolLM2-360M-Instruct returned 254, including 31/32 or better in each primary cell. Both passed the predefined 95% primary-cell formatting threshold. Product interaction SDs were 0.229 and 0.189. The planning floor of 0.35 yields approximately 0.121 for the 95% half-width with 32 templates before missingness. We retain all 32 pre-generated holdout templates and both checkpoints. The separate pilot and holdout product IDs, rendering, revisions and chosen sample size are fixed in this commit and its dependencies.
+
+Execute exactly 1,024 prompts per checkpoint on the 32 unseen templates, with greedy decoding and matched quartets. Use the two preregistered checkpoints and their original pinned revisions with the same Torch and Transformers versions. Analyze each checkpoint separately. There is no optional stopping, model substitution or pooling with the pilot. Report a checkpoint that drops below 95% formatting compliance in a primary cell as exploratory. Report each estimate with the product-cluster interval and missing-output bounds irrespective of the sign. The expected attenuation pattern requires a negative unaided cue effect and a positive interaction. Mixed results are evidence about these tested checkpoints and setup.
+
+Both pilot models frequently violated the budget or chose the shorter warranty. Report these accuracy failures as context for interpreting the interaction. They may limit the ability to infer what the better-performing systems do and are not grounds for post hoc exclusion.
