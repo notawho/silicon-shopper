@@ -13,20 +13,21 @@ from default_trials import DESIGN, default_cases
 from run_original_panel import ROOT, digest, parse_answer
 
 LOCKS = ROOT / "experiments/default-weight-locks.json"
+CONFIRM_DESIGN = ROOT / "experiments/default-position-confirm.json"
 CELLS = list(product((2, 5), ("first", "last"), (False, True)))
 
 
-def verify(path, key, lock):
+def verify(path, key, lock, design=DESIGN):
     open_text = gzip.open if path.suffix == ".gz" else open
     with open_text(path, "rt", encoding="utf-8") as stream:
         manifest, *raw = [json.loads(line) for line in stream]
     if any(manifest.get(k) != v for k, v in lock.items()):
         raise ValueError(f"Weight mismatch for {key}")
-    if (manifest["default_design_sha256"] != digest(DESIGN) or manifest["phase"] != "defaults"
+    if (manifest["default_design_sha256"] != digest(design) or manifest["phase"] != "defaults"
             or manifest["temperature"] != 0 or not manifest["constrained"] or manifest["token_cap"] != 16):
         raise ValueError(f"Configuration mismatch for {key}")
 
-    cases = {tid: row for tid, _, row in default_cases()}
+    cases = {tid: row for tid, _, row in default_cases(design)}
     items = sorted({row["item"] for row in cases.values()})
     array = np.full((len(items), 2, 2, 2), np.nan)
     first_choices = np.full((2, len(items), 2), np.nan)
@@ -83,23 +84,52 @@ def verify(path, key, lock):
         contrasts[str(size)] = {**summarize(both_positions[:, index]),
                                 "neutral_first_rate": float(np.nanmean(neutral)) if np.isfinite(neutral).any() else None}
     contrasts["five_minus_two"] = summarize(both_positions[:, 1] - both_positions[:, 0])
-    return {"model": key, "manifest": manifest, "responses": len(seen),
+    report = {"model": key, "manifest": manifest, "responses": len(seen),
             "attempts": len(raw), "scheduled": len(cases),
             "transport_errors": dict(failures), "total_tokens": total_tokens,
             "valid": int(np.isfinite(array).sum()), "cells": cells, "contrasts": contrasts}
+    if design == CONFIRM_DESIGN:
+        report["primary_test"] = primary_test(both_positions[:, 1] - both_positions[:, 0])
+    return report
+
+
+def primary_test(values):
+    from scipy.stats import t
+
+    paired = values[np.isfinite(values)]
+    count = len(paired)
+    report = {"paired_products": count, "contrast": "five minus two", "alternative": "less than zero",
+              "alpha": 0.05, "estimate": float(np.mean(paired)) if count else None,
+              "t_interval_95": None, "p_one_sided": None, "decision": "incomplete"}
+    if count < 36:
+        return report
+    error = float(np.std(paired, ddof=1) / np.sqrt(count))
+    if error == 0:
+        report["decision"] = "no within-sample variance"
+        return report
+    mean = report["estimate"]
+    half_width = float(t.ppf(0.975, count - 1) * error)
+    p = float(t.cdf(mean / error, count - 1))
+    report.update(t_interval_95=[round(mean - half_width, 12), round(mean + half_width, 12)],
+                  p_one_sided=float(f"{p:.10g}"),
+                  decision="reject" if p < report["alpha"] else "fail to reject")
+    return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--confirmatory", action="store_true")
     args = parser.parse_args()
+    design = CONFIRM_DESIGN if args.confirmatory else DESIGN
     results = []
-    for key, lock in json.loads(LOCKS.read_text()).items():
+    locks = json.loads(LOCKS.read_text())
+    for key in ("falcon",) if args.confirmatory else locks:
         paths = list(args.directory.glob(f"{key}-defaults.jsonl*"))
         if len(paths) != 1:
             raise ValueError(f"Expected one archive for {key}")
-        results.append(verify(paths[0], key, lock))
+        results.append(verify(paths[0], key, locks[key], design))
     args.output.write_text(json.dumps({"models": results}, indent=2, allow_nan=False) + "\n")
 
 

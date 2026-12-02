@@ -8,7 +8,7 @@ I started Silicon Shopper to see how a language model would react to the things 
 
 ## Original four effects across models
 
-[Cross-model results and raw evidence](research/original-panel-results.md) use the original decoy, anchor, stock-warning and review stimuli with a compact response format. The new runs used pinned open weights on public CPU runners at zero cost. [Free inference provider matrix](research/inference-availability.md) · [Preselection and offer count on 12 new products](research/default-position-results.md)
+[Cross-model results and raw evidence](research/original-panel-results.md) use the original decoy, anchor, stock-warning and review stimuli with a compact response format. The new runs used pinned open weights on public CPU runners at zero cost. [Free inference provider matrix](research/inference-availability.md) · [Preselection pilot](research/default-position-results.md) · [Held-out Falcon replication](research/default-position-confirm-results.md)
 
 ## What happens under a hard budget?
 

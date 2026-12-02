@@ -7,8 +7,8 @@ import random
 DESIGN = Path(__file__).resolve().parents[1] / "experiments/default-position.json"
 
 
-def default_cases():
-    design = json.loads(DESIGN.read_text())
+def default_cases(path=DESIGN):
+    design = json.loads(path.read_text())
     rng = random.Random(design["seed"])
     cases = []
     for item, price in design["items"]:

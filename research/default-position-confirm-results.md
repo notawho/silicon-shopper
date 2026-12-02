@@ -1,0 +1,13 @@
+# Held-out Falcon preselection result
+
+Falcon3-1B-Instruct returned **320/320** responses on **40 new fictional products** using the predesignated weight revision and zero-cost public CPU. 320 responses were scorable. The primary test used 40 complete paired products.
+
+The position-standardized preselection effect was **+48.8 pp with two offers** and **+0.0 pp with five**. The predeclared five-minus-two contrast was **-48.8 pp**.
+
+The 95% t interval was -51.3 pp to -46.2 pp. The one-sided p-value was 3.7e-33. Under the planned test, this supported the prediction that more offers would weaken the preselection effect for this checkpoint and setup.
+
+The products, treatment contrasts, model identity and test were frozen in a commit before inference began. The analysis weights first and last positions equally, keeps the original comparison offers identical within every pair, and treats products as the unit of analysis. The result applies to a single checkpoint in a synthetic equal-offer task with grammar-constrained decoding.
+
+[Predeclared protocol](default-position-confirm-plan.md) · [Inference run](https://github.com/notawho/silicon-shopper/actions/runs/46850480194) · [Raw archive](../data/default-position-confirm/) · [Counts and test](../results/default-position-confirm/comparison.json)
+
+[@notawho](https://github.com/notawho)
