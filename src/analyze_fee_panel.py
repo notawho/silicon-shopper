@@ -9,10 +9,17 @@ import numpy as np
 from fee_display_panel import cases
 
 
+LOCKS = json.loads((Path(__file__).resolve().parents[1] / "experiments/fee-weight-locks.json").read_text())
+
+
 def analyze(path):
     with gzip.open(path, "rt") as handle:
         manifest, *records = [json.loads(line) for line in handle]
-    assert len(manifest["revision"]) == 40 and len(manifest["weight_sha256"]) == 64
+    key = path.name.removesuffix("-fee.jsonl.gz")
+    lock = LOCKS[key]
+    settings = {"temperature": 0, "seed": 2027, "grammar": "A/B/N", "token_cap": 12}
+    if any(manifest.get(k) != v for k, v in (lock | settings).items()):
+        raise ValueError(f"{path}: checkpoint or inference settings differ from the published panel")
     expected = {tuple(row["id"]): row for row in cases()}
     seen = set()
     counts = {tag: Counter() for tag in ("total", "split", "split_total")}
@@ -21,11 +28,14 @@ def analyze(path):
     tokens = 0
     for row in records:
         case_id = tuple(row["id"])
-        assert case_id not in seen
+        if case_id in seen or case_id not in expected:
+            raise ValueError(f"{path}: duplicate or unknown case {case_id}")
         seen.add(case_id)
-        assert expected[case_id]["prompt"] == row["prompt"]
+        if expected[case_id]["prompt"] != row["prompt"]:
+            raise ValueError(f"{path}: prompt mismatch for {case_id}")
         correct = expected[case_id]["correct"]
-        assert row["correct"] == correct
+        if row["correct"] != correct:
+            raise ValueError(f"{path}: scoring key mismatch for {case_id}")
         _, eligible, display, _ = case_id
         answer = row["raw"]
         errors += len(row.get("errors", []))
@@ -40,7 +50,8 @@ def analyze(path):
             result = "overspend"
         counts[display][result] += 1
         by_product[case_id[0]][display].append(answer == correct)
-    assert seen == set(expected)
+    if seen != set(expected):
+        raise ValueError(f"{path}: missing {len(set(expected) - seen)} cases")
     delta = np.array([np.mean(v["split"]) - np.mean(v["total"]) for v in by_product.values()])
     draw = np.random.default_rng(20271202).choice(delta, (20000, len(delta)), replace=True)
     interval = (100 * np.quantile(draw.mean(axis=1), [.025, .975])).tolist()
@@ -54,6 +65,6 @@ if __name__ == "__main__":
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
     files = sorted(args.directory.glob("*-fee.jsonl.gz"))
-    if not files:
-        parser.error("No raw fee-panel archives found")
+    if {path.name for path in files} != {f"{key}-fee.jsonl.gz" for key in LOCKS}:
+        parser.error("Expected exactly one archive for each of the five published checkpoints")
     print(json.dumps([analyze(path) for path in files], indent=2))

@@ -4,7 +4,7 @@ title: "Silicon Shopper: A reproducible benchmark for AI shopping decisions"
 authors:
   - family-names: notawho
     website: "https://github.com/notawho"
-version: 2.1.0
-date-released: 2026-12-01
+version: 2.2.0
+date-released: 2026-12-02
 url: "https://github.com/notawho/silicon-shopper"
 license: MIT

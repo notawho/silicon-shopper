@@ -1,7 +1,12 @@
 name: Verify the replay
 on:
   push:
-    branches: [site/research-terminal-release]
+    branches: [main, site/research-terminal-release]
+    paths:
+      - 'docs/**'
+      - 'src/export_demo.py'
+      - 'tests/check_replay_browser.py'
+      - '.github/workflows/replay.yml'
   pull_request:
     paths:
       - 'docs/**'

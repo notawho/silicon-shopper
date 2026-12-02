@@ -1,5 +1,7 @@
 # Evidence files
 
+The [budget paper](budget-order-paper.md) combines a paired reanalysis of the existing stock-cue and model-screen archives with a separate [five-checkpoint mandatory-fee run](../data/fee-display/46930475228/). Each compressed fee log starts with the model and GGUF weight manifest. Its 288 remaining rows carry the prompt, eligibility, order, scoring key, raw reply, usage and request errors. [Recomputed fee outcomes](../results/fee-display/comparison.json)
+
 - The original November 2026 log and trial data are in [data/](../data). The audit identifies both input files by SHA-256 and reproduces its estimates without an API key.
 - [Stock-cue response logs](../data/stock-cue/) are gzip-compressed JSONL. The first line is a run manifest. Subsequent lines store raw responses, exact prompts, timestamps, latency, provider or checkpoint metadata and parsing decisions.
 - [Stock-cue summaries](../results/stock-cue/) contain per-cell outcomes, matched-quartet estimates, intervals, worst-case bounds and separate checks by phrasing and product position.

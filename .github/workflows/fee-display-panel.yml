@@ -1,8 +1,5 @@
 name: Fee display panel
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/fee-display-panel.yml']
   workflow_dispatch:
 
 permissions:
@@ -37,6 +34,13 @@ jobs:
           python -m pip install numpy==2.3.5
       - name: Pin weights and start zero-cost inference server
         run: |
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          key = os.environ["CHECKPOINT"]
+          locks = json.loads(Path("experiments/fee-weight-locks.json").read_text())
+          Path(f"runs/original-panel/{key}-lock.json").write_text(json.dumps(locks[key]))
+          PYTHON
           python src/run_original_panel.py prepare "$CHECKPOINT" "$RUNNER_TEMP/model.gguf" "runs/original-panel/$CHECKPOINT-lock.json"
           export LD_LIBRARY_PATH="$(dirname "$LLAMA_SERVER")"
           "$LLAMA_SERVER" --version

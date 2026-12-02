@@ -3,6 +3,10 @@
 Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 
 
+## Repository audit and next research decision
+
+Verified the 207-file source snapshot at `4406132`, rebuilt both paper analyses and the earlier archive summaries, and checked local document links and JavaScript syntax. Added regression checks for the manuscript tables, complete five-checkpoint membership, weight identities and inference settings. The fee workflow now reuses the exact archived weight revisions on explicit dispatch. The [follow-up design](research/budget-holdout-design.md) is a proposal. Pilot the arithmetic and choice controls on development products, determine the product count from the precision target and freeze the design before opening the holdout. No additional inference was used for this audit.
+
 ## Published budget paper and completed fee panel
 
 The [working paper](docs/research-paper.pdf) covers 1,536 unique archived hard-budget replies and 1,440 newly collected fee-display replies. The latter came from five pinned checkpoints across 24 products, three displays, two eligibility states and two listing orders. StableLM Zephyr 3B and Mistral 7B Instruct v0.3 expanded project coverage. All 1,440 requests produced scorable responses; the server reported 158,580 tokens and zero request errors. [Inference run](https://github.com/notawho/silicon-shopper/actions/runs/46930475228) · [Raw records](data/fee-display/46930475228/) · [Publication PR](https://github.com/notawho/silicon-shopper/pull/23)

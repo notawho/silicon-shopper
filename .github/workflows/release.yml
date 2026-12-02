@@ -32,6 +32,7 @@ jobs:
             exit 0
           fi
           awk -v heading="## $tag" '$0 == heading { active = 1; next } active && /^## / { exit } active { print }' CHANGELOG.md > /tmp/silicon-shopper-release-notes.md
+          cp results/fee-display/comparison.json /tmp/fee-display-comparison.json
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Silicon Shopper $tag" --notes-file /tmp/silicon-shopper-release-notes.md \
-            results/stock-cue/working-paper.pdf results/audited/silicon-shopper-carousel.pdf results/model-screen/comparison.json
+            docs/research-paper.pdf /tmp/fee-display-comparison.json results/stock-cue/working-paper.pdf results/audited/silicon-shopper-carousel.pdf results/model-screen/comparison.json

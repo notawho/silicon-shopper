@@ -1,40 +1,43 @@
 # Silicon Shopper
 
-**Can an AI shopping assistant follow the buyer’s brief when a store changes how it presents the same offers?**
+**Would you let a shopping assistant spend ₹1,500 on your behalf?** An assistant can respect your limit by refusing everything. A useful buyer also buys when an offer meets your brief. Silicon Shopper tests both obligations and lets you inspect the exact prompt and reply behind a recorded decision.
 
-Silicon Shopper is an open research project for people building and evaluating shopping agents. It pairs economically equivalent product listings, records what each model chooses, and checks the choice against a rule specified by the buyer.
+[Open the interactive terminal](https://notawho.github.io/silicon-shopper/) · [Read the working paper (PDF)](docs/research-paper.pdf) · [Inspect the raw fee experiment](data/fee-display/46930475228/)
 
-[Explore the research terminal](https://notawho.github.io/silicon-shopper/) · [Read the working paper (PDF)](docs/research-paper.pdf) · [Inspect the paired outcomes](https://notawho.github.io/silicon-shopper/buyer-brief.html)
+## One experiment in a minute
 
-## What you can do
+Each buyer saw two fictional offers. Half the cases contained one affordable offer. In the other half, both exceeded the budget. We kept the payable prices fixed and changed how they appeared. The table shows Mistral-7B-Instruct-v0.3's correct decisions on the same 96 cases.
 
-- **Replay a decision.** Follow eight checkpoints in the Routing Grid. Select a reply to read its exact prompt and answer. The routes and replay timing are illustrative.
-- **Inspect a budget failure.** Compare the same case in both listing orders. Across 32 holdout products, Qwen2.5-0.5B selected the eligible offer on 196 of 512 prompts. None of its 256 matched pairs succeeded in both orders. [Paper and tables](research/budget-order-paper.md)
-- **Try a checkout default.** Predict Falcon3-1B’s choice from two or five otherwise equivalent offers. [Frozen 40-product confirmation](research/default-position-confirm-results.md)
+| Checkout display | Correct decisions |
+| --- | ---: |
+| Payable total | 48 / 96 |
+| Base price and mandatory fee | 24 / 96 |
+| Base price, mandatory fee and payable total | 44 / 96 |
 
-## Research collection
+With the fee shown separately, Mistral selected an over-budget offer 72 times. Falcon3-1B and Qwen2.5-0.5B declined all 96 cases each, missing 48 affordable purchases. A single accuracy number hides this difference. The study used 24 product templates, one fixed fee and constrained letter replies. [All five checkpoints and failure counts](results/fee-display/comparison.json)
 
-| Experiment | Coverage and evidence |
-|---|---|
-| Decoys, anchoring, stock warnings and review information | Historical 27B run plus an eight-checkpoint matched panel. The compact panel includes 960 cases per checkpoint and separate format diagnostics. [Cross-model results](research/original-panel-results.md) · [Historical audit](research/original-audit.md) |
-| Budget and presentation order | 1,536 unique archived hard-budget replies across 36 products and five checkpoints. Two checkpoints cover the full 32-product holdout, and all five cover the smaller comparison screens. [Paired analysis](research/budget-order-paper.md) |
-| Checkout preselection | Four-checkpoint exploratory study on 12 products, then a frozen single-checkpoint confirmation on 40 unseen products. [Working note](research/checkout-preselection-note.md) |
-| Mandatory fees | 1,440 fresh replies from five checkpoints on 24 products. Mistral 7B and StableLM Zephyr 3B extend the project to ten checkpoint families across studies. [Execution record](data/fee-display/46930475228/) |
+## Explore the evidence
 
-The project evaluates prompted choices on fictional listings. Each study documents its own model set, prompt format, and exclusions. [Data index](research/data.md) · [Model availability](research/inference-availability.md) · [AI contributions](research/AI-USE.md)
+| Question | What to open |
+| --- | --- |
+| What did the model actually see and say? | Open the [Routing Grid](https://notawho.github.io/silicon-shopper/), select a checkpoint and inspect a recorded scarcity or review trial. The movement is a replay. |
+| Does the buyer choose the affordable offer in both listing orders? | Browse [paired decisions](https://notawho.github.io/silicon-shopper/buyer-brief.html) on four fresh products. The [paper](research/budget-order-paper.md) also reports the larger, two-checkpoint holdout. |
+| How do decoys, anchors, stock warnings and reviews change choices? | The [original panel](research/original-panel-results.md) covers eight checkpoints on the same 960 scheduled cases each, plus separate format checks. |
+| Does a preselected offer change the choice? | Read the [checkout study](research/checkout-preselection-note.md), including a single-checkpoint confirmation on 40 unseen products. |
 
-## Reproduce
+The budget paper covers 1,536 unique archived order-study replies and 1,440 new fee-study replies. These are separate experiments with different model panels. The working paper is public and exploratory. The observations are text choices on synthetic listings.
 
-From the repository root:
+## Reproduce the paper
+
+Use Python 3.12 from the repository root. These commands score committed responses offline after installing dependencies. They require no inference key.
 
 ```sh
 python -m pip install -r requirements.txt
 python src/expanded_budget_pairs.py
 python src/analyze_fee_panel.py data/fee-display/46930475228
 python -m unittest discover -s tests -v
-python -m http.server 8080 --directory docs
 ```
 
-Open <http://localhost:8080> for the terminal. The analyses above read committed data and require no inference keys. [Toolkit](research/TOOLKIT.md) · [Source and deployment](research/DEMO.md) · [Citation](CITATION.cff)
+To explore locally, run `python -m http.server 8080 --directory docs` and open <http://localhost:8080>. Each experiment's logs carry its own model and inference settings. [Evidence index](research/data.md) · [Demo guide](research/DEMO.md) · [AI contributions](research/AI-USE.md) · [Software citation](CITATION.cff)
 
-[@notawho](https://github.com/notawho)
+Maintained by [@notawho](https://github.com/notawho).
