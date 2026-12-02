@@ -1,0 +1,9 @@
+{
+  "key": "phi",
+  "model": "microsoft/Phi-3.5-mini-instruct",
+  "weight_repository": "itlwas/Phi-3.5-mini-instruct-Q4_K_M-GGUF",
+  "revision": "9881fdb4226059c16d9f7fb007224315f62458a5",
+  "weight_file": "phi-3.5-mini-instruct-q4_k_m.gguf",
+  "weight_sha256": "9c547fc0b8ecc2ff64f11e3180e00f8ba0e823a56c591efd9f1773fe7537a526",
+  "runtime": "llama.cpp b12754"
+}
