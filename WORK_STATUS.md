@@ -1,6 +1,6 @@
 # Silicon Shopper work checkpoint
 
-Updated 1 December 2026 by [@notawho](https://github.com/notawho).
+Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 
 ## Completed
 
@@ -10,8 +10,9 @@ Updated 1 December 2026 by [@notawho](https://github.com/notawho).
 | Reviewed related work and screened novelty. Selected fulfillment-risk cues under fixed preferences rather than duplicating a general bias survey. | [Literature and direction matrix](research/literature.md), [pilot protocol](research/stock-cue-protocol.md), [PR 3](https://github.com/notawho/silicon-shopper/pull/3) |
 | Recorded 512 real pilot responses and 2,048 real holdout responses with two checkpoints under the frozen protocol. | [Holdout plan](research/holdout-plan.md), [working paper](research/working-paper.md), [PR 4](https://github.com/notawho/silicon-shopper/pull/4) |
 | Added three model families on four matched holdout products and ran all five models on four new fictional products. Archived 1,024 new responses from free GitHub-hosted CPU runners. | [Model comparison](research/model-comparison.md), [matched run](https://github.com/notawho/silicon-shopper/actions/runs/46637796515), [fresh run](https://github.com/notawho/silicon-shopper/actions/runs/46638245602) |
-| Rebuilt the exhibit as a visual checkout with an illustrated product shelf, tap-and-drag scanning, receipt animation, and selectable outcomes across both cohorts. Used the GitHub handle in the public bylines. | [GitHub Pages](https://notawho.github.io/silicon-shopper/), [demo and deployment](research/DEMO.md) |
-| Prepared shareable figures and posting sequence. The launch pack is in the author's Library. No outreach or public posts were sent. | [Carousel](results/audited/silicon-shopper-carousel.pdf), [AI-use record](research/AI-USE.md) |
+| Rebuilt the exhibit as a visual checkout with an illustrated product shelf, tap-and-drag scanning, receipt animation, and selectable outcomes across both cohorts. Used the GitHub handle in the public bylines. | [GitHub Pages](https://notawho.github.io/silicon-shopper/), [deployment run](https://github.com/notawho/silicon-shopper/actions/runs/46643419164), [PR 11](https://github.com/notawho/silicon-shopper/pull/11), [PR 12](https://github.com/notawho/silicon-shopper/pull/12) |
+| Published v2.1.0 with the comparison data, working paper and carousel. The research workflow and the desktop and mobile Chromium replay checks passed. | [Release](https://github.com/notawho/silicon-shopper/releases/tag/v2.1.0), [research checks](https://github.com/notawho/silicon-shopper/actions/runs/46642725254), [replay checks](https://github.com/notawho/silicon-shopper/actions/runs/46643253095) |
+| Prepared shareable figures and posting sequence. The updated launch pack and standalone replay are available to the author. No outreach or public posts were sent. | [Carousel](results/audited/silicon-shopper-carousel.pdf), [AI-use record](research/AI-USE.md) |
 
 ## Verified findings
 
@@ -25,4 +26,5 @@ Updated 1 December 2026 by [@notawho](https://github.com/notawho).
 2. Run `python src/audit.py`, `python src/export_demo.py`, `python src/export_model_results.py` and `python -m unittest discover -s tests -v`. A clean diff after export checks the committed data. Use the browser workflow or instructions in [the demo guide](research/DEMO.md) for interaction checks.
 3. Ship validated site updates through `main`. Publish the tested `main:docs` tree to `gh-pages` using the command in the guide. Verify the live site after the deployment workflow.
 4. For the next research milestone, freeze a stronger panel and an unseen product set before inference. Pilot format adherence and baseline preference fidelity before spending a holdout. Keep the counts for valid purchases, budget violations, eligible-purchase declines and unscorable answers. Complete this step only with confirmed access to free inference that can support those checkpoints.
-5. To launch, open `Silicon_Shopper_Launch_Pack.md`, follow the quick start, and use the verified Pages URL and carousel. Any pending GitHub About edits require a signed-in repository administrator. The Pages URL and suggested metadata are recorded in the demo guide.
+5. To launch, open `Silicon_Shopper_Launch_Pack.md`, follow the quick start, and use the verified Pages URL and carousel.
+6. Complete the GitHub About fields with a signed-in repository administrator. Open the [repository](https://github.com/notawho/silicon-shopper), use the gear beside About, and enter the description, Pages URL and topics from the [demo guide](research/DEMO.md#github-about). Confirm the description, website and topics appear on the public repository page.
