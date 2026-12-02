@@ -1,5 +1,7 @@
 name: Verify the replay
 on:
+  push:
+    branches: [site/research-terminal-release]
   pull_request:
     paths:
       - 'docs/**'
