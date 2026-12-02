@@ -18,6 +18,8 @@ Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 | Added an autoplay supermarket for all 320 archived hard-budget responses on the fresh products. A wave connects five models to the same four prompts. Shop routes are illustrative. | [Live store](https://notawho.github.io/silicon-shopper/#store), [replay data](docs/store-data.json), [demo guide](research/DEMO.md), [PR 13](https://github.com/notawho/silicon-shopper/pull/13), [browser checks](https://github.com/notawho/silicon-shopper/actions/runs/46845124640), [Pages deployment](https://github.com/notawho/silicon-shopper/actions/runs/46845317178) |
 | Prepared shareable figures and posting sequence. The updated launch pack and standalone replay are available to the author. No outreach or public posts were sent. | [Carousel](results/audited/silicon-shopper-carousel.pdf), [AI-use record](research/AI-USE.md) |
 | Updated and verified the public GitHub About description, Pages link, and six research topics. | [Repository](https://github.com/notawho/silicon-shopper) |
+| Refreshed the README with the live five-model replay, all eight matched checkpoints, the preselection confirmation, and a short launch guide. Reproduced the original-panel and held-out comparison JSON and passed six repository tests. | [README](README.md), [documentation commit](https://github.com/notawho/silicon-shopper/commit/bb65cd5dbbb7ad2c9d643289c6bca4011c28302b) |
+| Prepared three private redesign mockups for approval using archived data. The directions are Shopping Swarm, Checkout Lab, and Evidence Atlas. | Review `Silicon_Shopper_Design_Review.html` with the author. |
 
 ## Verified findings
 
@@ -31,7 +33,8 @@ Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 2. Run `python src/audit.py`, `python src/export_demo.py`, `python src/export_model_results.py` and `python -m unittest discover -s tests -v`. A clean diff after export checks the committed data. Use the browser workflow or instructions in [the demo guide](research/DEMO.md) for interaction checks.
 3. Ship validated site updates through `main`. Publish the tested `main:docs` tree to `gh-pages` using the command in the guide. Verify the live site after the deployment workflow.
 4. For the next research milestone, freeze a stronger panel and an unseen product set before inference. Pilot format adherence and baseline preference fidelity before spending a holdout. Keep the counts for valid purchases, budget violations, eligible-purchase declines and unscorable answers. Complete this step only with confirmed access to free inference that can support those checkpoints.
-5. To launch, open `Silicon_Shopper_Launch_Pack.md`, follow the quick start, and use the verified Pages URL and carousel.
+5. For the public launch steps, follow [Share the project](README.md#share-the-project). For draft posts and the outreach sequence, use the author’s `Silicon_Shopper_Launch_Pack.md`.
+6. Get the author’s design choice from `Silicon_Shopper_Design_Review.html` before changing the site. Shopping Swarm is the recommendation. For implementation, reuse `docs/store-data.json` for the swarm, `data/default-position-confirm/falcon-defaults.jsonl.gz` for the checkout, and `results/original-panel/comparison.json` for the atlas. Keep the hard-budget replay cohort and the eight-checkpoint panel separate. Run the replay checks before updating Pages.
 
 ## Experimental continuation
 
