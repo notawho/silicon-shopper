@@ -6,6 +6,10 @@
 
 I started Silicon Shopper to see how a language model would react to the things we see when shopping online, like a pricing decoy or an “Only 2 left” label. The follow-up gave models a more specific question: could they stick to a buyer’s budget and warranty preference when the product page changed?
 
+## Original four effects across models
+
+[Cross-model results and raw evidence](research/original-panel-results.md) use the original decoy, anchor, stock-warning and review stimuli with a compact response format. The new runs used pinned open weights on public CPU runners at zero cost. [Free inference provider matrix](research/inference-availability.md)
+
 ## What happens under a hard budget?
 
 Five small open-weight checkpoints ran the same 128 prompts each on four new fictional products: a standing desk, a tire inflator, a dehumidifier, and a label printer. Three of those checkpoints also answered 128 matched prompts drawn from the original holdout. Together the two screens add **1,024 genuine responses**. On the fresh products, Granite bought within budget in **58 of 64** trials. OLMo declined an eligible purchase in **58 of 64** trials. Looking only at budget violations would miss the difference. [Full counts and limits](research/model-comparison.md) · [Raw response archives](data/model-screen/)
