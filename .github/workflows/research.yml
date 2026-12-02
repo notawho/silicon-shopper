@@ -58,6 +58,10 @@ jobs:
         run: |
           python src/analyze_defaults.py data/default-position --output runs-defaults.json
           diff -u results/default-position/comparison.json runs-defaults.json
+      - name: Verify the held-out Falcon result
+        run: |
+          python src/analyze_defaults.py data/default-position-confirm --confirmatory --output runs-default-confirm.json
+          diff -u results/default-position-confirm/comparison.json runs-default-confirm.json
   model-pilot:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/silicon-shopper-2')
     runs-on: ubuntu-24.04

@@ -15,4 +15,6 @@ Brackets show descriptive 95% intervals from resampling the 12 products. An inte
 
 [Frozen protocol](default-position-plan.md) · [Run](https://github.com/notawho/silicon-shopper/actions/runs/46848665891) · [Raw archives](../data/default-position/) · [Detailed counts](../results/default-position/comparison.json)
 
+A prospective test on 40 unseen products replicated the Falcon finding under the same inference settings. [Held-out result](default-position-confirm-results.md)
+
 [@notawho](https://github.com/notawho)

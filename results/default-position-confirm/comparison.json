@@ -1,0 +1,141 @@
+{
+  "models": [
+    {
+      "model": "falcon",
+      "manifest": {
+        "key": "falcon",
+        "model": "tiiuae/Falcon3-1B-Instruct",
+        "weight_repository": "tiiuae/Falcon3-1B-Instruct-GGUF",
+        "revision": "fc404df7cfbd32eaefbcbeb2079aba684e894d39",
+        "weight_file": "Falcon3-1B-Instruct-q4_k_m.gguf",
+        "weight_sha256": "54a4d303f5fb238db640433a61a600e308bfbb40cca2d7b451092e247df46616",
+        "runtime": "llama.cpp b12754",
+        "kind": "manifest",
+        "phase": "defaults",
+        "provider": "GitHub Actions public CPU runner",
+        "git_commit": "574dd8b6ed369333aeb1bd2311636e1e0e926390",
+        "run_id": "46850480194",
+        "temperature": 0,
+        "token_cap": 16,
+        "seed": 2027,
+        "constrained": true,
+        "trials_sha256": "12dd11f492f8d5d9b19cd0f329e64cc1bf2db7ffb312e3f9ac8f20db7f1c8797",
+        "runner_sha256": "b0a3f4a95b3af466a97e6dc7d26da0cf3e2c0a88257ae6c39134d80176c4c31b",
+        "default_design_sha256": "6600087f04fb1fb160aca70aa544a21e60b23ae194248a3f808b13c875a66877"
+      },
+      "responses": 320,
+      "attempts": 320,
+      "scheduled": 320,
+      "transport_errors": {},
+      "total_tokens": 38756,
+      "valid": 320,
+      "cells": [
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": false,
+          "focal": 40,
+          "valid": 40,
+          "planned": 40
+        },
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": true,
+          "focal": 40,
+          "valid": 40,
+          "planned": 40
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 40,
+          "planned": 40
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": true,
+          "focal": 39,
+          "valid": 40,
+          "planned": 40
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": false,
+          "focal": 40,
+          "valid": 40,
+          "planned": 40
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": true,
+          "focal": 40,
+          "valid": 40,
+          "planned": 40
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 40,
+          "planned": 40
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": true,
+          "focal": 0,
+          "valid": 40,
+          "planned": 40
+        }
+      ],
+      "contrasts": {
+        "2": {
+          "effect": 0.4875,
+          "interval_95": [
+            0.4625,
+            0.5
+          ],
+          "clusters": 40,
+          "neutral_first_rate": 1.0
+        },
+        "5": {
+          "effect": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 40,
+          "neutral_first_rate": 1.0
+        },
+        "five_minus_two": {
+          "effect": -0.4875,
+          "interval_95": [
+            -0.5,
+            -0.4625
+          ],
+          "clusters": 40
+        }
+      },
+      "primary_test": {
+        "paired_products": 40,
+        "contrast": "five minus two",
+        "alternative": "less than zero",
+        "alpha": 0.05,
+        "estimate": -0.4875,
+        "t_interval_95": [
+          -0.5127836365,
+          -0.4622163635
+        ],
+        "p_one_sided": 3.695309218e-33,
+        "decision": "reject"
+      }
+    }
+  ]
+}
