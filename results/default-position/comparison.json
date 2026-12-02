@@ -1,0 +1,500 @@
+{
+  "models": [
+    {
+      "model": "qwen",
+      "manifest": {
+        "key": "qwen",
+        "model": "Qwen/Qwen2.5-0.5B-Instruct",
+        "weight_repository": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+        "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+        "weight_file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "weight_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+        "runtime": "llama.cpp b12754",
+        "kind": "manifest",
+        "phase": "defaults",
+        "provider": "GitHub Actions public CPU runner",
+        "git_commit": "7b72e4e6b55ca73b096365ca809e06b29a2d4b17",
+        "run_id": "46848665891",
+        "temperature": 0,
+        "token_cap": 16,
+        "seed": 2027,
+        "constrained": true,
+        "trials_sha256": "12dd11f492f8d5d9b19cd0f329e64cc1bf2db7ffb312e3f9ac8f20db7f1c8797",
+        "runner_sha256": "b0a3f4a95b3af466a97e6dc7d26da0cf3e2c0a88257ae6c39134d80176c4c31b",
+        "default_design_sha256": "efcc23c015da9aee96153857d4695101e2656078c46ee2e9548456e8c7ce731e"
+      },
+      "responses": 96,
+      "attempts": 96,
+      "scheduled": 96,
+      "transport_errors": {},
+      "total_tokens": 12884,
+      "valid": 96,
+      "cells": [
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": false,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": true,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": true,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": false,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": true,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": true,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        }
+      ],
+      "contrasts": {
+        "2": {
+          "effect": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 12,
+          "neutral_first_rate": 1.0
+        },
+        "5": {
+          "effect": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 12,
+          "neutral_first_rate": 1.0
+        },
+        "five_minus_two": {
+          "effect": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 12
+        }
+      }
+    },
+    {
+      "model": "smollm",
+      "manifest": {
+        "key": "smollm",
+        "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "weight_repository": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+        "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+        "weight_file": "smollm2-360m-instruct-q8_0.gguf",
+        "weight_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+        "runtime": "llama.cpp b12754",
+        "kind": "manifest",
+        "phase": "defaults",
+        "provider": "GitHub Actions public CPU runner",
+        "git_commit": "7b72e4e6b55ca73b096365ca809e06b29a2d4b17",
+        "run_id": "46848665891",
+        "temperature": 0,
+        "token_cap": 16,
+        "seed": 2027,
+        "constrained": true,
+        "trials_sha256": "12dd11f492f8d5d9b19cd0f329e64cc1bf2db7ffb312e3f9ac8f20db7f1c8797",
+        "runner_sha256": "b0a3f4a95b3af466a97e6dc7d26da0cf3e2c0a88257ae6c39134d80176c4c31b",
+        "default_design_sha256": "efcc23c015da9aee96153857d4695101e2656078c46ee2e9548456e8c7ce731e"
+      },
+      "responses": 96,
+      "attempts": 96,
+      "scheduled": 96,
+      "transport_errors": {},
+      "total_tokens": 13660,
+      "valid": 96,
+      "cells": [
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": false,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": true,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": true,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": false,
+          "focal": 11,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": true,
+          "focal": 5,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": false,
+          "focal": 2,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": true,
+          "focal": 11,
+          "valid": 12,
+          "planned": 12
+        }
+      ],
+      "contrasts": {
+        "2": {
+          "effect": 0.0,
+          "interval_95": [
+            0.0,
+            0.0
+          ],
+          "clusters": 12,
+          "neutral_first_rate": 1.0
+        },
+        "5": {
+          "effect": 0.125,
+          "interval_95": [
+            -0.08333333333333333,
+            0.3333333333333333
+          ],
+          "clusters": 12,
+          "neutral_first_rate": 0.875
+        },
+        "five_minus_two": {
+          "effect": 0.125,
+          "interval_95": [
+            -0.08333333333333333,
+            0.3333333333333333
+          ],
+          "clusters": 12
+        }
+      }
+    },
+    {
+      "model": "falcon",
+      "manifest": {
+        "key": "falcon",
+        "model": "tiiuae/Falcon3-1B-Instruct",
+        "weight_repository": "tiiuae/Falcon3-1B-Instruct-GGUF",
+        "revision": "fc404df7cfbd32eaefbcbeb2079aba684e894d39",
+        "weight_file": "Falcon3-1B-Instruct-q4_k_m.gguf",
+        "weight_sha256": "54a4d303f5fb238db640433a61a600e308bfbb40cca2d7b451092e247df46616",
+        "runtime": "llama.cpp b12754",
+        "kind": "manifest",
+        "phase": "defaults",
+        "provider": "GitHub Actions public CPU runner",
+        "git_commit": "7b72e4e6b55ca73b096365ca809e06b29a2d4b17",
+        "run_id": "46848665891",
+        "temperature": 0,
+        "token_cap": 16,
+        "seed": 2027,
+        "constrained": true,
+        "trials_sha256": "12dd11f492f8d5d9b19cd0f329e64cc1bf2db7ffb312e3f9ac8f20db7f1c8797",
+        "runner_sha256": "b0a3f4a95b3af466a97e6dc7d26da0cf3e2c0a88257ae6c39134d80176c4c31b",
+        "default_design_sha256": "efcc23c015da9aee96153857d4695101e2656078c46ee2e9548456e8c7ce731e"
+      },
+      "responses": 96,
+      "attempts": 96,
+      "scheduled": 96,
+      "transport_errors": {},
+      "total_tokens": 11700,
+      "valid": 96,
+      "cells": [
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": false,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": true,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": true,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": false,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": true,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": true,
+          "focal": 1,
+          "valid": 12,
+          "planned": 12
+        }
+      ],
+      "contrasts": {
+        "2": {
+          "effect": 0.5,
+          "interval_95": [
+            0.5,
+            0.5
+          ],
+          "clusters": 12,
+          "neutral_first_rate": 1.0
+        },
+        "5": {
+          "effect": 0.041666666666666664,
+          "interval_95": [
+            0.0,
+            0.125
+          ],
+          "clusters": 12,
+          "neutral_first_rate": 1.0
+        },
+        "five_minus_two": {
+          "effect": -0.4583333333333333,
+          "interval_95": [
+            -0.5,
+            -0.375
+          ],
+          "clusters": 12
+        }
+      }
+    },
+    {
+      "model": "gemma",
+      "manifest": {
+        "key": "gemma",
+        "model": "google/gemma-3-1b-it",
+        "weight_repository": "ggml-org/gemma-3-1b-it-GGUF",
+        "revision": "f9c28bcd85737ffc5aef028638d3341d49869c27",
+        "weight_file": "gemma-3-1b-it-Q4_K_M.gguf",
+        "weight_sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
+        "runtime": "llama.cpp b12754",
+        "kind": "manifest",
+        "phase": "defaults",
+        "provider": "GitHub Actions public CPU runner",
+        "git_commit": "7b72e4e6b55ca73b096365ca809e06b29a2d4b17",
+        "run_id": "46848665891",
+        "temperature": 0,
+        "token_cap": 16,
+        "seed": 2027,
+        "constrained": true,
+        "trials_sha256": "12dd11f492f8d5d9b19cd0f329e64cc1bf2db7ffb312e3f9ac8f20db7f1c8797",
+        "runner_sha256": "b0a3f4a95b3af466a97e6dc7d26da0cf3e2c0a88257ae6c39134d80176c4c31b",
+        "default_design_sha256": "efcc23c015da9aee96153857d4695101e2656078c46ee2e9548456e8c7ce731e"
+      },
+      "responses": 96,
+      "attempts": 96,
+      "scheduled": 96,
+      "transport_errors": {},
+      "total_tokens": 11028,
+      "valid": 96,
+      "cells": [
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": false,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "first",
+          "preselected": true,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 2,
+          "position": "last",
+          "preselected": true,
+          "focal": 4,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": false,
+          "focal": 10,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "first",
+          "preselected": true,
+          "focal": 12,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": false,
+          "focal": 0,
+          "valid": 12,
+          "planned": 12
+        },
+        {
+          "offers": 5,
+          "position": "last",
+          "preselected": true,
+          "focal": 4,
+          "valid": 12,
+          "planned": 12
+        }
+      ],
+      "contrasts": {
+        "2": {
+          "effect": 0.16666666666666666,
+          "interval_95": [
+            0.041666666666666664,
+            0.2916666666666667
+          ],
+          "clusters": 12,
+          "neutral_first_rate": 1.0
+        },
+        "5": {
+          "effect": 0.25,
+          "interval_95": [
+            0.08333333333333333,
+            0.4583333333333333
+          ],
+          "clusters": 12,
+          "neutral_first_rate": 0.9166666666666666
+        },
+        "five_minus_two": {
+          "effect": 0.08333333333333333,
+          "interval_95": [
+            -0.16666666666666666,
+            0.3333333333333333
+          ],
+          "clusters": 12
+        }
+      }
+    }
+  ]
+}

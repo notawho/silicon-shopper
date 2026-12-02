@@ -140,6 +140,19 @@ def results(rows):
     return output
 
 
+def compare_format(diagnostic, pilot):
+    from_pilot = {(row["trial_id"], row["framing"]): row for row in pilot}
+    pairs = [(row, from_pilot[row["trial_id"], row["framing"]]) for row in diagnostic
+             if (row["trial_id"], row["framing"]) in from_pilot]
+    scorable = [(before["outcome"], after["outcome"]) for before, after in pairs
+                if before["outcome"] is not None and after["outcome"] is not None]
+    return {"matched_prompts": len(pairs),
+            "unconstrained_format_accepted": sum(before["parsed"] for before, _ in pairs),
+            "constrained_format_accepted": sum(after["parsed"] for _, after in pairs),
+            "both_scorable": len(scorable),
+            "same_scored_outcome": sum(before == after for before, after in scorable)}
+
+
 def main():
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument("directory", type=Path, help="Directory containing verified .jsonl or .jsonl.gz files")
@@ -152,6 +165,7 @@ def main():
         archived = {}
         provenance = []
         pilot_rows = []
+        diagnostic_rows = []
         for phase in PHASES:
             paths = list(args.directory.glob(f"{key}-{phase}.jsonl*"))
             if not paths:
@@ -163,6 +177,8 @@ def main():
             provenance.append(manifest)
             if phase == "pilot":
                 pilot_rows = rows
+            if phase == "diagnostic":
+                diagnostic_rows = rows
             if phase != "diagnostic":
                 combined.extend(rows)
         if archived:
@@ -170,6 +186,7 @@ def main():
                 raise ValueError(f"Mixed model versions for {key}")
             studies.append({"key": key, "manifests": provenance, "phases": archived,
                             "pilot_results": results(pilot_rows) if pilot_rows else [],
+                            "matched_format_diagnostic": compare_format(diagnostic_rows, pilot_rows),
                             "results": results(combined) if combined else []})
     if not studies:
         raise ValueError("No model archives found")

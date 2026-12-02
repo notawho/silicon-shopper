@@ -54,6 +54,10 @@ jobs:
         run: |
           python src/analyze_original_panel.py data/original-panel --output runs-original-panel.json
           diff -u results/original-panel/comparison.json runs-original-panel.json
+      - name: Verify the preselection pilot archives
+        run: |
+          python src/analyze_defaults.py data/default-position --output runs-defaults.json
+          diff -u results/default-position/comparison.json runs-defaults.json
   model-pilot:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/silicon-shopper-2')
     runs-on: ubuntu-24.04
