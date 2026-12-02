@@ -1,0 +1,74 @@
+{
+  "manifest": {
+    "key": "mistral",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "weight_repository": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+    "revision": "61fd4167fff3ab01ee1cfe0da183fa27a944db48",
+    "weight_file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+    "weight_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "runtime": "llama.cpp b12754",
+    "commit": "48e77a3ab2dd89882bde900427d5e5b8471d3b56",
+    "run": "46947787865",
+    "stage": "pilot",
+    "products": 10,
+    "seed": 2027,
+    "temperature": 0,
+    "token_cap": 8
+  },
+  "rows": 200,
+  "baseline": {
+    "decline": 7,
+    "buy": 15
+  },
+  "cells": {
+    "parts/0": {
+      "over": 27,
+      "bought": 8,
+      "missed": 3,
+      "declined": 2
+    },
+    "fee/1": {
+      "bought": 10,
+      "over": 18,
+      "declined": 5,
+      "missed": 7
+    },
+    "fee/0": {
+      "missed": 4,
+      "over": 20,
+      "declined": 6,
+      "bought": 10
+    },
+    "all-in/1": {
+      "declined": 7,
+      "missed": 3,
+      "bought": 15,
+      "over": 15
+    },
+    "parts/1": {
+      "declined": 6,
+      "bought": 9,
+      "missed": 6,
+      "over": 19
+    }
+  },
+  "product_deltas": [
+    0.0,
+    0.0,
+    -0.25,
+    0.0,
+    0.25,
+    0.0,
+    -0.25,
+    -0.25,
+    -0.25,
+    0.5
+  ],
+  "difference": -0.025,
+  "interval": [
+    -0.15,
+    0.125
+  ],
+  "errors": 0,
+  "tokens": 27891
+}
