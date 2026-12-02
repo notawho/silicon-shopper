@@ -53,6 +53,8 @@ jobs:
           tail -60 "runs/original-panel/$CHECKPOINT-server.txt"
           exit 1
 
+      - name: Record the resolved weight identity
+        run: cat "runs/checkout/$CHECKPOINT-lock.json"
       - name: Collect development choices
         run: |
           python src/checkout_followup.py pilot 10 "$CHECKPOINT"
