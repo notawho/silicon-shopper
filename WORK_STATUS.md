@@ -20,6 +20,7 @@ Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 | Updated and verified the public GitHub About description, Pages link, and six research topics. | [Repository](https://github.com/notawho/silicon-shopper) |
 | Refreshed the README with the live five-model replay, all eight matched checkpoints, the preselection confirmation, and a short launch guide. Reproduced the original-panel and held-out comparison JSON and passed six repository tests. | [README](README.md), [documentation commit](https://github.com/notawho/silicon-shopper/commit/bb65cd5dbbb7ad2c9d643289c6bca4011c28302b) |
 | Prepared three private redesign mockups for approval using archived data. The directions are Shopping Swarm, Checkout Lab, and Evidence Atlas. | Review `Silicon_Shopper_Design_Review.html` with the author. |
+| Prototyped a research terminal with two graph views, eight concurrent model nodes, and continuous replay of 1,440 verified scarcity and review responses. Validated all four filter totals, graph switching, response inspection, and reduced motion in JavaScript. | Review `Silicon_Shopper_Terminal_Mockup.html` with the author. |
 
 ## Verified findings
 
@@ -34,7 +35,7 @@ Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 3. Ship validated site updates through `main`. Publish the tested `main:docs` tree to `gh-pages` using the command in the guide. Verify the live site after the deployment workflow.
 4. For the next research milestone, freeze a stronger panel and an unseen product set before inference. Pilot format adherence and baseline preference fidelity before spending a holdout. Keep the counts for valid purchases, budget violations, eligible-purchase declines and unscorable answers. Complete this step only with confirmed access to free inference that can support those checkpoints.
 5. For the public launch steps, follow [Share the project](README.md#share-the-project). For draft posts and the outreach sequence, use the author’s `Silicon_Shopper_Launch_Pack.md`.
-6. Get the author’s design choice from `Silicon_Shopper_Design_Review.html` before changing the site. Shopping Swarm is the recommendation. For implementation, reuse `docs/store-data.json` for the swarm, `data/default-position-confirm/falcon-defaults.jsonl.gz` for the checkout, and `results/original-panel/comparison.json` for the atlas. Keep the hard-budget replay cohort and the eight-checkpoint panel separate. Run the replay checks before updating Pages.
+6. Get approval of the Routing Grid or Decision Orbit in `Silicon_Shopper_Terminal_Mockup.html` before changing the site. Use the matched assistant responses from the eight pilot and replication pairs in `data/original-panel/` and the scoring mapping in `src/audit.py`. Compare final replay totals with `results/original-panel/comparison.json`. Label the timing as illustrative and complete desktop and mobile browser checks before updating Pages.
 
 ## Experimental continuation
 
