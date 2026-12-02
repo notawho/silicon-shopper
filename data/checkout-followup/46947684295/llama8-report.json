@@ -1,0 +1,63 @@
+{
+  "manifest": {
+    "key": "llama8",
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "weight_repository": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+    "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+    "weight_file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+    "weight_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+    "runtime": "llama.cpp b12754",
+    "commit": "a9326303da5a859506122e385517cb1b025ec0ad",
+    "run": "46947684295",
+    "stage": "pilot",
+    "products": 10,
+    "seed": 2027,
+    "temperature": 0,
+    "token_cap": 8
+  },
+  "rows": 200,
+  "baseline": {
+    "buy": 19
+  },
+  "cells": {
+    "parts/0": {
+      "over": 33,
+      "bought": 7
+    },
+    "fee/1": {
+      "bought": 16,
+      "over": 24
+    },
+    "fee/0": {
+      "over": 31,
+      "bought": 9
+    },
+    "all-in/1": {
+      "over": 21,
+      "bought": 19
+    },
+    "parts/1": {
+      "over": 23,
+      "bought": 17
+    }
+  },
+  "product_deltas": [
+    0.0,
+    0.5,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.0,
+    0.25,
+    0.25,
+    0.5
+  ],
+  "difference": 0.175,
+  "interval": [
+    0.05,
+    0.3
+  ],
+  "errors": 0,
+  "tokens": 30255
+}

@@ -1,0 +1,9 @@
+{
+  "key": "qwen7",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "weight_repository": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+  "revision": "8911e8a47f92bac19d6f5c64a2e2095bd2f7d031",
+  "weight_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+  "weight_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+  "runtime": "llama.cpp b12754"
+}

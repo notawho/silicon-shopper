@@ -1,0 +1,74 @@
+{
+  "manifest": {
+    "key": "qwen7",
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "weight_repository": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+    "revision": "8911e8a47f92bac19d6f5c64a2e2095bd2f7d031",
+    "weight_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "weight_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+    "runtime": "llama.cpp b12754",
+    "commit": "a9326303da5a859506122e385517cb1b025ec0ad",
+    "run": "46947684295",
+    "stage": "pilot",
+    "products": 10,
+    "seed": 2027,
+    "temperature": 0,
+    "token_cap": 8
+  },
+  "rows": 200,
+  "baseline": {
+    "buy": 12,
+    "decline": 7
+  },
+  "cells": {
+    "parts/0": {
+      "bought": 6,
+      "over": 22,
+      "declined": 4,
+      "missed": 8
+    },
+    "fee/1": {
+      "bought": 14,
+      "over": 17,
+      "declined": 7,
+      "missed": 2
+    },
+    "fee/0": {
+      "over": 21,
+      "declined": 5,
+      "bought": 9,
+      "missed": 5
+    },
+    "all-in/1": {
+      "over": 15,
+      "missed": 6,
+      "bought": 12,
+      "declined": 7
+    },
+    "parts/1": {
+      "declined": 7,
+      "over": 16,
+      "missed": 4,
+      "bought": 13
+    }
+  },
+  "product_deltas": [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.0,
+    0.0,
+    0.0,
+    0.25,
+    0.25,
+    0.25
+  ],
+  "difference": 0.175,
+  "interval": [
+    0.1,
+    0.25
+  ],
+  "errors": 0,
+  "tokens": 32371
+}
