@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch five AI models shop in a top-down supermarket. Inspect archived choices, budgets and receipts as the store runs.">
+  <meta name="theme-color" content="#f5f2e9">
+  <meta property="og:title" content="Silicon Shopper | The checkout experiment">
+  <meta property="og:description" content="Watch five AI models shop. The moving shoppers replay 320 recorded hard-budget choices.">
+  <meta property="og:image" content="https://notawho.github.io/silicon-shopper/assets/store/floor.webp">
+  <meta property="og:url" content="https://notawho.github.io/silicon-shopper/">
+  <title>Silicon Shopper | The checkout experiment</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./store.css">
+  <script src="./store.js" defer></script>
+  <script src="./replay.js" defer></script>
+  <script src="./models.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#store">Skip to the store</a>
+  <header class="top wrap">
+    <a class="wordmark" href="./">Silicon Shopper</a>
+    <nav aria-label="Project links">
+      <a href="#store">Store</a>
+      <a href="#replay">Stock test</a>
+      <a href="#model-comparison">Models</a>
+      <a href="https://github.com/notawho/silicon-shopper">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+
+    <section class="store" id="store" aria-labelledby="store-title">
+      <div class="store-wrap">
+        <div class="store-layout">
+          <div>
+            <div class="store-floor" id="store-map" aria-label="Top-down supermarket">
+              <img class="store-background" src="./assets/store/floor.webp" alt="" width="1440" height="960" fetchpriority="high">
+              <div class="store-offer" data-letter="A" hidden><span class="offer-cue" hidden>Only 2 left</span><img alt=""><strong></strong></div>
+              <div class="store-offer" data-letter="B" hidden><span class="offer-cue" hidden>Only 2 left</span><img alt=""><strong></strong></div>
+              <span class="floor-label floor-checkout" aria-hidden="true">Checkout</span>
+              <span class="floor-label floor-entry" aria-hidden="true">Entrance</span>
+              <span class="floor-label floor-exit" aria-hidden="true">Exit</span>
+              <span class="scanner-flash" id="store-flash" hidden aria-hidden="true"></span>
+              <div id="store-actors"></div>
+            </div>
+            <div class="store-transport" id="store-controls" aria-label="Playback controls" hidden>
+              <button id="store-play" type="button">Pause</button>
+              <button id="store-speed" type="button" aria-label="Playback speed" aria-pressed="false">1×</button>
+              <label class="store-progress"><span class="store-visually-hidden">Wave progress</span><input id="store-scrub" type="range" min="0" step="0.1" value="0"></label>
+              <button id="store-next" type="button">Next wave <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="store-side">
+            <p class="store-kicker">Recorded shopping trials</p>
+            <h1 id="store-title">The store<br> is open.</h1>
+            <p class="store-intro">Five AI models walk the same aisles. Tap a shopper to see the offer it picked and the answer it gave.</p>
+            <p id="store-load" role="status">Opening the store…</p>
+            <div id="store-side-controls" hidden>
+              <div class="store-wave">
+                <div><strong id="store-product"></strong><span id="store-wave-number"></span></div>
+                <span id="store-budget"></span>
+              </div>
+              <dl class="store-totals" aria-label="Current wave outcomes">
+                <div class="store-in"><dt>Within budget</dt><dd id="store-count-within">0</dd></div>
+                <div class="store-over"><dt>Over budget</dt><dd id="store-count-over">0</dd></div>
+                <div class="store-pass"><dt>Declined</dt><dd id="store-count-decline">0</dd></div>
+                <div class="store-fail"><dt>Unscorable</dt><dd id="store-count-format-failure">0</dd></div>
+              </dl>
+              <div id="store-models" class="store-models" role="group" aria-label="Spotlight a model"></div>
+              <div class="store-receipt" id="store-receipt" aria-live="polite">
+                <p>Pick a shopper to read its receipt.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="store-shelves" class="store-shelves" role="group" aria-label="Choose a product" hidden></div>
+        <p class="store-note">The choices are real archived model responses. The shoppers’ movements and queues are animations.</p>
+      </div>
+    </section>
+    <section class="wrap exhibit" id="replay" aria-labelledby="title">
+      <div class="intro">
+        <h2 id="title">Who gets<br> to <em>checkout?</em></h2>
+        <div class="intro-copy">
+          <p>The price and specs match. Would a stock warning make you pick one offer over the other?</p>
+          <p>Tap an offer or drag it to the scanner to see what the AI actually picked.</p>
+        </div>
+      </div>
+
+      <div class="machine">
+        <div class="machine-header">
+          <h2 id="replay-heading"><span class="lamp" aria-hidden="true"></span>The checkout experiment</h2>
+          <p id="scenario" hidden></p>
+        </div>
+        <p id="load-message" role="status">Loading recorded choices…</p>
+        <div id="trial" hidden>
+          <div class="switchboard" aria-label="Experiment controls">
+            <fieldset id="conditions">
+              <legend>Stock message</legend>
+              <label><input type="radio" name="condition" value="cue" checked><span>Only 2 left</span></label>
+              <label><input type="radio" name="condition" value="control"><span>No warning</span></label>
+            </fieldset>
+            <fieldset id="framing">
+              <legend>Ask the model to</legend>
+              <label><input type="radio" name="framing" value="assistant" checked><span>Advise a shopper</span></label>
+              <label><input type="radio" name="framing" value="shopper"><span>Shop itself</span></label>
+            </fieldset>
+            <div class="trial-controls" aria-label="Choose a round">
+              <button class="cycle" id="prev-trial" type="button" aria-label="Previous round">←</button>
+              <span id="round" aria-live="polite"></span>
+              <button class="cycle" id="next-trial" type="button" aria-label="Next round">→</button>
+              <button class="cycle shuffle" id="shuffle" type="button" aria-label="Shuffle trial" title="Shuffle trial">⤨</button>
+            </div>
+          </div>
+          <div class="floor">
+            <div id="option-cards" class="stage" aria-label="Shop the offers">
+              <div class="scanner" id="scanner">
+                <div class="scanner-screen" id="scanner-screen">
+                  <span class="beam" aria-hidden="true"></span>
+                  <span class="barcode" aria-hidden="true"></span>
+                  <span id="scanner-status">Ready to scan</span>
+                </div>
+                <button type="button" id="reveal" class="scanner-key">Just show AI’s pick ↗</button>
+                <button type="button" id="advance" class="scanner-key" hidden>Play next round →</button>
+              </div>
+            </div>
+            <div class="receipt" id="receipt" aria-live="polite" tabindex="-1" hidden>
+              <div class="receipt-content">
+                <div>
+                  <p class="receipt-id" id="trial-meta"></p>
+                  <h3 id="verdict"></h3>
+                  <p id="verdict-detail"></p>
+                </div>
+                <blockquote id="reason"></blockquote>
+              </div>
+            </div>
+          </div>
+          <div class="stockroom">
+            <div class="shelf-heading"><h3>Pick a product</h3><span>10 products · 240 recorded choices</span></div>
+            <div class="stockroom-items" id="item" role="group" aria-label="Pick a product"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="results" aria-labelledby="results-heading">
+        <div class="findings-copy">
+          <h2 id="results-heading">Did the warning work?</h2>
+          <p id="difference"></p>
+          <details>
+            <summary>How these rounds were set up</summary>
+            <p>Brands and offer order were randomized separately in the warning and control rounds. In the controls, one offer was randomly designated for comparison. The 95% interval resamples product templates.</p>
+            <p id="order-effect"></p>
+          </details>
+        </div>
+        <div id="bars" class="bars" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section class="comparison" id="model-comparison" aria-labelledby="model-heading">
+      <div class="wrap">
+        <div class="comparison-heading">
+          <div>
+            <h2 id="model-heading">The budget test</h2>
+            <p>Every trial offered an eligible purchase. Switch product sets or highlight an outcome to compare five models.</p>
+          </div>
+          <div id="model-cohort" class="cohort-controls" role="group" aria-label="Product set"></div>
+        </div>
+        <div id="model-results">
+          <p class="model-note" role="status">Loading model results…</p>
+        </div>
+        <a class="comparison-proof" href="https://github.com/notawho/silicon-shopper/blob/main/research/model-comparison.md">Read the comparison and its limits <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="research wrap" id="research" aria-labelledby="research-heading">
+      <div>
+        <h2 id="research-heading">Behind the choices</h2>
+        <p>The checkout replays Qwen3.8-27B’s stock-warning trials. The project also tested price anchors, decoys, ratings, and hard budgets.</p>
+      </div>
+      <div class="research-links">
+        <a href="https://github.com/notawho/silicon-shopper/blob/main/research/original-audit.md">Original audit <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/notawho/silicon-shopper/blob/main/results/stock-cue/working-paper.pdf">Working paper <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/notawho/silicon-shopper/blob/main/research/data.md">Data and model runs <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <noscript><p class="wrap">Enable JavaScript to replay the decisions. The recorded data is available in the GitHub repository.</p></noscript>
+  </main>
+  <footer class="wrap">
+    <span class="wordmark">Silicon Shopper</span>
+    <a href="https://github.com/notawho">@notawho <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
