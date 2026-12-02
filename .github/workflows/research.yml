@@ -50,6 +50,10 @@ jobs:
         run: |
           python src/export_model_results.py
           git diff --exit-code -- docs/model-data.json docs/store-data.json results/model-screen/comparison.json
+      - name: Verify disjoint Phi shards and reassembly
+        run: |
+          python src/merge_panel_shards.py data/original-panel/phi-shards/phi-replication-*.jsonl.gz --output /tmp/phi-replication.jsonl.gz
+          cmp <(gzip -dc /tmp/phi-replication.jsonl.gz) <(gzip -dc data/original-panel/phi-replication.jsonl.gz)
       - name: Verify the original model panel archives
         run: |
           python src/analyze_original_panel.py data/original-panel --output runs-original-panel.json

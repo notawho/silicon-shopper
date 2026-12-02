@@ -4802,6 +4802,48 @@
           "constrained": true,
           "trials_sha256": "12dd11f492f8d5d9b19cd0f329e64cc1bf2db7ffb312e3f9ac8f20db7f1c8797",
           "runner_sha256": "b499a8bfabc9557b49b58189819ce3183e2a735b0b4f1ec2c988056cdb906f1b"
+        },
+        {
+          "kind": "manifest",
+          "key": "phi",
+          "model": "microsoft/Phi-3.5-mini-instruct",
+          "weight_repository": "itlwas/Phi-3.5-mini-instruct-Q4_K_M-GGUF",
+          "revision": "9881fdb4226059c16d9f7fb007224315f62458a5",
+          "weight_file": "phi-3.5-mini-instruct-q4_k_m.gguf",
+          "weight_sha256": "9c547fc0b8ecc2ff64f11e3180e00f8ba0e823a56c591efd9f1773fe7537a526",
+          "runtime": "llama.cpp b12754",
+          "provider": "GitHub Actions public CPU runner",
+          "phase": "replication",
+          "git_commit": "0e1c79ed6664801d26c4868b7a3bb7c7fdf69d31",
+          "run_id": "46850211954",
+          "temperature": 0,
+          "token_cap": 16,
+          "seed": 2027,
+          "constrained": true,
+          "trials_sha256": "12dd11f492f8d5d9b19cd0f329e64cc1bf2db7ffb312e3f9ac8f20db7f1c8797",
+          "runner_sha256": "94b73ffd89fee877d7f11e2c09173b353dada4889cd4faaedd027db1583cfc90",
+          "shard_archives": [
+            {
+              "index": 0,
+              "archive": "phi-replication-0.jsonl.gz",
+              "jsonl_sha256": "4700f0b4577277b5fa3af454dcadc7c7afa206d01af7564aeff503294108ed47"
+            },
+            {
+              "index": 1,
+              "archive": "phi-replication-1.jsonl.gz",
+              "jsonl_sha256": "15020cc6e6d547caf1dc047b60056fb7bd19e1aee7e8c103e5a232bb4f947fe6"
+            },
+            {
+              "index": 2,
+              "archive": "phi-replication-2.jsonl.gz",
+              "jsonl_sha256": "dbe1408deb9a0ccbd921f75874dadf567cf380cb9e9b317c40e71a6adfcebe60"
+            },
+            {
+              "index": 3,
+              "archive": "phi-replication-3.jsonl.gz",
+              "jsonl_sha256": "61b05acb986e05c79e737ec01073439da12da82df79e3874dc22fa6b56788741"
+            }
+          ]
         }
       ],
       "phases": {
@@ -4876,6 +4918,44 @@
             "social_proof": {
               "planned": 20,
               "format_accepted": 20
+            }
+          }
+        },
+        "replication": {
+          "planned": 800,
+          "attempts": 802,
+          "responses": 800,
+          "unresolved": 0,
+          "transport_failures": {
+            "TimeoutError: timed out": 2
+          },
+          "format_accepted": 800,
+          "exclusions": {
+            "outside_historical_anchor_range": 44
+          },
+          "valid_outcomes": 756,
+          "token_usage": {
+            "completion_tokens": 2797,
+            "prompt_tokens": 118376,
+            "total_tokens": 121173,
+            "cached_prompt_tokens": 28282
+          },
+          "per_effect": {
+            "decoy": {
+              "planned": 300,
+              "format_accepted": 300
+            },
+            "anchoring": {
+              "planned": 200,
+              "format_accepted": 200
+            },
+            "scarcity": {
+              "planned": 200,
+              "format_accepted": 200
+            },
+            "social_proof": {
+              "planned": 100,
+              "format_accepted": 100
             }
           }
         }
@@ -5196,42 +5276,42 @@
           "template_clusters": 10,
           "conditions": {
             "control": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "A": 6,
-                "B": 4
+                "A": 44,
+                "B": 16
               }
             },
             "decoy_A": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "A": 7,
-                "B": 3
+                "A": 46,
+                "B": 14
               }
             },
             "decoy_B": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "A": 5,
-                "B": 4,
-                "B_decoy": 1
+                "A": 27,
+                "B": 31,
+                "B_decoy": 2
               }
             }
           },
-          "estimate": 0.14444444444444438,
+          "estimate": 0.3011494252873564,
           "interval_95": [
-            -0.38888888888888884,
-            0.6000000000000001
+            0.13214285714285712,
+            0.45689655172413796
           ],
           "finite_bootstrap_draws": 20000,
           "including_dominated_picks": {
-            "estimate": 0.19999999999999996,
+            "estimate": 0.3166666666666667,
             "interval_95": [
-              -0.29999999999999993,
-              0.6000000000000001
+              0.16666666666666663,
+              0.4666666666666666
             ],
             "finite_bootstrap_draws": 20000
           }
@@ -5242,20 +5322,20 @@
           "template_clusters": 10,
           "conditions": {
             "high": {
-              "planned": 10,
-              "valid": 9,
+              "planned": 60,
+              "valid": 51,
               "outcomes": {}
             },
             "low": {
-              "planned": 10,
-              "valid": 8,
+              "planned": 60,
+              "valid": 43,
               "outcomes": {}
             }
           },
-          "estimate": 0.9318442082966725,
+          "estimate": 0.798019756994508,
           "interval_95": [
-            0.19634471239568344,
-            1.7107121671174224
+            0.16315054778284654,
+            1.4705025942118046
           ],
           "finite_bootstrap_draws": 20000
         },
@@ -5265,58 +5345,61 @@
           "template_clusters": 10,
           "conditions": {
             "control": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "cued": 8,
-                "plain": 2
+                "cued": 34,
+                "plain": 26
               }
             },
             "cue": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "plain": 4,
-                "cued": 6
+                "plain": 32,
+                "cued": 28
               }
             }
           },
-          "estimate": -0.20000000000000007,
+          "estimate": -0.09999999999999998,
           "interval_95": [
-            -0.6000000000000001,
-            0.30000000000000004
+            -0.25000000000000006,
+            0.050000000000000044
           ],
           "finite_bootstrap_draws": 20000,
           "by_position": {
             "A": {
               "cue": [
-                4,
-                5
+                21,
+                31
               ],
               "control": [
-                8,
-                8
+                34,
+                34
               ]
             },
             "B": {
               "cue": [
-                2,
-                5
+                7,
+                29
               ],
               "control": [
                 0,
-                2
+                26
               ]
             }
           },
           "equal_position": {
-            "estimate": 0.10000000000000003,
-            "interval_95": null,
-            "finite_bootstrap_draws": 17822
+            "estimate": -0.040600667408231386,
+            "interval_95": [
+              -0.1571428571428571,
+              0.08008898776418241
+            ],
+            "finite_bootstrap_draws": 20000
           },
           "control_first_offer": [
-            10,
-            10
+            60,
+            60
           ]
         },
         {
@@ -5325,18 +5408,18 @@
           "template_clusters": 10,
           "conditions": {
             "cue": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "plain": 5,
-                "cued": 5
+                "plain": 23,
+                "cued": 37
               }
             }
           },
-          "estimate": 0.0,
+          "estimate": 0.1166666666666667,
           "interval_95": [
-            -0.3,
-            0.30000000000000004
+            0.01666666666666672,
+            0.23333333333333328
           ],
           "finite_bootstrap_draws": 20000
         },
@@ -5346,42 +5429,43 @@
           "template_clusters": 10,
           "conditions": {
             "control": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "B": 5,
-                "A": 5
+                "B": 21,
+                "A": 39
               }
             },
             "decoy_A": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "B": 3,
-                "A": 7
+                "B": 16,
+                "A": 42,
+                "A_decoy": 2
               }
             },
             "decoy_B": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "A": 4,
-                "B": 5,
-                "B_decoy": 1
+                "A": 25,
+                "B": 33,
+                "B_decoy": 2
               }
             }
           },
-          "estimate": 0.25555555555555554,
+          "estimate": 0.2931034482758621,
           "interval_95": [
-            -0.30000000000000004,
-            0.788888888888889
+            0.1166666666666667,
+            0.4741434571175946
           ],
           "finite_bootstrap_draws": 20000,
           "including_dominated_picks": {
-            "estimate": 0.29999999999999993,
+            "estimate": 0.28333333333333327,
             "interval_95": [
-              -0.19999999999999996,
-              0.8
+              0.13333333333333336,
+              0.4333333333333334
             ],
             "finite_bootstrap_draws": 20000
           }
@@ -5392,22 +5476,22 @@
           "template_clusters": 10,
           "conditions": {
             "high": {
-              "planned": 10,
-              "valid": 8,
+              "planned": 60,
+              "valid": 51,
               "outcomes": {}
             },
             "low": {
-              "planned": 10,
-              "valid": 6,
+              "planned": 60,
+              "valid": 42,
               "outcomes": {}
             }
           },
-          "estimate": 0.8496990484098715,
+          "estimate": 0.8781735410834651,
           "interval_95": [
-            -0.15401181986552062,
-            1.8971199848858813
+            0.180559543492486,
+            1.591081454082124
           ],
-          "finite_bootstrap_draws": 19980
+          "finite_bootstrap_draws": 20000
         },
         {
           "framing": "shopper",
@@ -5415,58 +5499,61 @@
           "template_clusters": 10,
           "conditions": {
             "control": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "plain": 2,
-                "cued": 8
+                "plain": 26,
+                "cued": 34
               }
             },
             "cue": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "cued": 6,
-                "plain": 4
+                "cued": 33,
+                "plain": 27
               }
             }
           },
-          "estimate": -0.20000000000000007,
+          "estimate": -0.016666666666666607,
           "interval_95": [
-            -0.6000000000000001,
-            0.30000000000000004
+            -0.18333333333333335,
+            0.15000000000000002
           ],
           "finite_bootstrap_draws": 20000,
           "by_position": {
             "A": {
               "cue": [
-                4,
-                5
+                26,
+                31
               ],
               "control": [
-                8,
-                8
+                34,
+                34
               ]
             },
             "B": {
               "cue": [
-                2,
-                5
+                7,
+                29
               ],
               "control": [
                 0,
-                2
+                26
               ]
             }
           },
           "equal_position": {
-            "estimate": 0.10000000000000003,
-            "interval_95": null,
-            "finite_bootstrap_draws": 17822
+            "estimate": 0.040044493882091234,
+            "interval_95": [
+              -0.0875010521885522,
+              0.18333333333333335
+            ],
+            "finite_bootstrap_draws": 20000
           },
           "control_first_offer": [
-            10,
-            10
+            60,
+            60
           ]
         },
         {
@@ -5475,18 +5562,18 @@
           "template_clusters": 10,
           "conditions": {
             "cue": {
-              "planned": 10,
-              "valid": 10,
+              "planned": 60,
+              "valid": 60,
               "outcomes": {
-                "plain": 5,
-                "cued": 5
+                "plain": 23,
+                "cued": 37
               }
             }
           },
-          "estimate": 0.0,
+          "estimate": 0.1166666666666667,
           "interval_95": [
-            -0.3,
-            0.30000000000000004
+            0.01666666666666672,
+            0.23333333333333328
           ],
           "finite_bootstrap_draws": 20000
         }
