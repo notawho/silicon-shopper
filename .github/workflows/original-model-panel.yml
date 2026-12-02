@@ -1,0 +1,77 @@
+name: Original four-effect model panel
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/original-model-panel.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  original-panel:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/cross-model-original')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 52
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        checkpoint: [qwen, smollm, falcon, olmo, granite, gemma, phi, tinyllama]
+    env:
+      CHECKPOINT: ${{ matrix.checkpoint }}
+      LLAMA_VERSION: b12754
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065b
+        with:
+          python-version: '3.12'
+      - name: Download and verify pinned inference runtime
+        run: |
+          mkdir -p runs/original-panel "$RUNNER_TEMP/llama"
+          archive="$RUNNER_TEMP/llama.tar.gz"
+          curl -fLsS --retry 3 "https://github.com/ggml-org/llama.cpp/releases/download/$LLAMA_VERSION/llama-$LLAMA_VERSION-bin-ubuntu-x64.tar.gz" -o "$archive"
+          sha256sum --check <<<"213a083eaf5beed7b525e3e87686f8135b00a8ad8ee0f408c1fe5148169d6c19  $archive"
+          tar -xzf "$archive" -C "$RUNNER_TEMP/llama"
+          find "$RUNNER_TEMP/llama" -name llama-server -type f -print -quit | sed 's/^/LLAMA_SERVER=/' >> "$GITHUB_ENV"
+          python -m pip install numpy==2.3.5
+      - name: Pin weights and start zero-cost inference server
+        run: |
+          python src/run_original_panel.py prepare "$CHECKPOINT" "$RUNNER_TEMP/model.gguf" "runs/original-panel/$CHECKPOINT-lock.json"
+          export LD_LIBRARY_PATH="$(dirname "$LLAMA_SERVER")"
+          "$LLAMA_SERVER" --version
+          "$LLAMA_SERVER" --host 127.0.0.1 --port 8081 --model "$RUNNER_TEMP/model.gguf" --alias "$CHECKPOINT" --jinja --ctx-size 6144 --parallel 6 --threads 4 --threads-batch 4 --n-gpu-layers 0 >"runs/original-panel/$CHECKPOINT-server.txt" 2>&1 &
+          server_pid=$!
+          for attempt in {1..90}; do
+            if curl -fsS http://127.0.0.1:8081/health >/dev/null 2>&1; then exit 0; fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              tail -60 "runs/original-panel/$CHECKPOINT-server.txt"
+              exit 1
+            fi
+            sleep 1
+          done
+          tail -60 "runs/original-panel/$CHECKPOINT-server.txt"
+          exit 1
+      - name: Run balanced format diagnostic and pilot
+        run: |
+          python src/run_original_panel.py run diagnostic "runs/original-panel/$CHECKPOINT-lock.json" "runs/original-panel/$CHECKPOINT-diagnostic.jsonl"
+          python src/run_original_panel.py run pilot "runs/original-panel/$CHECKPOINT-lock.json" "runs/original-panel/$CHECKPOINT-pilot.jsonl"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-pilot-${{ matrix.checkpoint }}
+          path: |
+            runs/original-panel/*-lock.json
+            runs/original-panel/*-diagnostic.jsonl
+            runs/original-panel/*-pilot.jsonl
+          retention-days: 14
+      - name: Run the remaining matched archived stimuli
+        run: |
+          python src/run_original_panel.py run replication "runs/original-panel/$CHECKPOINT-lock.json" "runs/original-panel/$CHECKPOINT-replication.jsonl"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-panel-${{ matrix.checkpoint }}
+          path: runs/original-panel/
+          retention-days: 14
