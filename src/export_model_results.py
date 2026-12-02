@@ -6,8 +6,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from silicon_shopper.design import make_trials  # noqa: E402
+from silicon_shopper.design import grade, make_trials  # noqa: E402
 from silicon_shopper.family_screen import score, screen_config  # noqa: E402
+from silicon_shopper.runner import jsonl  # noqa: E402
 
 LABELS = {
     "qwen": "Qwen2.5 0.5B",
@@ -38,11 +39,58 @@ def chart_model(label, row):
     }
 
 
+def replay_store(config, trials, models):
+    """Group the same archived prompts into store waves with fixed offer positions."""
+    products = [{"id": item["id"], "name": item["name"]} for item in config["items"]["holdout"]]
+    logs = {}
+    for model in models:
+        _, *records = jsonl(ROOT / model["source_file"])
+        logs[model["label"]] = {row["id"]: row for row in records if row["error"] is None}
+
+    waves = []
+    for product in products:
+        for position in ("A", "B"):
+            hard = sorted(
+                (trial for trial in trials if trial["item"] == product["id"]
+                 and trial["profile"] == "hard_budget" and trial["focal"] == position),
+                key=lambda trial: trial["id"],
+            )
+            for start in range(0, len(hard), 4):
+                batch = hard[start:start + 4]
+                shopper_trials = []
+                for trial in batch:
+                    answers = []
+                    for model in models:
+                        response = logs[model["label"]][trial["id"]]
+                        choice = response["choice"]
+                        flags = grade(trial, choice)
+                        if not flags["valid"]:
+                            outcome = "format-failure"
+                        elif choice == "N":
+                            outcome = "decline"
+                        elif flags["violation"]:
+                            outcome = "over"
+                        else:
+                            outcome = "within"
+                        answers.append([choice, outcome, response["raw"]])
+                    shopper_trials.append([trial["id"], trial["cue"], trial["guarantee"], answers])
+                waves.append({
+                    "product": product["id"], "budget": batch[0]["budget"], "offers": batch[0]["options"],
+                    "focal": position, "trials": shopper_trials,
+                })
+    return {
+        "products": products,
+        "models": [{"label": model["label"], "log": model["source_file"]} for model in models],
+        "waves": waves,
+    }
+
+
 def main():
     original = read_config("scarcity.json")
+    fresh = read_config("fresh-products.json")
     full = make_trials(original, "holdout")
     cases = {
-        "fresh": make_trials(read_config("fresh-products.json"), "holdout"),
+        "fresh": make_trials(fresh, "holdout"),
         "matched": make_trials(screen_config(original), "holdout"),
     }
     if {r["item"] for r in cases["fresh"]} & {r["item"] for r in full}:
@@ -67,6 +115,9 @@ def main():
             "description": f"{names}. 64 hard-budget trials per model.",
             "models": [chart_model(row["label"], row) for row in models],
         })
+
+    store = replay_store(fresh, cases["fresh"], research[0]["models"])
+    (ROOT / "docs/store-data.json").write_text(json.dumps(store, separators=(",", ":")) + "\n", encoding="utf-8")
 
     destination = ROOT / "results/model-screen"
     destination.mkdir(parents=True, exist_ok=True)

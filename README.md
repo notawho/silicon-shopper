@@ -2,7 +2,7 @@
 
 **When AI becomes the buyer**
 
-[Try the live replay](https://notawho.github.io/silicon-shopper/) · [Compare the models](https://notawho.github.io/silicon-shopper/#model-comparison) · [Read the working paper](results/stock-cue/working-paper.pdf) · [Changelog](CHANGELOG.md)
+[Watch the AI supermarket](https://notawho.github.io/silicon-shopper/) · [Compare the models](https://notawho.github.io/silicon-shopper/#model-comparison) · [Read the working paper](results/stock-cue/working-paper.pdf) · [Changelog](CHANGELOG.md)
 
 I started Silicon Shopper to see how a language model would react to the things we see when shopping online, like a pricing decoy or an “Only 2 left” label. The follow-up gave models a more specific question: could they stick to a buyer’s budget and warranty preference when the product page changed?
 
@@ -51,7 +51,7 @@ python -m silicon_shopper --phase holdout analyze data/stock-cue/holdout-qwen.js
 python -m unittest discover -s tests -v
 ```
 
-For the demo, run `python -m http.server 8080 --directory docs` and open <http://localhost:8080>. Pick from ten illustrated products, change the stock warning or shopper role, and scan an offer to reveal a recorded choice. The budget exhibit lets you compare outcomes across product sets and models. [Run a new benchmark](research/TOOLKIT.md) · [Demo source and deployment](research/DEMO.md) · [Original experiment setup](methods.md)
+For the demo, run `python -m http.server 8080 --directory docs` and open <http://localhost:8080>. The autoplay supermarket animates all 320 fresh-product hard-budget responses from five models. Pause the store, select a shopper and inspect its archived response. The stock-warning replay, budget comparison and original evidence are also available on the site. [Run a new benchmark](research/TOOLKIT.md) · [Demo source and deployment](research/DEMO.md) · [Original experiment setup](methods.md)
 
 ## More from the project
 
