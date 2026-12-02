@@ -16,6 +16,7 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 from audit import FRAMINGS, load_trials
+from default_trials import DESIGN, default_cases
 from original_prompts import FRAMINGS as SYSTEM, build_prompt
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -69,6 +70,8 @@ def lock_weights(key, weights, lock):
 
 
 def prompt_for(trial, framing):
+    if trial["effect"] == "default":
+        return trial["prompt"]
     framing_prompt = SYSTEM[framing].split("Always reply", 1)[0].strip()
     if trial["effect"] == "anchoring":
         trial = {**trial, "anchor": float(trial["anchor"])}
@@ -100,6 +103,8 @@ def parse_answer(trial, raw):
 
 
 def schedule(phase):
+    if phase == "defaults":
+        return default_cases()
     rows = list(load_trials().values())
     if phase == "diagnostic":
         # Two hash-selected products per effect, all their conditions, both framings.
@@ -135,6 +140,8 @@ def run_phase(phase, lock, out, endpoint, workers):
                 "temperature": 0, "token_cap": TOKEN_CAP, "seed": SEED,
                 "constrained": phase != "diagnostic", "trials_sha256": digest(ROOT / "data/trials.csv"),
                 "runner_sha256": digest(Path(__file__))}
+    if phase == "defaults":
+        manifest["default_design_sha256"] = digest(DESIGN)
     previous = [json.loads(line) for line in out.read_text().splitlines()] if out.exists() else []
     if previous:
         comparable = {k: v for k, v in manifest.items() if k not in {"git_commit", "run_id"}}
@@ -202,7 +209,7 @@ def main():
     prepare.add_argument("weights", type=Path)
     prepare.add_argument("lock", type=Path)
     run = actions.add_parser("run")
-    run.add_argument("phase", choices=["diagnostic", "pilot", "replication"])
+    run.add_argument("phase", choices=["diagnostic", "pilot", "replication", "defaults"])
     run.add_argument("lock", type=Path)
     run.add_argument("output", type=Path)
     run.add_argument("--endpoint", default="http://127.0.0.1:8081/v1/chat/completions")
