@@ -1,67 +1,65 @@
 # Silicon Shopper
 
-**When AI becomes the buyer**
+**How do AI models decide what to buy?**
 
-[Watch the AI supermarket](https://notawho.github.io/silicon-shopper/) · [Compare the models](https://notawho.github.io/silicon-shopper/#model-comparison) · [Read the working paper](results/stock-cue/working-paper.pdf) · [Changelog](CHANGELOG.md)
+[Watch the live supermarket](https://notawho.github.io/silicon-shopper/) · [Compare budget outcomes](https://notawho.github.io/silicon-shopper/#model-comparison) · [Browse the raw data](research/data.md) · [Read the stock-cue working paper](results/stock-cue/working-paper.pdf)
 
-I started Silicon Shopper to see how a language model would react to the things we see when shopping online, like a pricing decoy or an “Only 2 left” label. The follow-up gave models a more specific question: could they stick to a buyer’s budget and warranty preference when the product page changed?
+Silicon Shopper tests how price anchors, decoys, stock warnings, review counts, and checkout defaults affect AI shopping choices. It also tests whether models buy an eligible product when given a hard budget. The experiments use fictional listings and archived model responses.
 
-## Original four effects across models
+## Try the live demo
 
-[Cross-model results and raw evidence](research/original-panel-results.md) cover **all 960 original cases in eight open-weight checkpoints** using a compact response format. Each model also ran a separate format diagnostic. The new runs used pinned open weights on public CPU runners at zero cost. [Free inference provider matrix](research/inference-availability.md) · [Preselection pilot](research/default-position-results.md) · [Held-out Falcon replication](research/default-position-confirm-results.md)
+The [autoplay store](https://notawho.github.io/silicon-shopper/#store) replays **320 hard-budget responses from five models** on a standing desk, tire inflator, dehumidifier, and label printer. Pause a wave, spotlight a model, or click a shopper to see what it chose and read the archived reply. The paths and timing are illustrated. The [stock-warning replay](https://notawho.github.io/silicon-shopper/#replay) lets you compare matched listings directly.
 
-## What happens under a hard budget?
+## What the experiments found
 
-Five small open-weight checkpoints ran the same 128 prompts each on four new fictional products: a standing desk, a tire inflator, a dehumidifier, and a label printer. Three of those checkpoints also answered 128 matched prompts drawn from the original holdout. Together the two screens add **1,024 genuine responses**. On the fresh products, Granite bought within budget in **58 of 64** trials. OLMo declined an eligible purchase in **58 of 64** trials. Looking only at budget violations would miss the difference. [Full counts and limits](research/model-comparison.md) · [Raw response archives](data/model-screen/)
+| Experiment | Result | Reproduce or inspect |
+|---|---|---|
+| **Original four effects** | Across 960 cases, the historical Qwen3.8-27B checkpoint chose the stock-labeled product in **2/60** shopping-assistant trials, compared with **32/60** for the designated offer in the no-warning control. It chose the first offer in **58/60** no-warning trials. Its stated maximum price was **2.09×** higher with the high reference price. | [Audit and uncertainty](research/original-audit.md) · [Original data](data/) |
+| **Same four effects, eight checkpoints** | All eight checkpoints completed the same **960 behavioural cases per model** across decoy, anchoring, scarcity, and review information. The position-balanced stock-warning effect was **0.0 pp in five of eight checkpoints** in the assistant task. | [Results by model and effect](research/original-panel-results.md) · [Raw logs and exact weight revisions](data/original-panel/) |
+| **Hard budget, five checkpoints** | On four fresh products, **Granite bought within budget in 58/64** hard-budget trials. **OLMo declined in 58/64** despite an eligible offer in each trial. The matched and fresh product screens added **1,024** new responses. | [Both cohorts and all outcome counts](research/model-comparison.md) · [Raw logs](data/model-screen/) |
+| **Stock warning and dispatch guarantee** | In the held-out products, Qwen2.5-0.5B selected the stock-labeled offer **14.1 pp more often** without a dispatch guarantee. SmolLM2 failed a prespecified format threshold in one condition, so its result is exploratory. | [Frozen protocol](research/holdout-plan.md) · [Working paper](research/working-paper.md#43-held-out-results) |
+| **Preselection, two vs five offers** | A four-model pilot motivated a frozen 40-product test. On the held-out products, Falcon3-1B’s preselection effect was **+48.8 pp with two offers** and **0.0 pp with five**, with first and last positions weighted equally. | [Pilot](research/default-position-results.md) · [Held-out result](research/default-position-confirm-results.md) · [Raw logs](data/default-position-confirm/) |
 
-## Which models did we test?
+## Models and execution
 
-| Study | Model | Recorded responses | Main result |
-|---|---|---:|---|
-| Original four-effect study | Qwen3.8-27B via Groq | 960 trial-by-framing cases | With a stock warning, it chose the labeled item in **2 of 60** assistant trials. In the no-warning control it chose the designated comparison item in **32 of 60**. |
-| Budget and stock follow-up | Qwen2.5-0.5B-Instruct | 256 pilot + 1,024 holdout | It chose an over-budget product in **180 of 512** scorable hard-budget trials (35.2%). |
-| Budget and stock follow-up | SmolLM2-360M-Instruct | 256 pilot + 1,024 holdout | It chose an over-budget product in **180 of 502** scorable hard-budget trials (35.9%). |
+The latest round produced **8,640 genuine responses at $0** using pinned open weights on public CPU runners. It includes 7,680 behavioural responses, 256 format diagnostics, 384 preselection pilot responses, and 320 held-out preselection responses.
 
-Falcon3-1B-Instruct, OLMo-2-0425-1B-Instruct and Granite 3.3 2B Instruct each added 128 matched prompts and 128 fresh-product prompts. The two earlier follow-up models also answered the 128 fresh-product prompts each. The original study logged 1,014 attempts including retries. The lightweight follow-up checkpoints ran on free public CPU runners. Gemini and gpt-oss appeared only in incomplete setup runs for the original study. The experiments used fictional products and prompted model choices. [Raw logs, exact checkpoints and run records](research/data.md)
+| Checkpoint in the matched panel | Five-model budget screen |
+|---|---|
+| `Qwen/Qwen2.5-0.5B-Instruct` | Yes |
+| `HuggingFaceTB/SmolLM2-360M-Instruct` | Yes |
+| `tiiuae/Falcon3-1B-Instruct` | Yes |
+| `allenai/OLMo-2-0425-1B-Instruct` | Yes |
+| `ibm-granite/granite-3.3-2b-instruct` | Yes |
+| `google/gemma-3-1b-it` | — |
+| `microsoft/Phi-3.5-mini-instruct` | — |
+| `TinyLlama/TinyLlama-1.1B-Chat-v1.0` | — |
 
-## What changed the model’s choices?
+The historical Qwen3.8-27B run used Groq and different decoding settings. The eight-model panel used quantized checkpoints and a constrained response format. Only **138/256** unconstrained diagnostic answers met the requested format, so format reliability is reported separately. Results apply to the checkpoints, prompts, and synthetic products tested. Larger recent models and live stores remain untested in the matched panel. [Model manifests, execution and exclusions](research/original-panel-results.md#execution-and-format-reliability) · [Free inference availability](research/inference-availability.md)
 
-In the original study, I used 40 fictional product templates across four experiments and tested two prompt framings on Qwen3.8-27B. The same model made both the shopping-assistant choices and the shopper role-play choices.
+## Reproduce from the archive
 
-| Original experiment | Shopping assistant | Shopper role-play |
-|---|---:|---:|
-| Premium option picked with a premium-oriented decoy vs a budget-oriented decoy | 66% vs 37% | 60% vs 30% |
-| Stated maximum price with a high vs low anchor | 2.09× | 2.19× |
-| Focal item picked with a low-stock warning vs the designated no-warning control | 2/60 vs 32/60 | 8/60 vs 32/60 |
-| Picked 4.3 stars with 18,240 ratings over 4.6 stars with 37 | 59/60 | 58/59 |
-
-The model also picked the **first-listed option in 58 of 60 no-warning trials** in each framing. The stock-warning effect persisted when the two display positions were weighted equally. The audit reports corrected anchoring intervals, exclusions, and the original recorded counts. [Original audit](research/original-audit.md)
-
-## Does a dispatch guarantee change the stock-warning effect?
-
-The follow-up ran the same two checkpoints on eight pilot templates, then 32 unseen holdout templates. The prompts varied the stock warning, dispatch guarantee, option order and wording while keeping the product facts fixed. The hard-budget trials had an eligible alternative.
-
-On the holdout, Qwen2.5-0.5B selected the stock-labeled option **14.1 percentage points more often** without a guarantee. SmolLM2 showed the expected direction of attenuation but fell below the prespecified response-format threshold in one condition, so its result is exploratory. The two checkpoints gave different answers to the fulfillment-risk hypothesis. [Frozen design](research/holdout-plan.md) · [Holdout estimates and robustness checks](research/working-paper.md#43-held-out-results)
-
-## Run it yourself
-
-The archived data and analyses run locally without an API key.
+Run from the repository root with Python. These commands use the committed responses and require no API keys.
 
 ```sh
 python -m pip install -r requirements.txt
 python src/audit.py
 python src/export_model_results.py
-python -m silicon_shopper --phase holdout analyze data/stock-cue/holdout-qwen.jsonl.gz
+python src/analyze_original_panel.py data/original-panel --output /tmp/original-panel.json
+diff -u results/original-panel/comparison.json /tmp/original-panel.json
+python src/analyze_defaults.py data/default-position-confirm --confirmatory --output /tmp/default-confirm.json
+diff -u results/default-position-confirm/comparison.json /tmp/default-confirm.json
 python -m unittest discover -s tests -v
 ```
 
-For the demo, run `python -m http.server 8080 --directory docs` and open <http://localhost:8080>. The autoplay supermarket animates all 320 fresh-product hard-budget responses from five models. Pause the store, select a shopper and inspect its archived response. The stock-warning replay, budget comparison and original evidence are also available on the site. [Run a new benchmark](research/TOOLKIT.md) · [Demo source and deployment](research/DEMO.md) · [Original experiment setup](methods.md)
+To preview the site locally, run `python -m http.server 8080 --directory docs` and open <http://localhost:8080>. [Run new inference](research/TOOLKIT.md) · [Deploy the demo](research/DEMO.md) · [Original experiment setup](methods.md)
 
-## More from the project
+## Share the project
 
-- [Literature review and research direction](research/literature.md)
-- [Charts and shareable carousel](results/audited/silicon-shopper-carousel.pdf)
-- [Commercial implications for shopping agents and merchants](research/commercial.md)
-- [Project status](PROJECT_STATUS.md) · [Continuation checkpoint](WORK_STATUS.md) · [Contributions and AI use](research/AI-USE.md) · [Citation](CITATION.cff) · [Contributing](CONTRIBUTING.md)
+1. Open the [live demo](https://notawho.github.io/silicon-shopper/) and pause the store on a wave you can explain.
+2. For a LinkedIn document post, attach the [five-page carousel](results/audited/silicon-shopper-carousel.pdf) and add the demo link to the caption. The carousel covers the original study and audit.
+3. For a cross-model follow-up, use the [position-balanced stock-warning figure](results/original-panel/stock-warning-position.png) and link to the [eight-checkpoint results](research/original-panel-results.md). Identify the eight checkpoints and the shopping-assistant framing in the caption.
+
+[Launch research and reading](research/literature.md) · [Commercial implications](research/commercial.md) · [Changelog](CHANGELOG.md) · [Work checkpoint](WORK_STATUS.md) · [AI use](research/AI-USE.md) · [Citation](CITATION.cff)
 
 [@notawho](https://github.com/notawho)
