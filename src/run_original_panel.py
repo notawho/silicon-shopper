@@ -133,7 +133,7 @@ def schedule(phase):
     return run
 
 
-def run_phase(phase, lock, out, endpoint, workers):
+def run_phase(phase, lock, out, endpoint, workers, shard_index=0, shards=1):
     manifest = {**json.loads(lock.read_text()), "kind": "manifest", "phase": phase,
                 "provider": "GitHub Actions public CPU runner" if os.getenv("GITHUB_ACTIONS") else "local CPU",
                 "git_commit": os.getenv("GITHUB_SHA"), "run_id": os.getenv("GITHUB_RUN_ID"),
@@ -142,6 +142,8 @@ def run_phase(phase, lock, out, endpoint, workers):
                 "runner_sha256": digest(Path(__file__))}
     if phase == "defaults":
         manifest["default_design_sha256"] = digest(DESIGN)
+    if shards > 1:
+        manifest.update(shard_index=shard_index, shards=shards)
     previous = [json.loads(line) for line in out.read_text().splitlines()] if out.exists() else []
     if previous:
         comparable = {k: v for k, v in manifest.items() if k not in {"git_commit", "run_id"}}
@@ -149,7 +151,10 @@ def run_phase(phase, lock, out, endpoint, workers):
             raise ValueError("Resume manifest does not match the requested inference conditions")
         manifest = previous[0]
     completed = {(r["trial_id"], r["framing"]) for r in previous[1:] if r["error"] is None}
-    todo = [case for case in schedule(phase) if case[:2] not in completed]
+    assigned = schedule(phase)[shard_index::shards]
+    if not completed.issubset({case[:2] for case in assigned}):
+        raise ValueError("Resume archive contains cases outside this shard")
+    todo = [case for case in assigned if case[:2] not in completed]
 
     def request(case):
         tid, framing, trial = case
@@ -214,11 +219,15 @@ def main():
     run.add_argument("output", type=Path)
     run.add_argument("--endpoint", default="http://127.0.0.1:8081/v1/chat/completions")
     run.add_argument("--workers", type=int, default=6)
+    run.add_argument("--shard-index", type=int, default=0)
+    run.add_argument("--shards", type=int, default=1)
     args = parser.parse_args()
     if args.action == "prepare":
         lock_weights(args.key, args.weights, args.lock)
     else:
-        run_phase(args.phase, args.lock, args.output, args.endpoint, args.workers)
+        if not 0 <= args.shard_index < args.shards:
+            parser.error("shard index must be between zero and shards minus one")
+        run_phase(args.phase, args.lock, args.output, args.endpoint, args.workers, args.shard_index, args.shards)
 
 
 if __name__ == "__main__":
