@@ -1,6 +1,8 @@
 """Browser smoke test. Serve docs/ on port 8080 and install Playwright Chromium first."""
 
+import json
 import os
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -58,6 +60,16 @@ def main():
         page.locator(".offer-tile").last.click()
         expect(page.locator("#guess-result")).to_contain_text("50207")
         expect(page.locator('a[href="./research-paper.pdf"]').first).to_be_visible()
+        report_path = Path(__file__).resolve().parents[1] / "data/fee-display/46930475228/summary.json"
+        report = json.loads(report_path.read_text())
+        for key, label in {"falcon": "Falcon3 1B", "granite": "Granite 3.3 2B",
+                           "mistral": "Mistral 7B v0.3", "qwen": "Qwen2.5 0.5B",
+                           "stablelm": "StableLM Zephyr 3B"}.items():
+            row = page.locator("#fees tbody tr").filter(has_text=label)
+            expected = [str(report[key]["conditions"][d]["correct"]) for d in ("total", "split", "split_total")]
+            expect(row.locator("td")).to_have_text(expected)
+        response = page.request.get(url + "/research-paper.pdf")
+        assert response.ok and response.body().startswith(b"%PDF-")
         page.goto(url + "/supermarket.html")
         verify_store(page, url)
         expect(page.locator("#trial")).to_be_visible()

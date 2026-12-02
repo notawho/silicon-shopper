@@ -1,6 +1,8 @@
 # Silicon Shopper project status
 
-**Updated 1 December 2026**
+The current [working paper](docs/research-paper.pdf) covers budget fidelity under listing reversal and mandatory fees. Its two studies contain 2,976 recorded replies. [Current checkpoint](WORK_STATUS.md) · [Fee-panel records](data/fee-display/46930475228/) · [Next experiment design](research/budget-holdout-design.md)
+
+## Historical milestone report, 1 December 2026
 
 | Milestone | Evidence |
 |---|---|

@@ -8,6 +8,8 @@ on:
       - 'src/**'
       - 'data/**'
       - 'tests/**'
+      - 'research/budget-order-paper.md'
+      - 'results/**'
   workflow_dispatch:
 
 permissions:
