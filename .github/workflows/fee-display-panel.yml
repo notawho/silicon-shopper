@@ -1,8 +1,8 @@
 name: Fee display panel
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/fee-display-panel.yml'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fee-display-panel.yml']
   workflow_dispatch:
 
 permissions:
@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   original-panel:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/fee-display-panel')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -64,3 +63,43 @@ jobs:
             runs/original-panel/*-lock.json
             runs/original-panel/*-fee.jsonl
           retention-days: 14
+
+  archive:
+    needs: original-panel
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fee-*
+          path: runs/fee-download
+          merge-multiple: true
+      - name: Preserve replies and model manifests
+        run: |
+          python - <<'PYTHON'
+          from pathlib import Path
+          import gzip, json, os
+          destination = Path("data/fee-display") / os.environ["GITHUB_RUN_ID"]
+          destination.mkdir(parents=True, exist_ok=True)
+          report = {}
+          for source in Path("runs/fee-download").glob("*-fee.jsonl"):
+              rows = [json.loads(line) for line in source.read_text().splitlines()]
+              manifest, cases = rows[0], rows[1:]
+              (destination/(source.name+".gz")).write_bytes(gzip.compress(source.read_bytes(), mtime=0))
+              report[manifest["key"]] = {"model":manifest["model"], "revision":manifest["revision"], "scheduled":288, "records":len(cases), "conditions":{}}
+              for display in ("total", "split", "split_total"):
+                  group = [r for r in cases if r["id"][2]==display]
+                  report[manifest["key"]]["conditions"][display] = {"replies":sum(r["raw"] is not None for r in group), "valid":sum(r["raw"] in ("A","B","N") for r in group), "correct":sum(r["raw"]==r["correct"] for r in group)}
+          (destination/"summary.json").write_text(json.dumps(report,indent=2)+"\n")
+          PYTHON
+          git config user.name notawho
+          git config user.email 71432096+notawho@users.noreply.github.com
+          git add data/fee-display/
+          git commit -m 'Archive fee-display inference results'
+          git pull --rebase origin main
+          git push origin HEAD:main
