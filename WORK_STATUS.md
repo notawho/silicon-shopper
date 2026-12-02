@@ -2,6 +2,15 @@
 
 Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 
+
+## Published budget paper and completed fee panel
+
+The [working paper](docs/research-paper.pdf) covers 1,536 unique archived hard-budget replies and 1,440 newly collected fee-display replies. The latter came from five pinned checkpoints across 24 products, three displays, two eligibility states and two listing orders. StableLM Zephyr 3B and Mistral 7B Instruct v0.3 expanded project coverage. All 1,440 requests produced scorable responses; the server reported 158,580 tokens and zero request errors. [Inference run](https://github.com/notawho/silicon-shopper/actions/runs/46930475228) · [Raw records](data/fee-display/46930475228/) · [Publication PR](https://github.com/notawho/silicon-shopper/pull/23)
+
+Reproduce Study 1 with `python src/expanded_budget_pairs.py` and Study 2 with `python src/analyze_fee_panel.py data/fee-display/46930475228`. Check each model's purchase, refusal, overspend and unscorable counts. The PDF and terminal are the public release. External peer review and an independent confirmatory fee holdout remain open. A future study should cross fee amount with absolute price, vary list length and test new products on stronger checkpoints before inspecting holdout outcomes.
+
+[Published Pages revision](https://github.com/notawho/silicon-shopper/commit/161821e18afd4825566c8233bb8984ef188902ce) · [Verified fee summary](results/fee-display/comparison.json)
+
 ## Completed
 
 | Milestone | Where to continue |
@@ -28,14 +37,14 @@ Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 - The follow-up did not reproduce the proposed scarcity penalty on Qwen2.5-0.5B. SmolLM2 failed one prespecified format threshold, making its result exploratory.
 - On the fresh products, Granite stayed within budget and bought an eligible offer in 58 of 64 trials. OLMo declined in 58 of 64 trials despite an eligible alternative. Both cohorts are descriptive and cover four templates each.
 
-## How to resume
+## Earlier continuation notes
 
 1. Fetch `main` and `gh-pages` from `notawho/silicon-shopper`. Check the latest PR, release, and Pages run before changing either branch.
 2. Run `python src/audit.py`, `python src/export_demo.py`, `python src/export_model_results.py` and `python -m unittest discover -s tests -v`. A clean diff after export checks the committed data. Use the browser workflow or instructions in [the demo guide](research/DEMO.md) for interaction checks.
 3. Ship validated site updates through `main`. Publish the tested `main:docs` tree to `gh-pages` using the command in the guide. Verify the live site after the deployment workflow.
 4. For the next research milestone, freeze a stronger panel and an unseen product set before inference. Pilot format adherence and baseline preference fidelity before spending a holdout. Keep the counts for valid purchases, budget violations, eligible-purchase declines and unscorable answers. Complete this step only with confirmed access to free inference that can support those checkpoints.
 5. For the public launch steps, follow [Share the project](README.md#share-the-project). For draft posts and the outreach sequence, use the author’s `Silicon_Shopper_Launch_Pack.md`.
-6. Get approval of the Routing Grid or Decision Orbit in `Silicon_Shopper_Terminal_Mockup.html` before changing the site. Use the matched assistant responses from the eight pilot and replication pairs in `data/original-panel/` and the scoring mapping in `src/audit.py`. Compare final replay totals with `results/original-panel/comparison.json`. Label the timing as illustrative and complete desktop and mobile browser checks before updating Pages.
+6. For future replay changes, verify the recorded choices against the archived scoring tables and run desktop and mobile browser checks.
 
 ## Experimental continuation
 

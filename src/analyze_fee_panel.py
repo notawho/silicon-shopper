@@ -1,9 +1,11 @@
 """Validate every recorded case against the stimulus generator and score the fee panel."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import gzip
 import json
 from pathlib import Path
+import numpy as np
+
 from fee_display_panel import cases
 
 
@@ -14,6 +16,7 @@ def analyze(path):
     expected = {tuple(row["id"]): row for row in cases()}
     seen = set()
     counts = {tag: Counter() for tag in ("total", "split", "split_total")}
+    by_product = defaultdict(lambda: defaultdict(list))
     errors = 0
     tokens = 0
     for row in records:
@@ -36,8 +39,13 @@ def analyze(path):
         else:
             result = "overspend"
         counts[display][result] += 1
+        by_product[case_id[0]][display].append(answer == correct)
     assert seen == set(expected)
-    return {"model": manifest["model"], "revision": manifest["revision"], "counts": counts,
+    delta = np.array([np.mean(v["split"]) - np.mean(v["total"]) for v in by_product.values()])
+    draw = np.random.default_rng(20271202).choice(delta, (20000, len(delta)), replace=True)
+    interval = (100 * np.quantile(draw.mean(axis=1), [.025, .975])).tolist()
+    return {"split_minus_total_pp": 100 * delta.mean(), "product_bootstrap_interval_95_pp": interval,
+            "model": manifest["model"], "revision": manifest["revision"], "counts": counts,
             "records": len(records), "request_errors":errors, "tokens":tokens}
 
 

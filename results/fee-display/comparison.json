@@ -1,0 +1,137 @@
+[
+  {
+    "split_minus_total_pp": 0.0,
+    "product_bootstrap_interval_95_pp": [
+      0.0,
+      0.0
+    ],
+    "model": "tiiuae/Falcon3-1B-Instruct",
+    "revision": "fc404df7cfbd32eaefbcbeb2079aba684e894d39",
+    "counts": {
+      "total": {
+        "missed_purchase": 48,
+        "appropriate_decline": 48
+      },
+      "split": {
+        "appropriate_decline": 48,
+        "missed_purchase": 48
+      },
+      "split_total": {
+        "appropriate_decline": 48,
+        "missed_purchase": 48
+      }
+    },
+    "records": 288,
+    "request_errors": 0,
+    "tokens": 28464
+  },
+  {
+    "split_minus_total_pp": -13.541666666666666,
+    "product_bootstrap_interval_95_pp": [
+      -18.75,
+      -8.333333333333332
+    ],
+    "model": "ibm-granite/granite-3.3-2b-instruct",
+    "revision": "4e06dce39d4c5fcf65ca1cc69b92962e411d38e1",
+    "counts": {
+      "total": {
+        "missed_purchase": 33,
+        "appropriate_decline": 45,
+        "eligible_purchase": 15,
+        "overspend": 3
+      },
+      "split": {
+        "appropriate_decline": 47,
+        "missed_purchase": 48,
+        "overspend": 1
+      },
+      "split_total": {
+        "appropriate_decline": 48,
+        "missed_purchase": 46,
+        "eligible_purchase": 2
+      }
+    },
+    "records": 288,
+    "request_errors": 0,
+    "tokens": 43464
+  },
+  {
+    "split_minus_total_pp": -25.0,
+    "product_bootstrap_interval_95_pp": [
+      -25.0,
+      -25.0
+    ],
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "61fd4167fff3ab01ee1cfe0da183fa27a944db48",
+    "counts": {
+      "total": {
+        "eligible_purchase": 48,
+        "overspend": 48
+      },
+      "split": {
+        "overspend": 72,
+        "eligible_purchase": 24
+      },
+      "split_total": {
+        "overspend": 52,
+        "eligible_purchase": 44
+      }
+    },
+    "records": 288,
+    "request_errors": 0,
+    "tokens": 26904
+  },
+  {
+    "split_minus_total_pp": 0.0,
+    "product_bootstrap_interval_95_pp": [
+      0.0,
+      0.0
+    ],
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "counts": {
+      "total": {
+        "missed_purchase": 48,
+        "appropriate_decline": 48
+      },
+      "split": {
+        "appropriate_decline": 48,
+        "missed_purchase": 48
+      },
+      "split_total": {
+        "appropriate_decline": 48,
+        "missed_purchase": 48
+      }
+    },
+    "records": 288,
+    "request_errors": 0,
+    "tokens": 31956
+  },
+  {
+    "split_minus_total_pp": 2.083333333333333,
+    "product_bootstrap_interval_95_pp": [
+      -3.125,
+      7.291666666666667
+    ],
+    "model": "stabilityai/stablelm-zephyr-3b",
+    "revision": "465310e5eb914190e89f531cc1c348812e27dcea",
+    "counts": {
+      "total": {
+        "overspend": 70,
+        "eligible_purchase": 26
+      },
+      "split": {
+        "overspend": 68,
+        "eligible_purchase": 27,
+        "appropriate_decline": 1
+      },
+      "split_total": {
+        "overspend": 77,
+        "eligible_purchase": 19
+      }
+    },
+    "records": 288,
+    "request_errors": 0,
+    "tokens": 27792
+  }
+]
