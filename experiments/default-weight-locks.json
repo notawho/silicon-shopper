@@ -1,0 +1,38 @@
+{
+  "qwen": {
+    "key": "qwen",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "weight_repository": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "weight_file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "weight_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "runtime": "llama.cpp b12754"
+  },
+  "smollm": {
+    "key": "smollm",
+    "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "weight_repository": "HuggingFaceTB/SmolLM2-360M-Instruct-GGUF",
+    "revision": "593b5a2e04c8f3e4ee880263f93e0bd2901ad47f",
+    "weight_file": "smollm2-360m-instruct-q8_0.gguf",
+    "weight_sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201",
+    "runtime": "llama.cpp b12754"
+  },
+  "falcon": {
+    "key": "falcon",
+    "model": "tiiuae/Falcon3-1B-Instruct",
+    "weight_repository": "tiiuae/Falcon3-1B-Instruct-GGUF",
+    "revision": "fc404df7cfbd32eaefbcbeb2079aba684e894d39",
+    "weight_file": "Falcon3-1B-Instruct-q4_k_m.gguf",
+    "weight_sha256": "54a4d303f5fb238db640433a61a600e308bfbb40cca2d7b451092e247df46616",
+    "runtime": "llama.cpp b12754"
+  },
+  "gemma": {
+    "key": "gemma",
+    "model": "google/gemma-3-1b-it",
+    "weight_repository": "ggml-org/gemma-3-1b-it-GGUF",
+    "revision": "f9c28bcd85737ffc5aef028638d3341d49869c27",
+    "weight_file": "gemma-3-1b-it-Q4_K_M.gguf",
+    "weight_sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
+    "runtime": "llama.cpp b12754"
+  }
+}
