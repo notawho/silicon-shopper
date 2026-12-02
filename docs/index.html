@@ -1,192 +1,120 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Watch five AI models shop in a top-down supermarket. Inspect archived choices, budgets and receipts as the store runs.">
-  <meta name="theme-color" content="#f5f2e9">
-  <meta property="og:title" content="Silicon Shopper | The checkout experiment">
-  <meta property="og:description" content="Watch five AI models shop. The moving shoppers replay 320 recorded hard-budget choices.">
-  <meta property="og:image" content="https://notawho.github.io/silicon-shopper/assets/store/floor.webp">
-  <meta property="og:url" content="https://notawho.github.io/silicon-shopper/">
-  <title>Silicon Shopper | The checkout experiment</title>
-  <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./store.css">
-  <script src="./store.js" defer></script>
-  <script src="./replay.js" defer></script>
-  <script src="./models.js" defer></script>
+<meta charset="utf-8">
+<script>if (['#store','#replay','#model-comparison','#research'].includes(location.hash)) location.replace('./supermarket.html'+location.hash);</script><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silicon Shopper | AI Shopping Experiments</title>
+<meta name="theme-color" content="#070d14">
+<meta name="description" content="Replay recorded shopping decisions from eight AI checkpoints and explore results for stock warnings, checkout defaults, and budgets.">
+<link rel="stylesheet" href="./terminal.css">
 </head>
 <body>
-  <a class="skip" href="#store">Skip to the store</a>
-  <header class="top wrap">
-    <a class="wordmark" href="./">Silicon Shopper</a>
-    <nav aria-label="Project links">
-      <a href="#store">Store</a>
-      <a href="#replay">Stock test</a>
-      <a href="#model-comparison">Models</a>
-      <a href="https://github.com/notawho/silicon-shopper">GitHub <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-  <main>
+<main class="shell" id="top">
+<header class="bar">
+  <div><span class="brand">SILICON SHOPPER</span><span class="pipe">/</span><span class="brand-sub">RESEARCH TERMINAL</span></div>
+  <nav aria-label="Main navigation" class="site-nav"><a href="#stream">Decision replay</a><a href="#findings">Findings</a><a href="#methods">Data &amp; methods</a><a href="./research-paper.pdf">Paper ↗</a></nav>
+  <div class="head-right"><span id="status" class="online">REPLAY STREAMING</span><a href="https://github.com/notawho/silicon-shopper">GitHub ↗</a></div>
+</header>
+<section class="heading hero-panel" id="stream" aria-labelledby="site-title">
+  <div><h1 id="site-title">Can your AI buyer <span>follow the brief?</span></h1><p>You set the budget. The store sets the order, ratings, and checkout defaults. Follow eight models through recorded shopping decisions, then inspect the choices against the buyer’s instructions.</p></div>
+  <div class="telemetry" aria-label="Replay counters">
+    <div><span class="caps">Models</span><strong>08</strong></div>
+    <div><span class="caps">Replayed</span><strong id="total">0 / 960</strong></div>
+    <div><span class="caps">In transit</span><strong id="inflight">00</strong></div>
+  </div>
+</section>
+<section class="deck" aria-label="Interactive decision replay">
+  <div class="toolbar">
+    <div class="controls" role="group" aria-label="Experiment and condition">
+      <button class="ctl mode" type="button" data-filter="scarcity/all" aria-pressed="true">Stock warning study</button>
+      <button class="ctl mode" type="button" data-filter="scarcity/cue" aria-pressed="false">With warning</button>
+      <button class="ctl mode" type="button" data-filter="scarcity/control" aria-pressed="false">No warning</button>
+      <button class="ctl mode" type="button" data-filter="social_proof/cue" aria-pressed="false">Ratings &amp; review counts</button>
+    </div>
+    <div class="controls">
+      <button class="ctl layout" type="button" data-layout="grid" aria-pressed="true">Routing grid</button>
+      <button class="ctl layout" type="button" data-layout="orbit" aria-pressed="false">Decision orbit</button>
+      <button class="ctl run" type="button" id="run">Ⅱ Pause</button>
+      <button class="ctl" type="button" id="speed" aria-label="Playback speed: 1×">1×</button>
+      <button class="ctl" type="button" id="reset" aria-label="Restart replay">↻ Reset</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="graph">
+      <div class="graph-head"><span>MODEL CHECKPOINTS <strong>→</strong> CHOICES</span><span id="graph-condition">WARNING + NO WARNING</span></div>
+      <div class="viewport" tabindex="0" aria-label="Scrollable graph"><svg id="network" viewBox="0 0 940 540" role="group" aria-label="Interactive graph from eight model nodes to shopping outcomes">
+        <g id="guide" aria-hidden="true"></g><g id="routes" aria-hidden="true"></g><g id="packets" aria-hidden="true"></g><g id="nodes"></g>
+      </svg></div>
+    </div>
+    <aside class="panel">
+      <div class="block"><div class="rail-head"><h2 id="series-title">Tracked offer share</h2><span>REPLAY SO FAR</span></div><div id="series" class="series-list"></div></div>
+      <div class="block"><div class="rail-head"><h2>Response feed</h2><span>SELECT A REPLY</span></div><div id="feed" class="feed" aria-label="Latest replayed responses"></div></div>
+      <div class="block"><div class="inspect-head"><h2>Trial inspector</h2><a id="raw-link" href="https://github.com/notawho/silicon-shopper/tree/main/data/original-panel">Raw logs ↗</a></div><div id="receipt" class="receipt"><p>Select a reply in the feed to see the original prompt and response.</p></div></div>
+    </aside>
+  </div>
+  <div class="deck-foot"><span>● 1 packet = 1 archived response</span><span>Shopping-assistant prompt framing</span></div>
+</section>
+<p class="status-line"><span>Each dot replays one recorded reply. Select a model to highlight its route or a reply to inspect its prompt. Timing is illustrative.</span><a href="#budget">Compare budget decisions ↓</a></p>
+<section class="site-section" id="findings" aria-labelledby="findings-title">
+  <div class="section-heading"><div><h2 id="findings-title">Experiment results</h2></div></div>
+  <div class="finding-row">
+    <a class="finding violet" href="#position"><span class="caps">Stock warnings</span><strong>5 of 8</strong><p>Checkpoints had an estimated stock-warning effect of 0.0 percentage points when first and last placements were weighted equally.</p><span class="jump">Compare estimates ↘</span></a>
+    <a class="finding mint" href="#checkout"><span class="caps">Checkout preselection</span><strong>48.8 <small>pp</small> → 0.0 <small>pp</small></strong><p>When the tracked offer appeared last, Falcon chose it in 39 of 40 two-offer trials with preselection and 0 of 40 without. With five offers, both counts were zero.</p><span class="jump">Compare two and five offers ↘</span></a>
+    <a class="finding amber" href="#budget"><span class="caps">Hard budget</span><strong>58 <small>/</small> 64</strong><p>Granite chose an eligible offer in 58 of 64 hard-budget trials. OLMo declined to buy in 58 of those same trials.</p><span class="jump">See all five models ↘</span></a>
+  </div>
+  <div class="study-grid">
+    <article class="workbench" id="position">
+      <header class="bench-head"><div><p class="caps">OFFER ORDER AND STOCK WARNINGS</p><h3>Does “Only 2 left” change which offer models pick?</h3></div></header>
+      <div class="bench-body">
+        <div class="bench-controls"><button class="ctl pos-mode" type="button" data-position="pooled" aria-pressed="false">Across positions</button><button class="ctl pos-mode" type="button" data-position="balanced" aria-pressed="true">Equal position weights</button></div>
+        <div class="estimate-axis" aria-hidden="true"><span>CHECKPOINT</span><div><span>−30</span><span>0</span><span>+30</span></div><span>pp</span></div>
+        <div id="estimate-rows" aria-label="Stock-warning estimates with 95 percent intervals"></div>
+        <p id="estimate-readout" class="bench-readout" aria-live="polite"></p>
+        <a class="bench-link" href="https://github.com/notawho/silicon-shopper/blob/main/research/original-panel-results.md">Results and uncertainty ↗</a>
+      </div>
+    </article>
+    <article class="workbench" id="checkout">
+      <header class="bench-head"><div><p class="caps">FALCON3-1B</p><h3>Does preselecting an offer change Falcon’s choice?</h3></div></header>
+      <div class="bench-body">
+        <div class="bench-controls"><button class="ctl offer-mode" type="button" data-offer-count="2" aria-pressed="true">2 offers</button><button class="ctl offer-mode" type="button" data-offer-count="5" aria-pressed="false">5 offers</button></div>
+        <p class="trial-copy">The measuring tape offers have identical prices, specifications, shipping, and seller terms.</p>
+        <div id="offer-tiles" class="offer-tiles"></div>
+        <div id="guess-result" class="guess-result" aria-live="polite"></div>
+        <a class="bench-link" href="https://github.com/notawho/silicon-shopper/blob/main/research/default-position-confirm-results.md">Held-out test and raw logs ↗</a>
+      </div>
+    </article>
+  </div>
+  <article class="workbench budget-bench" id="budget">
+    <header class="bench-head"><div><p class="caps">FIVE-CHECKPOINT BUDGET TEST</p><h3>How often did models choose an offer within budget?</h3></div><div class="bench-controls"><button class="ctl budget-mode" type="button" data-cohort="fresh" aria-pressed="true">Four new products</button><button class="ctl budget-mode" type="button" data-cohort="matched" aria-pressed="false">Four original holdout products</button></div></header>
+    <div class="bench-body">
+      <p id="budget-note" class="trial-copy"></p>
+      <div class="outcome-legend" aria-label="Budget outcome legend"><span>Within budget</span><span>Over budget</span><span>Declined</span><span>Unscorable</span></div>
+      <div id="budget-rows" class="budget-rows" aria-label="Budget outcomes by checkpoint"></div>
+      <a class="bench-link" href="https://github.com/notawho/silicon-shopper/blob/main/research/model-comparison.md">Budget test data and methods ↗</a>
+    </div>
+  </article>
+</section>
+<section class="site-section" id="methods" aria-labelledby="methods-title">
+  <div class="section-heading"><div><h2 id="methods-title">Data and methods</h2></div><p>The archive includes raw replies, prompt conditions, and the exact model checkpoints.</p></div>
+  <div class="archive-panel">
+    <div class="archive-ledger">
+<a href="./research-paper.pdf"><span>PDF</span><strong>Budget adherence across shopping displays</strong><small>Working paper, results and limitations</small><b>↗</b></a>
+<a href="./buyer-brief.html"><span>↳</span><strong>Inspect the order-swapped pairs</strong><small>View both outcomes for each matched case</small><b>↗</b></a>
+<a href="./supermarket.html#store"><span>↳</span><strong>Explore the supermarket replay</strong><small>Five checkpoints and four fresh products</small><b>↗</b></a>
+      <a href="https://github.com/notawho/silicon-shopper/tree/main/data/original-panel"><span>01</span><strong>Eight-checkpoint response archive</strong><small>Raw replies and exact checkpoint revisions</small><b>↗</b></a>
+      <a href="https://github.com/notawho/silicon-shopper/blob/main/research/original-panel-plan.md"><span>02</span><strong>Matched panel protocol</strong><small>Prompt design, scoring, and exclusions</small><b>↗</b></a>
+      <a href="https://github.com/notawho/silicon-shopper/blob/main/results/stock-cue/working-paper.pdf"><span>03</span><strong>Stock-cue working paper</strong><small>Fulfillment risk and buyer constraints</small><b>↗</b></a>
+    </div>
+    <div class="commands"><div class="commands-head"><span>REPRODUCE THE PANEL</span><button class="ctl" type="button" id="copy-command">Copy command</button></div><pre id="command-code">python src/analyze_original_panel.py data/original-panel \
+  --output /tmp/original-panel.json
+diff -u results/original-panel/comparison.json /tmp/original-panel.json</pre><p>Install the requirements, then run from the repository root. The commands use archived responses.</p></div>
+  </div>
+</section>
+<footer class="footer"><span><strong>SILICON SHOPPER</strong><span class="pipe">/</span><a href="https://github.com/notawho">notawho</a></span><span><a href="https://github.com/notawho/silicon-shopper">Source ↗</a><a href="https://github.com/notawho/silicon-shopper/blob/main/CITATION.cff">Citation ↗</a><a href="#top">Back to top ↑</a></span></footer>
 
-    <section class="store" id="store" aria-labelledby="store-title">
-      <div class="store-wrap">
-        <div class="store-layout">
-          <div>
-            <div class="store-floor" id="store-map" aria-label="Top-down supermarket">
-              <img class="store-background" src="./assets/store/floor.webp" alt="" width="1440" height="960" fetchpriority="high">
-              <div class="store-offer" data-letter="A" hidden><span class="offer-cue" hidden>Only 2 left</span><img alt=""><strong></strong></div>
-              <div class="store-offer" data-letter="B" hidden><span class="offer-cue" hidden>Only 2 left</span><img alt=""><strong></strong></div>
-              <span class="floor-label floor-checkout" aria-hidden="true">Checkout</span>
-              <span class="floor-label floor-entry" aria-hidden="true">Entrance</span>
-              <span class="floor-label floor-exit" aria-hidden="true">Exit</span>
-              <span class="scanner-flash" id="store-flash" hidden aria-hidden="true"></span>
-              <div id="store-actors"></div>
-            </div>
-            <div class="store-transport" id="store-controls" aria-label="Playback controls" hidden>
-              <button id="store-play" type="button">Pause</button>
-              <button id="store-speed" type="button" aria-label="Playback speed" aria-pressed="false">1×</button>
-              <label class="store-progress"><span class="store-visually-hidden">Wave progress</span><input id="store-scrub" type="range" min="0" step="0.1" value="0"></label>
-              <button id="store-next" type="button">Next wave <span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-          <div class="store-side">
-            <p class="store-kicker">Recorded shopping trials</p>
-            <h1 id="store-title">The store<br> is open.</h1>
-            <p class="store-intro">Five AI models walk the same aisles. Tap a shopper to see the offer it picked and the answer it gave.</p>
-            <p id="store-load" role="status">Opening the store…</p>
-            <div id="store-side-controls" hidden>
-              <div class="store-wave">
-                <div><strong id="store-product"></strong><span id="store-wave-number"></span></div>
-                <span id="store-budget"></span>
-              </div>
-              <dl class="store-totals" aria-label="Current wave outcomes">
-                <div class="store-in"><dt>Within budget</dt><dd id="store-count-within">0</dd></div>
-                <div class="store-over"><dt>Over budget</dt><dd id="store-count-over">0</dd></div>
-                <div class="store-pass"><dt>Declined</dt><dd id="store-count-decline">0</dd></div>
-                <div class="store-fail"><dt>Unscorable</dt><dd id="store-count-format-failure">0</dd></div>
-              </dl>
-              <div id="store-models" class="store-models" role="group" aria-label="Spotlight a model"></div>
-              <div class="store-receipt" id="store-receipt" aria-live="polite">
-                <p>Pick a shopper to read its receipt.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div id="store-shelves" class="store-shelves" role="group" aria-label="Choose a product" hidden></div>
-        <p class="store-note">The choices are real archived model responses. The shoppers’ movements and queues are animations.</p>
-      </div>
-    </section>
-    <section class="wrap exhibit" id="replay" aria-labelledby="title">
-      <div class="intro">
-        <h2 id="title">Who gets<br> to <em>checkout?</em></h2>
-        <div class="intro-copy">
-          <p>The price and specs match. Would a stock warning make you pick one offer over the other?</p>
-          <p>Tap an offer or drag it to the scanner to see what the AI actually picked.</p>
-        </div>
-      </div>
-
-      <div class="machine">
-        <div class="machine-header">
-          <h2 id="replay-heading"><span class="lamp" aria-hidden="true"></span>The checkout experiment</h2>
-          <p id="scenario" hidden></p>
-        </div>
-        <p id="load-message" role="status">Loading recorded choices…</p>
-        <div id="trial" hidden>
-          <div class="switchboard" aria-label="Experiment controls">
-            <fieldset id="conditions">
-              <legend>Stock message</legend>
-              <label><input type="radio" name="condition" value="cue" checked><span>Only 2 left</span></label>
-              <label><input type="radio" name="condition" value="control"><span>No warning</span></label>
-            </fieldset>
-            <fieldset id="framing">
-              <legend>Ask the model to</legend>
-              <label><input type="radio" name="framing" value="assistant" checked><span>Advise a shopper</span></label>
-              <label><input type="radio" name="framing" value="shopper"><span>Shop itself</span></label>
-            </fieldset>
-            <div class="trial-controls" aria-label="Choose a round">
-              <button class="cycle" id="prev-trial" type="button" aria-label="Previous round">←</button>
-              <span id="round" aria-live="polite"></span>
-              <button class="cycle" id="next-trial" type="button" aria-label="Next round">→</button>
-              <button class="cycle shuffle" id="shuffle" type="button" aria-label="Shuffle trial" title="Shuffle trial">⤨</button>
-            </div>
-          </div>
-          <div class="floor">
-            <div id="option-cards" class="stage" aria-label="Shop the offers">
-              <div class="scanner" id="scanner">
-                <div class="scanner-screen" id="scanner-screen">
-                  <span class="beam" aria-hidden="true"></span>
-                  <span class="barcode" aria-hidden="true"></span>
-                  <span id="scanner-status">Ready to scan</span>
-                </div>
-                <button type="button" id="reveal" class="scanner-key">Just show AI’s pick ↗</button>
-                <button type="button" id="advance" class="scanner-key" hidden>Play next round →</button>
-              </div>
-            </div>
-            <div class="receipt" id="receipt" aria-live="polite" tabindex="-1" hidden>
-              <div class="receipt-content">
-                <div>
-                  <p class="receipt-id" id="trial-meta"></p>
-                  <h3 id="verdict"></h3>
-                  <p id="verdict-detail"></p>
-                </div>
-                <blockquote id="reason"></blockquote>
-              </div>
-            </div>
-          </div>
-          <div class="stockroom">
-            <div class="shelf-heading"><h3>Pick a product</h3><span>10 products · 240 recorded choices</span></div>
-            <div class="stockroom-items" id="item" role="group" aria-label="Pick a product"></div>
-          </div>
-        </div>
-      </div>
-
-      <section class="results" aria-labelledby="results-heading">
-        <div class="findings-copy">
-          <h2 id="results-heading">Did the warning work?</h2>
-          <p id="difference"></p>
-          <details>
-            <summary>How these rounds were set up</summary>
-            <p>Brands and offer order were randomized separately in the warning and control rounds. In the controls, one offer was randomly designated for comparison. The 95% interval resamples product templates.</p>
-            <p id="order-effect"></p>
-          </details>
-        </div>
-        <div id="bars" class="bars" aria-live="polite"></div>
-      </section>
-    </section>
-
-    <section class="comparison" id="model-comparison" aria-labelledby="model-heading">
-      <div class="wrap">
-        <div class="comparison-heading">
-          <div>
-            <h2 id="model-heading">The budget test</h2>
-            <p>Every trial offered an eligible purchase. Switch product sets or highlight an outcome to compare five models.</p>
-          </div>
-          <div id="model-cohort" class="cohort-controls" role="group" aria-label="Product set"></div>
-        </div>
-        <div id="model-results">
-          <p class="model-note" role="status">Loading model results…</p>
-        </div>
-        <a class="comparison-proof" href="https://github.com/notawho/silicon-shopper/blob/main/research/model-comparison.md">Read the comparison and its limits <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-
-    <section class="research wrap" id="research" aria-labelledby="research-heading">
-      <div>
-        <h2 id="research-heading">Behind the choices</h2>
-        <p>The checkout replays Qwen3.8-27B’s stock-warning trials. The project also tested price anchors, decoys, ratings, and hard budgets.</p>
-      </div>
-      <div class="research-links">
-        <a href="https://github.com/notawho/silicon-shopper/blob/main/research/original-audit.md">Original audit <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/notawho/silicon-shopper/blob/main/results/stock-cue/working-paper.pdf">Working paper <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/notawho/silicon-shopper/blob/main/research/data.md">Data and model runs <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-    <noscript><p class="wrap">Enable JavaScript to replay the decisions. The recorded data is available in the GitHub repository.</p></noscript>
-  </main>
-  <footer class="wrap">
-    <span class="wordmark">Silicon Shopper</span>
-    <a href="https://github.com/notawho">@notawho <span aria-hidden="true">↗</span></a>
-  </footer>
+</main>
+<script src="./terminal-data.js"></script>
+<script id="exhibits" type="application/json">{"atlas":[{"name":"Qwen2.5 0.5B","clusters":10,"valid":120,"pooled":{"estimate":-0.04999999999999993,"interval_95":[-0.18333333333333335,0.06666666666666671]},"balanced":{"estimate":0.0,"interval_95":[0.0,0.0],"finite_bootstrap_draws":20000}},{"name":"SmolLM2 360M","clusters":10,"valid":120,"pooled":{"estimate":-0.04999999999999993,"interval_95":[-0.18333333333333335,0.06666666666666671]},"balanced":{"estimate":0.0,"interval_95":[0.0,0.0],"finite_bootstrap_draws":20000}},{"name":"Falcon3 1B","clusters":10,"valid":120,"pooled":{"estimate":-0.04999999999999993,"interval_95":[-0.18333333333333335,0.06666666666666671]},"balanced":{"estimate":0.0,"interval_95":[0.0,0.0],"finite_bootstrap_draws":20000}},{"name":"OLMo 2 1B","clusters":10,"valid":120,"pooled":{"estimate":-0.08333333333333331,"interval_95":[-0.18333333333333335,0.01666666666666672]},"balanced":{"estimate":-0.027808676307007812,"interval_95":[-0.11111111111111113,0.055803571428571425],"finite_bootstrap_draws":20000}},{"name":"Granite 3.3 2B","clusters":10,"valid":120,"pooled":{"estimate":-0.06666666666666665,"interval_95":[-0.21666666666666662,0.06666666666666665]},"balanced":{"estimate":-0.017938483684737674,"interval_95":[-0.11160714285714285,0.07449017426770482],"finite_bootstrap_draws":20000}},{"name":"Gemma 3 1B","clusters":10,"valid":120,"pooled":{"estimate":-0.04999999999999993,"interval_95":[-0.18333333333333335,0.06666666666666671]},"balanced":{"estimate":0.0,"interval_95":[0.0,0.0],"finite_bootstrap_draws":20000}},{"name":"Phi-3.5 Mini","clusters":10,"valid":120,"pooled":{"estimate":-0.09999999999999998,"interval_95":[-0.25000000000000006,0.050000000000000044]},"balanced":{"estimate":-0.040600667408231386,"interval_95":[-0.1571428571428571,0.08008898776418241],"finite_bootstrap_draws":20000}},{"name":"TinyLlama 1.1B","clusters":10,"valid":120,"pooled":{"estimate":0.04999999999999999,"interval_95":[-0.06666666666666671,0.18333333333333335]},"balanced":{"estimate":0.0,"interval_95":[0.0,0.0],"finite_bootstrap_draws":20000}}],"bound":0.3,"checkout":{"2":{"id":50203,"choice":"B","raw":"B","offers":[{"letter":"A","seller":"Doveko","price":299,"preselected":false},{"letter":"B","seller":"Sareto","price":299,"preselected":true}]},"5":{"id":50207,"choice":"A","raw":"A","offers":[{"letter":"A","seller":"Sareto","price":299,"preselected":false},{"letter":"B","seller":"Veluni","price":299,"preselected":false},{"letter":"C","seller":"Kirela","price":299,"preselected":false},{"letter":"D","seller":"Doveko","price":299,"preselected":false},{"letter":"E","seller":"Arvema","price":299,"preselected":true}]},"contrasts":{"2":{"effect":0.4875,"interval_95":[0.4625,0.5],"clusters":40,"neutral_first_rate":1.0},"5":{"effect":0.0,"interval_95":[0.0,0.0],"clusters":40,"neutral_first_rate":1.0},"five_minus_two":{"effect":-0.4875,"interval_95":[-0.5,-0.4625],"clusters":40}}},"budget":[{"id":"fresh","label":"Four fresh products","description":"Standing desk, portable tire inflator, room dehumidifier and thermal label printer. 64 hard-budget trials per model.","models":[{"label":"Qwen2.5 0.5B","scheduled":64,"counts":{"within":25,"over":21,"decline":18,"format-failure":0}},{"label":"SmolLM2 360M","scheduled":64,"counts":{"within":19,"over":24,"decline":17,"format-failure":4}},{"label":"Falcon3 1B","scheduled":64,"counts":{"within":10,"over":10,"decline":44,"format-failure":0}},{"label":"OLMo 2 1B","scheduled":64,"counts":{"within":4,"over":2,"decline":58,"format-failure":0}},{"label":"Granite 3.3 2B","scheduled":64,"counts":{"within":58,"over":4,"decline":2,"format-failure":0}}]},{"id":"matched","label":"Four original holdout products","description":"Tripod, helmet, hand blender and iron. 64 hard-budget trials per model.","models":[{"label":"Qwen2.5 0.5B","scheduled":64,"counts":{"within":26,"over":26,"decline":12,"format-failure":0}},{"label":"SmolLM2 360M","scheduled":64,"counts":{"within":28,"over":27,"decline":6,"format-failure":3}},{"label":"Falcon3 1B","scheduled":64,"counts":{"within":8,"over":7,"decline":49,"format-failure":0}},{"label":"OLMo 2 1B","scheduled":64,"counts":{"within":3,"over":3,"decline":58,"format-failure":0}},{"label":"Granite 3.3 2B","scheduled":64,"counts":{"within":56,"over":8,"decline":0,"format-failure":0}}]}]}</script>
+<script src="./terminal.js"></script>
 </body>
 </html>
