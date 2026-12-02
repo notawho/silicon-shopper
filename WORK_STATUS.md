@@ -47,3 +47,9 @@ Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 ## Publication preparation
 
 Published the [checkout preselection working note](research/checkout-preselection-note.md) after reproducing the held-out JSON byte-for-byte. The absolute rank of the last offer changes with list size. Next, freeze a 2/5/10-offer study with common focal ranks, pilot stronger checkpoints on unseen product categories, and validate unconstrained responses before confirmation. Updated terminal positioning is in the private design preview. Formal submission and new inference are pending.
+
+## Buyer brief audit
+
+Silicon Shopper tests whether a shopping agent follows the buyer’s brief when a store changes the presentation of equivalent offers. [Explore the paired budget audit](https://notawho.github.io/silicon-shopper/buyer-brief.html) · [Results, related work and fee-display pilot](research/buyer-brief-audit.md)
+
+Reproduced the five-checkpoint order-swap analysis on 320 archived replies and added 96 keyed fee-display pilot stimuli. Next run the three display conditions on pinned models, preserving each raw reply, before freezing a separate holdout.
