@@ -3,6 +3,10 @@
 Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 
 
+## Verified-total follow-up
+
+The [pilot protocol](research/verified-total-protocol.md) and generator were frozen at [48e77a3](https://github.com/notawho/silicon-shopper/commit/48e77a3ab2dd89882bde900427d5e5b8471d3b56). The three planned checkpoints are Qwen2.5 7B Instruct, Llama 3.1 8B Instruct and Mistral 7B Instruct v0.3. After all three pilot archives are complete, run `python src/select_checkout_panel.py data/checkout-followup/RUN_ID` to obtain the predeclared gate and precision decision. Freeze its output and exact weight identities before holdout inference.
+
 ## Repository audit and next research decision
 
 Verified the 207-file source snapshot at `4406132`, rebuilt both paper analyses and the earlier archive summaries, and checked local document links and JavaScript syntax. Added regression checks for the manuscript tables, complete five-checkpoint membership, weight identities and inference settings. The fee workflow now reuses the exact archived weight revisions on explicit dispatch. The [follow-up design](research/budget-holdout-design.md) is a proposal. Pilot the arithmetic and choice controls on development products, determine the product count from the precision target and freeze the design before opening the holdout. No additional inference was used for this audit.
