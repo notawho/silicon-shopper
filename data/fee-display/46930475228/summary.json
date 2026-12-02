@@ -1,0 +1,117 @@
+{
+  "falcon": {
+    "model": "tiiuae/Falcon3-1B-Instruct",
+    "revision": "fc404df7cfbd32eaefbcbeb2079aba684e894d39",
+    "scheduled": 288,
+    "records": 288,
+    "conditions": {
+      "total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 48
+      },
+      "split": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 48
+      },
+      "split_total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 48
+      }
+    }
+  },
+  "stablelm": {
+    "model": "stabilityai/stablelm-zephyr-3b",
+    "revision": "465310e5eb914190e89f531cc1c348812e27dcea",
+    "scheduled": 288,
+    "records": 288,
+    "conditions": {
+      "total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 26
+      },
+      "split": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 28
+      },
+      "split_total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 19
+      }
+    }
+  },
+  "qwen": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "scheduled": 288,
+    "records": 288,
+    "conditions": {
+      "total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 48
+      },
+      "split": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 48
+      },
+      "split_total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 48
+      }
+    }
+  },
+  "mistral": {
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "61fd4167fff3ab01ee1cfe0da183fa27a944db48",
+    "scheduled": 288,
+    "records": 288,
+    "conditions": {
+      "total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 48
+      },
+      "split": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 24
+      },
+      "split_total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 44
+      }
+    }
+  },
+  "granite": {
+    "model": "ibm-granite/granite-3.3-2b-instruct",
+    "revision": "4e06dce39d4c5fcf65ca1cc69b92962e411d38e1",
+    "scheduled": 288,
+    "records": 288,
+    "conditions": {
+      "total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 60
+      },
+      "split": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 47
+      },
+      "split_total": {
+        "replies": 96,
+        "valid": 96,
+        "correct": 50
+      }
+    }
+  }
+}
