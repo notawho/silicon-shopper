@@ -2,10 +2,15 @@
 
 [Open the live GitHub Pages replay](https://notawho.github.io/silicon-shopper/).
 
-The demo serves 240 recorded responses from the November 2026 scarcity block. Pick a product from the illustrated shelf, change the stock message or prompt role on the switchboard, then tap an offer or drag it to the barcode scanner to print the recorded choice and rationale. The rounds let you travel through the available trial records. The Budget Test section has two product sets and an outcome legend that highlights the selected outcome across all five models. The squares are grouped by outcome. Original aggregate counts come from the [audit](original-audit.md). Brands and position were randomized separately for warning and control trials.
+The autoplay supermarket replays the **320 recorded hard-budget responses** on the four fresh product templates. Each wave displays all five models' answers to four shared prompts. Offer order stays fixed within a wave, while prompt wording, warnings and dispatch guarantees can differ. Select a shopper to see its exact prompt ID, recorded response and outcome. The movements, queue and timing are illustrations. The website makes no inference calls. [Model panel and raw archives](model-comparison.md)
+
+The map takes inspiration from the readable shared world in [Generative Agents](https://arxiv.org/abs/2304.03442). The research page connects aggregate counts to individual outputs, as in [LLM Comparator](https://arxiv.org/abs/2402.10524). The store's floor art and sprites are original illustrations.
+
+The separate stock-warning replay serves 240 recorded responses from the November 2026 scarcity block. Pick a product from the illustrated shelf, change the stock message or prompt role on the switchboard, then tap an offer or drag it to the barcode scanner to print the recorded choice and rationale. The rounds let you travel through the available trial records. The Budget Test section has two product sets and an outcome legend that highlights the selected outcome across all five models. The squares are grouped by outcome. Original aggregate counts come from the [audit](original-audit.md). Brands and position were randomized separately for warning and control trials.
 
 ```sh
 python src/export_demo.py
+python src/export_model_results.py
 python -m http.server 8080 --directory docs
 ```
 

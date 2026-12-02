@@ -5,6 +5,44 @@ import os
 from playwright.sync_api import expect, sync_playwright
 
 
+def verify_store(page, url):
+    feed = page.request.get(url + "/store-data.json").json()
+    assert len(feed["waves"]) == 16
+    expect(page.locator(".store-agent")).to_have_count(20)
+    expect(page.locator("#store-play")).to_have_text("Pause")
+    scrub = page.get_by_role("slider", name="Wave progress")
+    first = float(scrub.input_value())
+    page.wait_for_function("first => Number(document.getElementById('store-scrub').value) > first + 0.2", arg=first)
+    expect(page.locator(".store-agent:visible").first).to_be_visible()
+    page.screenshot(path="runs/demo-store.png", full_page=False)
+    page.get_by_role("button", name="Pause", exact=True).click()
+    # Inspect a shopper that is actually under the cursor when sprites overlap.
+    shopper = page.locator(".store-agent:visible").evaluate_all("""agents => agents.find(agent => {
+        const box = agent.getBoundingClientRect();
+        return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === agent;
+    }).dataset.shopper""")
+    visible = page.locator(f'.store-agent[data-shopper="{shopper}"]')
+    model = int(visible.get_attribute("data-model"))
+    outcome = visible.get_attribute("data-outcome")
+    visible.click()
+    receipt = page.locator("#store-receipt")
+    expect(receipt.locator("strong")).to_have_text(feed["models"][model]["label"])
+    expect(receipt.locator(".receipt-outcome")).to_have_class("receipt-outcome " + outcome)
+    receipt.get_by_text("Recorded answer", exact=True).click()
+    expect(receipt.get_by_role("link", name="Raw archive")).to_be_visible()
+    page.locator("#store-models button").nth(model).click()
+    expect(page.locator(".store-agent.dim")).to_have_count(16)
+    scrub.press("End")
+    assert sum(int(nodes) for nodes in page.locator(".store-totals dd").all_text_contents()) == 20
+    page.get_by_role("button", name="Play", exact=True).click()
+    expect(page.locator("#store-wave-number")).to_have_text("Wave 2 / 16")
+    page.get_by_role("button", name="Thermal label printer").click()
+    expect(page.locator("#store-product")).to_have_text("thermal label printer")
+    expect(page.locator("#store-wave-number")).to_have_text("Wave 13 / 16")
+    page.get_by_role("button", name="Playback speed").click()
+    expect(page.get_by_role("button", name="Playback speed")).to_have_text("2×")
+
+
 def main():
     url = os.environ.get("REPLAY_URL", "http://127.0.0.1:8080")
     with sync_playwright() as api:
@@ -13,6 +51,7 @@ def main():
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(url)
+        verify_store(page, url)
         expect(page.locator("#trial")).to_be_visible()
         expect(page.locator(".bar-heading strong").first).to_have_text("3%")
         expect(page.locator(".card.selected")).to_have_count(0)
@@ -61,6 +100,9 @@ def main():
         phone = browser.new_page(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True, reduced_motion="reduce")
         phone.on("pageerror", lambda error: errors.append(str(error)))
         phone.goto(url)
+        expect(phone.locator("#store-play")).to_have_text("Play")
+        expect(phone.locator(".store-agent:visible").first).to_be_visible()
+        phone.screenshot(path="runs/demo-store-mobile.png", full_page=False)
         expect(phone.locator("#trial")).to_be_visible()
         assert phone.locator("body").evaluate("(el) => el.scrollWidth") == 375
         phone.screenshot(path="runs/demo-mobile.png", full_page=True)
@@ -70,7 +112,7 @@ def main():
         page.route("**/replay-data.json", lambda route: route.fulfill(status=404, body="missing"))
         page.reload()
         expect(page.locator("#load-message")).to_contain_text("Could not load")
-        print("Replay verified on desktop and mobile, including drag, tap, keyboard, chart filters and missing data")
+        print("Replay verified on desktop and mobile, including autoplay, receipts, drag, tap, keyboard, chart filters and missing data")
 
 
 if __name__ == "__main__":
