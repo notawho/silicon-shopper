@@ -16,7 +16,12 @@ def verify_store(page, url):
     expect(page.locator(".store-agent:visible").first).to_be_visible()
     page.screenshot(path="runs/demo-store.png", full_page=False)
     page.get_by_role("button", name="Pause", exact=True).click()
-    visible = page.locator(".store-agent:visible").first
+    # Inspect a shopper that is actually under the cursor when sprites overlap.
+    shopper = page.locator(".store-agent:visible").evaluate_all("""agents => agents.find(agent => {
+        const box = agent.getBoundingClientRect();
+        return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === agent;
+    }).dataset.shopper""")
+    visible = page.locator(f'.store-agent[data-shopper="{shopper}"]')
     model = int(visible.get_attribute("data-model"))
     outcome = visible.get_attribute("data-outcome")
     visible.click()

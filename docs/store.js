@@ -54,7 +54,7 @@
       answers.forEach(([choice, outcome, raw], model) => {
         const index = rows.length;
         const start = index * 0.63;
-        const drift = (index % 5 - 2) * 1.15;
+        const drift = (index % 5 - 2) * 1.7;
         const purchase = choice === "A" || choice === "B";
         const target = shelfPosition[purchase ? choice : index % 2 ? "A" : "B"];
         const aisle = 42 + drift;
@@ -87,6 +87,7 @@
         const node = make("button", "", "store-agent");
         node.type = "button";
         node.dataset.model = model;
+        node.dataset.shopper = index + 1;
         node.dataset.outcome = outcome;
         node.setAttribute("aria-label", "Inspect " + data.models[model].label + ", shopper " + (index + 1));
         node.setAttribute("aria-pressed", "false");
@@ -141,7 +142,9 @@
       button.setAttribute("aria-pressed", String(index === spotlight));
     });
     shoppers.forEach((shopper) => {
-      shopper.node.classList.toggle("dim", spotlight !== undefined && shopper.model !== spotlight);
+      const dim = spotlight !== undefined && shopper.model !== spotlight;
+      shopper.node.classList.toggle("dim", dim);
+      shopper.node.tabIndex = dim ? -1 : 0;
     });
   }
 

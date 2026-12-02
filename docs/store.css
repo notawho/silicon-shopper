@@ -87,8 +87,8 @@
 .store-agent { width: clamp(21px, 3.35vw, 43px); aspect-ratio: 1; position: absolute; left: 0; top: 0; padding: 0; border: 0; border-radius: 48%; background: transparent; transform: translate(-50%, -50%); }
 .store-agent:focus-visible, .store-agent[aria-pressed="true"] { outline: solid 2px var(--store-lime); outline-offset: -2px; box-shadow: 0 0 8px #d2f571b8; }
 .store-agent[aria-pressed="true"], .store-agent:focus-visible { z-index: 94 !important; }
-.store-agent.dim { opacity: .24; }
-.store-agent.dim:hover, .store-agent.dim:focus-visible, .store-agent.dim[aria-pressed="true"] { opacity: 1; }
+.store-agent.dim { opacity: .24; pointer-events: none; }
+.store-agent.dim[aria-pressed="true"] { opacity: 1; }
 .agent-sprite { position: absolute; inset: 9%; transform: rotate(var(--heading, 0rad)); pointer-events: none; }
 .agent-sprite::before { content: ""; position: absolute; width: 54%; height: 37%; left: 23%; top: 54%; border: 2px solid #152035; border-radius: 27%; background: var(--uniform); box-shadow: 1px 2px 0 #09112879; }
 .agent-hair { position: absolute; width: 36%; aspect-ratio: 1; z-index: 1; left: 32%; top: 50%; border: 1px solid #1c253b; border-radius: 43%; background: #edd4af; box-shadow: inset 0 -4px #2b3045, 0 1px #0b182da1; }
