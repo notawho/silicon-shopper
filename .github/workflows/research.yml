@@ -50,6 +50,10 @@ jobs:
         run: |
           python src/export_model_results.py
           git diff --exit-code -- docs/model-data.json docs/store-data.json results/model-screen/comparison.json
+      - name: Verify the original model panel archives
+        run: |
+          python src/analyze_original_panel.py data/original-panel --output runs-original-panel.json
+          diff -u results/original-panel/comparison.json runs-original-panel.json
   model-pilot:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'research/silicon-shopper-2')
     runs-on: ubuntu-24.04
