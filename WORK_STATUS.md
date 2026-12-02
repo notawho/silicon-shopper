@@ -3,9 +3,9 @@
 Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 
 
-## Verified-total follow-up
+## Verified-total follow-up completed
 
-The [pilot protocol](research/verified-total-protocol.md) and generator were frozen at [48e77a3](https://github.com/notawho/silicon-shopper/commit/48e77a3ab2dd89882bde900427d5e5b8471d3b56). The three planned checkpoints are Qwen2.5 7B Instruct, Llama 3.1 8B Instruct and Mistral 7B Instruct v0.3. After all three pilot archives are complete, run `python src/select_checkout_panel.py data/checkout-followup/RUN_ID` to obtain the predeclared gate and precision decision. Freeze its output and exact weight identities before holdout inference.
+The [verified-total pilot](research/verified-total-results.md) stopped at the published baseline gate. All six archived logs reproduced. No checkpoint qualified for holdout inference. Preserve the untouched catalog. A future protocol can test whether an explicit affordability calculation restores both buying and refusal on fresh development cases before any holdout use.
 
 ## Repository audit and next research decision
 

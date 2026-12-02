@@ -1,0 +1,20 @@
+{
+  "pilot_run": "46947684295",
+  "baseline": {
+    "qwen7": {
+      "buy": 12,
+      "decline": 7
+    },
+    "llama8": {
+      "buy": 19
+    },
+    "mistral": {
+      "decline": 6,
+      "buy": 15
+    }
+  },
+  "products": 0,
+  "precision_target_met": false,
+  "simulated_half_widths": {},
+  "locks": {}
+}

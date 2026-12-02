@@ -27,6 +27,8 @@ With the fee shown separately, Mistral selected an over-budget offer 72 times. F
 
 The budget paper covers 1,536 unique archived order-study replies and 1,440 new fee-study replies. These are separate experiments with different model panels. The working paper is public and exploratory. The observations are text choices on synthetic listings.
 
+A subsequent [verified-total pilot](research/verified-total-results.md) tested two- and five-offer checkouts. None of three checkpoints met the preset purchase and refusal thresholds on all-in prices. The independent holdout stayed unused.
+
 ## Reproduce the paper
 
 Use Python 3.12 from the repository root. These commands score committed responses offline after installing dependencies. They require no inference key.
