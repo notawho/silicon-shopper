@@ -1,5 +1,16 @@
 name: Research validation
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research.yml'
+      - 'silicon_shopper/**'
+      - 'experiments/**'
+      - 'src/**'
+      - 'data/**'
+      - 'tests/**'
+      - 'research/budget-order-paper.md'
+      - 'results/**'
   pull_request:
     paths:
       - '.github/workflows/research.yml'
