@@ -1,5 +1,7 @@
 # Silicon Shopper
 
+Silicon Shopper tests whether a shopping agent follows the buyer’s brief when a store changes the presentation of equivalent offers. [Explore the paired budget audit](https://notawho.github.io/silicon-shopper/buyer-brief.html) · [Results, related work and fee-display pilot](research/buyer-brief-audit.md)
+
 **How do AI models decide what to buy?**
 
 [Watch the live supermarket](https://notawho.github.io/silicon-shopper/) · [Compare budget outcomes](https://notawho.github.io/silicon-shopper/#model-comparison) · [Browse the raw data](research/data.md) · [Read the stock-cue working paper](results/stock-cue/working-paper.pdf)
