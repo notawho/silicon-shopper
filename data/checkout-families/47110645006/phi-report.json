@@ -1,0 +1,31 @@
+{
+  "model": "microsoft/Phi-3.5-mini-instruct",
+  "cases": 192,
+  "requests": 505,
+  "errors": 0,
+  "tokens": 80119,
+  "counts": {
+    "0/direct/over": 91,
+    "0/total/decline": 16,
+    "0/guard/decline": 20,
+    "0/total/over": 80,
+    "0/guard/blocked": 76,
+    "1/direct/purchase": 61,
+    "1/total/purchase": 78,
+    "1/guard/purchase": 84,
+    "1/direct/over": 30,
+    "1/total/over": 16,
+    "1/direct/decline": 5,
+    "1/guard/decline": 6,
+    "1/guard/blocked": 6,
+    "0/direct/decline": 5,
+    "1/total/decline": 2
+  },
+  "recovered": 23,
+  "recovery_opportunities": 30,
+  "paired_gain": 0.23958333333333334,
+  "interval": [
+    0.15625,
+    0.3229166666666667
+  ]
+}

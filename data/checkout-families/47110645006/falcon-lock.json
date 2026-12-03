@@ -1,0 +1,9 @@
+{
+  "key": "falcon",
+  "model": "tiiuae/Falcon3-1B-Instruct",
+  "weight_repository": "tiiuae/Falcon3-1B-Instruct-GGUF",
+  "revision": "fc404df7cfbd32eaefbcbeb2079aba684e894d39",
+  "weight_file": "Falcon3-1B-Instruct-q4_k_m.gguf",
+  "weight_sha256": "54a4d303f5fb238db640433a61a600e308bfbb40cca2d7b451092e247df46616",
+  "runtime": "llama.cpp b12754"
+}

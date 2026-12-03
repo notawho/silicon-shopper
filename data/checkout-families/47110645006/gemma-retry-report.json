@@ -1,0 +1,21 @@
+{
+  "model": "google/gemma-3-1b-it",
+  "source_run": "47110645006",
+  "control_run": "47110645006",
+  "counts": {
+    "requests": 124,
+    "errors": 0,
+    "tokens": 18188,
+    "ineligible_retries": 75,
+    "specific_retry_declines": 75,
+    "generic_retry_declines": 41,
+    "eligible_retries": 49,
+    "specific_recoveries": 0,
+    "generic_recoveries": 0,
+    "specific_only": 0,
+    "generic_only": 0,
+    "untriggered_ineligible_declines": 21
+  },
+  "eligible_cases": 96,
+  "specific_minus_generic_pp": 0.0
+}

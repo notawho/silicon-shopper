@@ -1,0 +1,21 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "source_run": "47110645006",
+  "control_run": "47110645006",
+  "counts": {
+    "requests": 88,
+    "errors": 0,
+    "tokens": 13181,
+    "ineligible_retries": 63,
+    "specific_retry_declines": 49,
+    "generic_retry_declines": 9,
+    "eligible_retries": 25,
+    "specific_recoveries": 4,
+    "generic_recoveries": 11,
+    "specific_only": 0,
+    "generic_only": 7,
+    "untriggered_ineligible_declines": 33
+  },
+  "eligible_cases": 96,
+  "specific_minus_generic_pp": -7.291666666666667
+}

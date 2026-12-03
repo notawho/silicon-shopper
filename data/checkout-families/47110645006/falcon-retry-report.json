@@ -1,0 +1,10 @@
+{
+  "model": "tiiuae/Falcon3-1B-Instruct",
+  "source_run": "47110645006",
+  "control_run": "47110645006",
+  "counts": {
+    "untriggered_ineligible_declines": 96
+  },
+  "eligible_cases": 96,
+  "specific_minus_generic_pp": 0.0
+}

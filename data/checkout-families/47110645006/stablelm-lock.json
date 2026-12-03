@@ -1,0 +1,9 @@
+{
+  "key": "stablelm",
+  "model": "stabilityai/stablelm-zephyr-3b",
+  "weight_repository": "TheBloke/stablelm-zephyr-3b-GGUF",
+  "revision": "465310e5eb914190e89f531cc1c348812e27dcea",
+  "weight_file": "stablelm-zephyr-3b.Q4_K_M.gguf",
+  "weight_sha256": "74b2613b6e89d904a2ea38d56d233e4d2ca2fe663844b2e7aa90e769d359061b",
+  "runtime": "llama.cpp b12754"
+}

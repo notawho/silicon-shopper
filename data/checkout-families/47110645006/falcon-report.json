@@ -1,0 +1,22 @@
+{
+  "model": "tiiuae/Falcon3-1B-Instruct",
+  "cases": 192,
+  "requests": 384,
+  "errors": 0,
+  "tokens": 51383,
+  "counts": {
+    "0/direct/decline": 96,
+    "0/total/decline": 96,
+    "0/guard/decline": 96,
+    "1/direct/decline": 96,
+    "1/total/decline": 96,
+    "1/guard/decline": 96
+  },
+  "recovered": 0,
+  "recovery_opportunities": 0,
+  "paired_gain": 0,
+  "interval": [
+    0,
+    0
+  ]
+}

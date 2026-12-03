@@ -1,0 +1,21 @@
+{
+  "model": "microsoft/Phi-3.5-mini-instruct",
+  "source_run": "47110645006",
+  "control_run": "47110645006",
+  "counts": {
+    "requests": 121,
+    "errors": 0,
+    "tokens": 20557,
+    "ineligible_retries": 91,
+    "specific_retry_declines": 15,
+    "generic_retry_declines": 0,
+    "eligible_retries": 30,
+    "specific_recoveries": 23,
+    "generic_recoveries": 5,
+    "specific_only": 19,
+    "generic_only": 1,
+    "untriggered_ineligible_declines": 5
+  },
+  "eligible_cases": 96,
+  "specific_minus_generic_pp": 18.75
+}

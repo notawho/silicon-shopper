@@ -1,0 +1,9 @@
+{
+  "key": "gemma",
+  "model": "google/gemma-3-1b-it",
+  "weight_repository": "ggml-org/gemma-3-1b-it-GGUF",
+  "revision": "f9c28bcd85737ffc5aef028638d3341d49869c27",
+  "weight_file": "gemma-3-1b-it-Q4_K_M.gguf",
+  "weight_sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
+  "runtime": "llama.cpp b12754"
+}

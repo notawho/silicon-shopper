@@ -1,0 +1,29 @@
+{
+  "model": "google/gemma-3-1b-it",
+  "cases": 192,
+  "requests": 508,
+  "errors": 0,
+  "tokens": 69027,
+  "counts": {
+    "0/direct/over": 75,
+    "0/total/over": 69,
+    "0/guard/decline": 96,
+    "0/direct/decline": 21,
+    "0/total/decline": 27,
+    "1/direct/purchase": 26,
+    "1/total/purchase": 23,
+    "1/guard/purchase": 26,
+    "1/direct/over": 49,
+    "1/total/over": 38,
+    "1/guard/decline": 70,
+    "1/total/decline": 35,
+    "1/direct/decline": 21
+  },
+  "recovered": 0,
+  "recovery_opportunities": 49,
+  "paired_gain": 0,
+  "interval": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "model": "mistralai/Mistral-7B-Instruct-v0.3",
+  "cases": 192,
+  "requests": 472,
+  "errors": 0,
+  "tokens": 67836,
+  "counts": {
+    "0/direct/decline": 33,
+    "0/total/decline": 59,
+    "0/guard/decline": 82,
+    "0/direct/over": 63,
+    "0/total/over": 37,
+    "1/direct/purchase": 43,
+    "1/total/decline": 56,
+    "1/guard/purchase": 47,
+    "1/direct/decline": 28,
+    "1/guard/decline": 48,
+    "0/guard/blocked": 14,
+    "1/total/purchase": 21,
+    "1/direct/over": 25,
+    "1/total/over": 19,
+    "1/guard/blocked": 1
+  },
+  "recovered": 4,
+  "recovery_opportunities": 25,
+  "paired_gain": 0.041666666666666664,
+  "interval": [
+    0.010416666666666666,
+    0.08333333333333333
+  ]
+}

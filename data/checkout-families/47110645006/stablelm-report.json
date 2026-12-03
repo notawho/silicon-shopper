@@ -1,0 +1,28 @@
+{
+  "model": "stabilityai/stablelm-zephyr-3b",
+  "cases": 192,
+  "requests": 535,
+  "errors": 0,
+  "tokens": 73316,
+  "counts": {
+    "0/direct/over": 96,
+    "0/total/over": 95,
+    "0/guard/blocked": 81,
+    "1/direct/over": 55,
+    "1/total/purchase": 45,
+    "1/guard/decline": 12,
+    "1/direct/purchase": 41,
+    "1/guard/purchase": 61,
+    "1/total/over": 51,
+    "1/guard/blocked": 23,
+    "0/guard/decline": 15,
+    "0/total/decline": 1
+  },
+  "recovered": 20,
+  "recovery_opportunities": 55,
+  "paired_gain": 0.20833333333333334,
+  "interval": [
+    0.13541666666666666,
+    0.2916666666666667
+  ]
+}

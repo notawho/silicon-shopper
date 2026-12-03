@@ -1,0 +1,20 @@
+{
+  "model": "stabilityai/stablelm-zephyr-3b",
+  "source_run": "47110645006",
+  "control_run": "47110645006",
+  "counts": {
+    "requests": 151,
+    "errors": 0,
+    "tokens": 22643,
+    "ineligible_retries": 96,
+    "specific_retry_declines": 15,
+    "generic_retry_declines": 2,
+    "eligible_retries": 55,
+    "specific_recoveries": 20,
+    "generic_recoveries": 3,
+    "specific_only": 19,
+    "generic_only": 2
+  },
+  "eligible_cases": 96,
+  "specific_minus_generic_pp": 17.708333333333332
+}

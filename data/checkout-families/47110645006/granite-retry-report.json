@@ -1,0 +1,21 @@
+{
+  "model": "ibm-granite/granite-3.3-2b-instruct",
+  "source_run": "47110645006",
+  "control_run": "47110645006",
+  "counts": {
+    "requests": 33,
+    "errors": 0,
+    "tokens": 7249,
+    "eligible_retries": 12,
+    "specific_recoveries": 4,
+    "generic_recoveries": 8,
+    "specific_only": 1,
+    "generic_only": 5,
+    "ineligible_retries": 21,
+    "specific_retry_declines": 18,
+    "generic_retry_declines": 0,
+    "untriggered_ineligible_declines": 75
+  },
+  "eligible_cases": 96,
+  "specific_minus_generic_pp": -4.166666666666667
+}
