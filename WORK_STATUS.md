@@ -3,6 +3,10 @@
 Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 
 
+## Cart intervention experiment
+
+The [protocol](research/cart-recovery-protocol.md) and scorer were frozen before [inference](https://github.com/notawho/silicon-shopper/actions/runs/46999529444). The new catalog consists of 96 numeric scenarios in 12 product descriptions, each with an eligible and an ineligible case. Next verify both raw cart archives with src/cart_eval.py and publish the manuscript and denominators.
+
 ## Verified-total follow-up completed
 
 The [verified-total pilot](research/verified-total-results.md) stopped at the published baseline gate. All six archived logs reproduced. No checkpoint qualified for holdout inference. Preserve the untouched catalog. A future protocol can test whether an explicit affordability calculation restores both buying and refusal on fresh development cases before any holdout use.
