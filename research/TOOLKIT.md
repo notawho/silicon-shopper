@@ -1,5 +1,8 @@
 # Run the choice benchmark
 
+For the current checkout experiment, start with the [adapter guide](cart-evaluator.md). The toolkit below supports earlier studies.
+
+
 Run these commands from the repository root using Python 3.11 or 3.12.
 
 ```sh

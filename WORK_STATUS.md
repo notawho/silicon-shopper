@@ -1,5 +1,10 @@
 # Silicon Shopper work checkpoint
 
+## Public release 2.3.0
+
+Aligned the repository About, README, Pages homepage, data index, toolkit, citation and release with the cart-recovery manuscript. The archived display study keeps its original PDF address. The next design question is whether specific rejection feedback improves recovery beyond an equally long generic second attempt. External replication and author review remain open.
+
+
 Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 
 

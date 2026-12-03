@@ -1,5 +1,8 @@
 # Contributing to Silicon Shopper
 
+For checkout results, include the checkpoint, scenario ID, initial selection, retry and final outcome. Run the commands in the [evaluator guide](research/cart-evaluator.md) before comparing policies.
+
+
 If a result looks wrong, share the checkpoint, experiment, trial ID and the expected outcome in a GitHub issue. For the replay, include the browser and the steps to reproduce the issue.
 
 From the repository root, run the offline checks before opening a pull request.

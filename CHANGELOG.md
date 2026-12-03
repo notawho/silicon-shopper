@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.3.0
+
+Published the paired cart recovery study, recorded decisions, evaluator and editable manuscript. The Pages homepage now shows direct choice, calculated totals and guarded retry outcomes on the same 96 eligible cases per model.
+
+
 ## v2.2.0
 
 - Published the budget working paper on two controlled shopping studies, with 1,536 distinct order-study replies and 1,440 mandatory-fee replies.

@@ -1,5 +1,8 @@
 # Research terminal and public paper
 
+The homepage opens with the [checkout recovery study](cart-recovery-protocol.md). Expand the recorded order example or read the current manuscript at [checkout-recovery.pdf](../docs/checkout-recovery.pdf). The Routing Grid below it replays the earlier eight-checkpoint cue study.
+
+
 [Open Silicon Shopper](https://notawho.github.io/silicon-shopper/) · [Read the working paper](../docs/research-paper.pdf)
 
 The Routing Grid replays the eight-checkpoint scarcity and review experiments. The model nodes show recorded choices and the trial inspector opens the corresponding prompt and reply. The budget study and mandatory-fee study use separate cohorts. Their section labels give the actual model and product coverage. Timing and travel along the graph are illustrative.

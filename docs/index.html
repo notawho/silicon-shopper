@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <script>if (['#store','#replay','#model-comparison','#research'].includes(location.hash)) location.replace('./supermarket.html'+location.hash);</script><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silicon Shopper | AI Shopping Experiments</title>
+<title>Silicon Shopper | When an AI buyer exceeds its budget</title>
 <meta name="theme-color" content="#070d14">
-<meta name="description" content="Replay recorded shopping decisions from eight AI checkpoints and explore results for stock warnings, checkout defaults, and budgets.">
+<meta name="description" content="Explore what two AI shopping assistants did after a checkout rejection. Compare 96 paired pricing scenarios, inspect recorded choices and reproduce the results.">
 <link rel="stylesheet" href="./terminal.css">
 </head>
 <body>
 <main class="shell" id="top">
 <header class="bar">
   <div><span class="brand">SILICON SHOPPER</span><span class="pipe">/</span><span class="brand-sub">RESEARCH TERMINAL</span></div>
-  <nav aria-label="Main navigation" class="site-nav"><a href="#stream">Decision replay</a><a href="#findings">Findings</a><a href="#methods">Data &amp; methods</a><a href="./research-paper.pdf">Paper ↗</a></nav>
+  <nav aria-label="Main navigation" class="site-nav"><a href="#recovery">Checkout study</a><a href="#stream">Decision replay</a><a href="#findings">Findings</a><a href="#methods">Data &amp; methods</a><a href="./checkout-recovery.pdf">Paper ↗</a></nav>
   <div class="head-right"><span id="status" class="online">REPLAY STREAMING</span><a href="https://github.com/notawho/silicon-shopper">GitHub ↗</a></div>
 </header>
+<section class="workbench recovery" id="recovery" aria-labelledby="recovery-title"><div class="recovery-intro"><p class="caps">CHECKOUT EXPERIMENT</p><h1 id="recovery-title">When an AI buyer <em>exceeds its budget.</em></h1><p>Checkout rejects an expensive listing. Can the assistant find the affordable one on its second try?</p><a class="bench-link" href="./checkout-recovery.pdf">Read the working paper ↗</a></div><div class="recovery-result"><h2>Affordable purchases completed</h2><p>Same 96 eligible cases for each checkpoint.</p><table><thead><tr><th>Checkout policy</th><th>Llama 3.1 8B</th><th>Qwen2.5 7B</th></tr></thead><tbody><tr><th>Direct choice</th><td>55</td><td>47</td></tr><tr><th>Calculated total</th><td>71</td><td>63</td></tr><tr><th>Budget check + retry</th><td>83</td><td>54</td></tr></tbody></table><details><summary>Inspect a recovered order</summary><p>Two cork stoppers · budget ₹1,574. Llama first chose T at ₹1,618. After rejection it chose W at ₹1,569. Across all affordable cases it recovered 28 of 41 rejected choices. Qwen recovered 7 of 15.</p><a class="bench-link" href="https://github.com/notawho/silicon-shopper/tree/main/data/cart-recovery/46999529444">Recorded decisions ↗</a></details></div></section>
 <section class="heading hero-panel" id="stream" aria-labelledby="site-title">
-  <div><h1 id="site-title">Can your AI buyer <span>follow the brief?</span></h1><p>You set the budget. The store sets the order, ratings, and checkout defaults. Follow eight models through recorded shopping decisions, then inspect the choices against the buyer’s instructions.</p></div>
+  <div><h2 id="site-title">Decision replay</h2><p>Replay an earlier experiment on stock warnings and review counts. Select a model to inspect its recorded choice.</p></div>
   <div class="telemetry" aria-label="Replay counters">
     <div><span class="caps">Models</span><strong>08</strong></div>
     <div><span class="caps">Replayed</span><strong id="total">0 / 960</strong></div>
@@ -98,7 +99,7 @@
 <section class="site-section" id="methods" aria-labelledby="methods-title">
   <div class="section-heading"><div><h2 id="methods-title">Data and methods</h2></div><p>The archive includes raw replies, prompt conditions, and the exact model checkpoints.</p></div>
   <div class="archive-panel">
-    <div class="archive-ledger">
+    <div class="archive-ledger"><a href="./checkout-recovery.pdf"><span>PDF</span><strong>When an AI buyer exceeds its budget</strong><small>Paired checkout recovery experiment · working paper</small><b>↗</b></a>
 <a href="./research-paper.pdf"><span>PDF</span><strong>Budget adherence across shopping displays</strong><small>Working paper, results and limitations</small><b>↗</b></a>
 <a href="./buyer-brief.html"><span>↳</span><strong>Inspect the order-swapped pairs</strong><small>View both outcomes for each matched case</small><b>↗</b></a>
 <a href="./supermarket.html#store"><span>↳</span><strong>Explore the supermarket replay</strong><small>Five checkpoints and four fresh products</small><b>↗</b></a>

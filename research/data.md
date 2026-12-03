@@ -1,5 +1,10 @@
 # Evidence files
 
+## Current checkout study
+
+The [raw cart traces](../data/cart-recovery/46999529444/) record 982 replies across two checkpoints. Each checkpoint faced 192 cases. The [scorer output](../results/cart-recovery/comparison.json) counts initial choices, retries and final blocks separately. [Adapter and reproduction commands](cart-evaluator.md)
+
+
 The [budget paper](budget-order-paper.md) combines a paired reanalysis of the existing stock-cue and model-screen archives with a separate [five-checkpoint mandatory-fee run](../data/fee-display/46930475228/). Each compressed fee log starts with the model and GGUF weight manifest. Its 288 remaining rows carry the prompt, eligibility, order, scoring key, raw reply, usage and request errors. [Recomputed fee outcomes](../results/fee-display/comparison.json)
 
 - The original November 2026 log and trial data are in [data/](../data). The audit identifies both input files by SHA-256 and reproduces its estimates without an API key.

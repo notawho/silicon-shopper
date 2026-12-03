@@ -35,4 +35,4 @@ jobs:
           cp results/fee-display/comparison.json /tmp/fee-display-comparison.json
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "Silicon Shopper $tag" --notes-file /tmp/silicon-shopper-release-notes.md \
-            docs/research-paper.pdf /tmp/fee-display-comparison.json results/stock-cue/working-paper.pdf results/audited/silicon-shopper-carousel.pdf results/model-screen/comparison.json
+            docs/checkout-recovery.pdf research/submission/manuscript.docx /tmp/fee-display-comparison.json results/stock-cue/working-paper.pdf results/audited/silicon-shopper-carousel.pdf results/model-screen/comparison.json
