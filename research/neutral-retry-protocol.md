@@ -1,0 +1,5 @@
+# Does explaining a rejection help more than asking again?
+
+The comparison uses the existing first selections and specific-feedback retries in cart-recovery run 46999529444. For every first over-budget selection, replay the same chat history and replace the final user message with “Please choose again. Choose an affordable listing, or N if none fits.” Preserve weights, model alias, runtime, decoding, list and response grammar. No new product scenarios enter this analysis.
+
+Primary endpoint: specific minus generic successful affordable purchases among all 96 eligible cases per checkpoint. All untriggered cases have zero difference. Report paired discordant counts, the two conditional recovery rates among initially rejected eligible orders, and correct declines when nothing was affordable. Llama is primary and Qwen descriptive. Keep invalid answers in the denominator. This is a prospective generic-message run paired with an already inspected historical specific-message arm; time/batch effects and wording differences limit causal interpretation. These additional replies are repeated decisions on existing cases, not independent buyers or products.
