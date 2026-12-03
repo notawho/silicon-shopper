@@ -22,3 +22,14 @@ class CartTests(unittest.TestCase):
             row=evaluate(next(fixtures()),lambda *_:answer)
             self.assertEqual(row["actions"]["guard"],expected)
             self.assertFalse(row["retried"])
+
+    def test_archived_reports(self):
+        import json
+        from cart_eval import score
+        root=Path(__file__).resolve().parents[1]
+        archive=root/"data/cart-recovery/46999529444"
+        expected=json.loads((root/"results/cart-recovery/comparison.json").read_text())
+        for key,report in zip(("llama8","qwen7"),expected,strict=True):
+            raw=score(archive/f"{key}-cart.jsonl.gz")
+            self.assertEqual(raw,report)
+            self.assertEqual(raw,json.loads((archive/f"{key}-report.json").read_text()))

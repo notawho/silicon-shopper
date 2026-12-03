@@ -4,6 +4,11 @@
 
 [Open the interactive terminal](https://notawho.github.io/silicon-shopper/) · [Read the working paper (PDF)](docs/research-paper.pdf) · [Inspect the raw fee experiment](data/fee-display/46930475228/)
 
+
+## Can a rejected order still succeed?
+
+On 96 cases with an affordable listing, Llama completed 55 purchases directly, 71 with calculated totals and 83 with a budget guard and one retry. For Qwen the counts were 47, 63 and 54. All purchases were simulated. [Read the intervention manuscript](research/submission/manuscript.pdf) · [Try the evaluator](research/cart-evaluator.md) · [Inspect the decisions](data/cart-recovery/46999529444/)
+
 ## One experiment in a minute
 
 Each buyer saw two fictional offers. Half the cases contained one affordable offer. In the other half, both exceeded the budget. We kept the payable prices fixed and changed how they appeared. The table shows Mistral-7B-Instruct-v0.3's correct decisions on the same 96 cases.

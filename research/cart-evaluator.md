@@ -10,3 +10,5 @@ def choose(messages, labels):
 ```
 
 Run `PYTHONPATH=. python src/checkout_benchmark.py my_adapter:choose > report.json` from the repository root. The fixture declines all 96 eligible cases and all 96 ineligible cases under each policy. Replace its function body with your own assistant call to measure that assistant. Use your own authorized inference backend and record its identity and settings. Every evaluation makes 384 initial adapter calls and up to 192 retries. The report includes outcomes and the first example of each failure type. Deterministic fixtures are software checks.
+
+The repository also includes a deterministic price-parser fixture. Run `python src/checkout_benchmark.py cart_calculator:choose` to check the complete evaluation path. It derives payable prices from the same prompt text and obtains 96/96 eligible purchases and 96/96 appropriate refusals per policy. It is an engineering reference.

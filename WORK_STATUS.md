@@ -5,7 +5,7 @@ Updated 2 December 2026 by [@notawho](https://github.com/notawho).
 
 ## Cart intervention experiment
 
-The [protocol](research/cart-recovery-protocol.md) and scorer were frozen before [inference](https://github.com/notawho/silicon-shopper/actions/runs/46999529444). The new catalog consists of 96 numeric scenarios in 12 product descriptions, each with an eligible and an ineligible case. Next verify both raw cart archives with src/cart_eval.py and publish the manuscript and denominators.
+The [protocol](research/cart-recovery-protocol.md) and scorer were frozen before [inference](https://github.com/notawho/silicon-shopper/actions/runs/46999529444). The new catalog consists of 96 numeric scenarios in 12 product descriptions, each with an eligible and an ineligible case. Both archives reproduced the reported outcomes and matched their pinned weights. Across 982 replies, the guard rescued 28/41 eligible rejected attempts for Llama and 7/15 for Qwen. [Submission materials](research/submission/) include an editable manuscript, executive summary, draft cover letter and the remaining author-controlled steps. No journal submission has been made.
 
 ## Verified-total follow-up completed
 
