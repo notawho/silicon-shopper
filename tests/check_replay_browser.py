@@ -135,6 +135,22 @@ def main():
         page.route("**/replay-data.json", lambda route: route.fulfill(status=404, body="missing"))
         page.reload()
         expect(page.locator("#load-message")).to_contain_text("Could not load")
+        phone.goto(url + "/checkout-preview.html")
+        expect(phone.locator("#play")).to_have_text("Play")
+        expect(phone.locator("#receipt")).to_contain_text("₹1,569")
+        expect(phone.locator("#counts td")).to_have_text(["55", "47", "71", "63", "83", "54"])
+        phone.locator("#policy").select_option("total")
+        phone.locator("#model").select_option("qwen7")
+        phone.locator("#aff").check()
+        phone.locator("#next").click()
+        expect(phone.locator("#seek")).to_have_attribute("max", "95")
+        assert phone.locator("body").evaluate("(el) => el.scrollWidth") == 375
+        page.goto(url + "/checkout-preview.html")
+        page.locator("#play").click()
+        expect(page.locator("#play")).to_have_text("Play")
+        page.locator("#offerbox summary").click()
+        expect(page.locator("#offers")).to_contain_text("₹")
+        assert not errors, errors
         print("Replay verified on desktop and mobile, including autoplay, receipts, drag, tap, keyboard, chart filters and missing data")
 
 
