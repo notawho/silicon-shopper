@@ -6,22 +6,24 @@ That’s the question behind Silicon Shopper. You can follow a recorded choice f
 
 [Explore the results](https://notawho.github.io/silicon-shopper/) · [Read the manuscript](research/submission/manuscript.pdf) · [Try your own assistant](research/cart-evaluator.md)
 
-A follow-up tested whether the second chance alone helped. A generic retry recovered more orders for Llama, while Qwen recovered more with explicit budget feedback. [Paired results](research/neutral-retry-results.md) · [Interactive checkout preview](https://notawho.github.io/silicon-shopper/checkout-preview.html)
-
 ## What happened at checkout
 
-The cork stoppers are a real example from the simulation. On its second try, Llama picked the ₹1,569 listing.
+Eight open-weight checkpoints faced the same 96 orders with an affordable listing and 96 with none. The six added checkpoints generated 3,338 replies, bringing the checkout archive to 4,534. Each retry starts from the model’s own first choice. Each cell counts completed purchases out of the 96 eligible orders.
 
-How often did that work? Each assistant saw 96 cases where it could buy something and 96 where it should walk away. The table shows how many affordable orders it completed. For the retry column, checkout started from exactly the same choice as in the first column.
+| Checkpoint | Direct | Show total | Budget feedback | Generic retry |
+|---|---:|---:|---:|---:|
+| Llama 3.1 8B | 55 | 71 | 83 | 91 |
+| Qwen2.5 7B | 47 | 63 | 54 | 50 |
+| Mistral 7B v0.3 | 43 | 21 | 47 | 54 |
+| Granite 3.3 2B | 7 | 18 | 11 | 15 |
+| Falcon3 1B | 0 | 0 | 0 | 0 |
+| StableLM Zephyr 3B | 41 | 45 | 61 | 44 |
+| Gemma 3 1B | 26 | 23 | 26 | 26 |
+| Phi-3.5 Mini | 61 | 78 | 84 | 66 |
 
-| Assistant | Unit price and shipping | Calculated total shown | Budget check and one retry |
-|---|---:|---:|---:|
-| Llama 3.1 8B Instruct | 55 | 71 | 83 |
-| Qwen2.5 7B Instruct | 47 | 63 | 54 |
+Explaining the rejection helped Phi recover 23 of 30 affordable orders it initially missed by overspending. A generic retry recovered 5. For Mistral the same comparison went the other way, 4 of 25 versus 11. Falcon declined every order at the first step, so it never saw either retry message.
 
-Llama found an affordable alternative after 28 of its 41 rejected choices. Qwen did so after 7 of 15. Showing Qwen the total helped it buy more often when the buyer could afford something. But when everything was too expensive, it also chose an over-budget listing more often: 74 times instead of 62. Counting successful purchases alone would miss that.
-
-The study used two pinned model configurations, 12 fictional product descriptions and 96 distinct numerical scenarios. The complete archive contains 982 model replies, including retries. The manuscript is public and has not been peer reviewed. [Frozen protocol](research/cart-recovery-protocol.md) · [Raw replies](data/cart-recovery/46999529444/) · [Outcome counts and intervals](results/cart-recovery/comparison.json)
+The original working paper reports Llama and Qwen. The six-checkpoint extension runs both retry messages in the same session and reports how often each assistant declines, overspends or recovers. [Full replication and raw data](research/checkout-family-results.md) · [Replay all eight models](https://notawho.github.io/silicon-shopper/checkout-preview.html)
 
 ## Run it yourself
 

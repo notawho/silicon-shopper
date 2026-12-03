@@ -138,7 +138,12 @@ def main():
         phone.goto(url + "/checkout-preview.html")
         expect(phone.locator("#play")).to_have_text("Play")
         expect(phone.locator("#receipt")).to_contain_text("₹1,569")
-        expect(phone.locator("#counts td")).to_have_text(["55", "47", "71", "63", "83", "54", "91", "50"])
+        expect(phone.locator("#counts tr")).to_have_count(8)
+        for key, expected in [("Llama", ["55", "71", "83", "91"]), ("Mistral", ['43', '21', '47', '54'])]:
+            expect(phone.locator("#counts tr").filter(has_text=key).locator("td")).to_have_text(expected)
+        expect(phone.locator("#model option")).to_have_count(8)
+        phone.locator("#model").select_option("phi")
+        expect(phone.locator("#receipt")).to_contain_text("Final outcome")
         phone.locator("#policy").select_option("total")
         phone.locator("#model").select_option("qwen7")
         phone.locator("#aff").check()

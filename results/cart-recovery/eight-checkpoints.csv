@@ -1,0 +1,9 @@
+model,cases,direct,totals,specific,generic,eligible_retries,specific_only,generic_only,eligible_initial_declines,ineligible_initial_over,ineligible_initial_declines,ineligible_specific_blocks,ineligible_generic_blocks,replies,request_errors,tokens,cart_run,retry_run
+meta-llama/Llama-3.1-8B-Instruct,192,55,71,83,91,41,1,9,0,96,0,85,88,658,0,102707,46999529444,47083004532
+Qwen/Qwen2.5-7B-Instruct,192,47,63,54,50,15,4,0,34,62,34,33,53,538,0,88957,46999529444,47083004532
+mistralai/Mistral-7B-Instruct-v0.3,192,43,21,47,54,25,0,7,28,63,33,14,54,560,0,81017,47110645006,47110645006
+ibm-granite/granite-3.3-2b-instruct,192,7,18,11,15,12,1,5,77,21,75,3,21,450,0,89858,47110645006,47110645006
+tiiuae/Falcon3-1B-Instruct,192,0,0,0,0,0,0,0,96,0,96,0,0,384,0,51383,47110645006,47110645006
+stabilityai/stablelm-zephyr-3b,192,41,45,61,44,55,19,2,0,96,0,81,94,686,0,95959,47110645006,47110645006
+google/gemma-3-1b-it,192,26,23,26,26,49,0,0,21,75,21,0,34,632,0,87215,47110645006,47110645006
+microsoft/Phi-3.5-mini-instruct,192,61,78,84,66,30,19,1,5,91,5,76,91,626,0,100676,47110645006,47110645006

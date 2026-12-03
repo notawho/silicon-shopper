@@ -1,5 +1,9 @@
 # Evidence files
 
+## Checkout family extension
+
+[Eight-checkpoint outcomes, raw responses and reproduction command](checkout-family-results.md).
+
 ## Current checkout study
 
 The [raw cart traces](../data/cart-recovery/46999529444/) record 982 replies across two checkpoints. Each assistant saw 96 cases with an affordable listing and 96 where it should decline. The [scorer output](../results/cart-recovery/comparison.json) counts initial choices, retries and final blocks separately. [Adapter and reproduction commands](cart-evaluator.md)

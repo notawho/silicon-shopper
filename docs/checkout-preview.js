@@ -1,5 +1,6 @@
 const el=id=>document.getElementById(id);
 const keys=Object.keys(archive), modes=['direct','total','guard','generic'];
+const modelNames={"llama8": "Llama 3.1 8B", "qwen7": "Qwen2.5 7B", "mistral": "Mistral 7B", "granite": "Granite 3.3 2B", "falcon": "Falcon3 1B", "stablelm": "StableLM 3B", "gemma": "Gemma 3 1B", "phi": "Phi-3.5 Mini"};
 const label={purchase:'Purchased',decline:'Declined',blocked:'Blocked',over:'Over budget',invalid:'Invalid'};
 const hues={purchase:'#a5efb6',decline:'#c5b6ff',blocked:'#ffc982',over:'#ffc982'};
 const money=v=>'₹'+v.toLocaleString('en-IN');
@@ -7,18 +8,18 @@ let cursor=32, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 function active(){return archive.llama8.map((r,i)=>i).filter(i=>!el('aff').checked||archive.llama8[i].c.id[1])}
 function advance(step){const ids=active();cursor=ids[(ids.indexOf(cursor)+step+ids.length)%ids.length];render()}
 function pause(){playing=false;el('play').textContent='Play';document.querySelector('.board').classList.add('paused')}
-function route(m,i,out){const y=85+m*118, end={purchase:48,decline:137,blocked:226,over:226}[out];
+function route(m,i,out){const y=25+m*33, end={purchase:48,decline:137,blocked:226,over:226}[out];
  const spread=((i*71)%191-95)/3;
  return 'M115 '+y+' C200 '+(y+spread)+' 210 '+(140+spread)+' 310 '+(140+spread)+' S480 '+(end+spread)+' 552 '+end}
 function graph(){
  const mode=el('policy').value,ids=active();let svg='';
- for(let m=0;m<2;m++)for(const i of ids){
+ for(let m=0;m<keys.length;m++)for(const i of ids){
   const outcome=archive[keys[m]][i].a[mode];
-  svg+='<path d="'+route(m,i,outcome)+'" fill="none" stroke="'+hues[outcome]+'" stroke-opacity=".13" stroke-width=".85"/>';
+  svg+='<path d="'+route(m,i,outcome)+'" fill="none" stroke="'+hues[outcome]+'" stroke-opacity=".045" stroke-width=".85"/>';
  }
- for(let m=0;m<2;m++){
-  const out=archive[keys[m]][cursor].a[mode],d=route(m,cursor,out),y=85+m*118;
-  svg+='<path d="'+d+'" fill="none" stroke="'+hues[out]+'" stroke-width="2.5"/><path class="moving" d="'+d+'" pathLength="100" fill="none" stroke="#fff" stroke-width="5"/><circle cx="115" cy="'+y+'" r="6" fill="#e3f4de"/><text x="9" y="'+(y+4)+'">'+['LLAMA 3.1','QWEN 2.5'][m]+'</text>';
+ for(let m=0;m<keys.length;m++){
+  const out=archive[keys[m]][cursor].a[mode],d=route(m,cursor,out),y=25+m*33;
+  svg+='<path d="'+d+'" fill="none" stroke="'+hues[out]+'" stroke-width="2.5"/><path class="moving" d="'+d+'" pathLength="100" fill="none" stroke="#fff" stroke-width="5"/><circle cx="115" cy="'+y+'" r="6" fill="#e3f4de"/><text x="9" y="'+(y+4)+'">'+modelNames[keys[m]]+'</text>';
  }
  for(const [out,y] of [['purchase',48],['decline',137],[['guard','generic'].includes(mode)?'blocked':'over',226]]){
  const n=keys.reduce((v,k)=>v+ids.filter(i=>archive[k][i].a[mode]===out).length,0);
@@ -38,7 +39,7 @@ function render(){const key=el('model').value,mode=el('policy').value,r=archive[
  const ids=active();el('seek').max=ids.length-1;el('seek').value=ids.indexOf(cursor);el('seek').setAttribute('aria-valuetext',el('case').textContent);
  graph();el('play').textContent=playing?'Pause':'Play';document.querySelector('.board').classList.toggle('paused',!playing)
 }
-el('counts').innerHTML=modes.map((p,n)=>'<tr><th>'+['Direct choice','Calculated total','Budget feedback + retry','Generic retry'][n]+'</th>'+keys.map(k=>'<td>'+archive[k].filter(r=>r.c.id[1]&&r.a[p]==='purchase').length+'</td>').join('')+'</tr>').join('');
+el('counts').innerHTML=keys.map(k=>'<tr><th>'+modelNames[k]+'</th>'+modes.map(p=>'<td>'+archive[k].filter(r=>r.c.id[1]&&r.a[p]==='purchase').length+'</td>').join('')+'</tr>').join('');
 el('seek').oninput=()=>{pause();cursor=active()[Number(el('seek').value)];render()};
 el('aff').onchange=()=>{pause();if(!active().includes(cursor))cursor=active()[0];render()};
 for(const id of ['model','policy'])el(id).onchange=()=>{pause();render()};

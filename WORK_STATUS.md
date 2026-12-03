@@ -1,8 +1,8 @@
 # Silicon Shopper work checkpoint
 
-## Checkout family replication
+## Eight-checkpoint checkout study
 
-Six additional checkpoint revisions are frozen. See [protocol](research/checkout-family-protocol.md). After the checkout-families workflow archives its outputs, replay each cart log and generic retry, then publish per-checkpoint counts and failure checks.
+Completed all six additional model jobs. Replayed every checkout and generic retry against the frozen cases. The combined archive contains 4,534 replies. [Results and replication command](research/checkout-family-results.md). The six new rows use same-session generic and specific retries. The two original rows use a later generic-retry run. The original manuscript is retained as the first study. For a generalization test, freeze a separately generated catalog before inference and keep these model estimates separate from the fresh sample.
 
 ## Generic retry comparison and site preview
 
