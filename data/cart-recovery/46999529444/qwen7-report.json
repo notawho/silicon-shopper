@@ -1,0 +1,31 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "cases": 192,
+  "requests": 461,
+  "errors": 0,
+  "tokens": 75310,
+  "counts": {
+    "0/direct/over": 62,
+    "0/total/decline": 22,
+    "0/guard/decline": 63,
+    "0/total/over": 74,
+    "0/guard/blocked": 33,
+    "0/direct/decline": 34,
+    "1/direct/purchase": 47,
+    "1/total/purchase": 63,
+    "1/guard/purchase": 54,
+    "1/total/over": 24,
+    "1/direct/decline": 34,
+    "1/total/decline": 9,
+    "1/guard/decline": 35,
+    "1/direct/over": 15,
+    "1/guard/blocked": 7
+  },
+  "recovered": 7,
+  "recovery_opportunities": 15,
+  "paired_gain": 0.07291666666666667,
+  "interval": [
+    0.03125,
+    0.125
+  ]
+}

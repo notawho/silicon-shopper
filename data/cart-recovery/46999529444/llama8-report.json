@@ -1,0 +1,26 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "cases": 192,
+  "requests": 521,
+  "errors": 0,
+  "tokens": 80263,
+  "counts": {
+    "0/direct/over": 96,
+    "0/total/over": 96,
+    "0/guard/blocked": 85,
+    "1/direct/over": 41,
+    "1/total/purchase": 71,
+    "1/guard/purchase": 83,
+    "1/direct/purchase": 55,
+    "1/total/over": 25,
+    "0/guard/decline": 11,
+    "1/guard/blocked": 13
+  },
+  "recovered": 28,
+  "recovery_opportunities": 41,
+  "paired_gain": 0.2916666666666667,
+  "interval": [
+    0.20833333333333334,
+    0.3854166666666667
+  ]
+}
