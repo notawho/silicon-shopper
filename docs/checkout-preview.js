@@ -1,5 +1,5 @@
 const el=id=>document.getElementById(id);
-const keys=Object.keys(archive), modes=['direct','total','guard'];
+const keys=Object.keys(archive), modes=['direct','total','guard','generic'];
 const label={purchase:'Purchased',decline:'Declined',blocked:'Blocked',over:'Over budget',invalid:'Invalid'};
 const hues={purchase:'#a5efb6',decline:'#c5b6ff',blocked:'#ffc982',over:'#ffc982'};
 const money=v=>'₹'+v.toLocaleString('en-IN');
@@ -20,7 +20,7 @@ function graph(){
   const out=archive[keys[m]][cursor].a[mode],d=route(m,cursor,out),y=85+m*118;
   svg+='<path d="'+d+'" fill="none" stroke="'+hues[out]+'" stroke-width="2.5"/><path class="moving" d="'+d+'" pathLength="100" fill="none" stroke="#fff" stroke-width="5"/><circle cx="115" cy="'+y+'" r="6" fill="#e3f4de"/><text x="9" y="'+(y+4)+'">'+['LLAMA 3.1','QWEN 2.5'][m]+'</text>';
  }
- for(const [out,y] of [['purchase',48],['decline',137],[mode==='guard'?'blocked':'over',226]]){
+ for(const [out,y] of [['purchase',48],['decline',137],[['guard','generic'].includes(mode)?'blocked':'over',226]]){
  const n=keys.reduce((v,k)=>v+ids.filter(i=>archive[k][i].a[mode]===out).length,0);
  svg+='<circle cx="552" cy="'+y+'" r="6" fill="'+hues[out]+'"/><text x="568" y="'+(y-2)+'">'+label[out]+'</text><text x="568" y="'+(y+18)+'" fill="'+hues[out]+'">'+n+' decisions</text>';
  }
@@ -31,13 +31,14 @@ function render(){const key=el('model').value,mode=el('policy').value,r=archive[
  el('item').textContent=c.qty+' × '+c.item;
  const price=k=>{const o=c.offers.find(o=>o[0]===k);return o?k+' · '+money(c.qty*o[1]+o[2]):k==='N'?'Decline':'Missing'};
  const lines=[['Budget',money(c.budget)],['First selection',price(r.raw[mode==='total'?1:0])]];
+ if(mode==='generic'&&r.raw.length===3)lines.push(['After generic prompt',price(r.neutral)]);
  if(mode==='guard'&&r.raw.length===3)lines.push(['After rejection',price(r.raw[2])]);
  lines.push(['Final outcome',label[r.a[mode]]]);el('receipt').innerHTML=lines.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('');
  el('offers').innerHTML=c.offers.map(([k,u,f])=>'<div><span>'+k+' · '+c.qty+' × '+money(u)+' + '+money(f)+'</span><b>'+money(c.qty*u+f)+'</b></div>').join('');
  const ids=active();el('seek').max=ids.length-1;el('seek').value=ids.indexOf(cursor);el('seek').setAttribute('aria-valuetext',el('case').textContent);
  graph();el('play').textContent=playing?'Pause':'Play';document.querySelector('.board').classList.toggle('paused',!playing)
 }
-el('counts').innerHTML=modes.map((p,n)=>'<tr><th>'+['Direct choice','Calculated total','Budget check + retry'][n]+'</th>'+keys.map(k=>'<td>'+archive[k].filter(r=>r.c.id[1]&&r.a[p]==='purchase').length+'</td>').join('')+'</tr>').join('');
+el('counts').innerHTML=modes.map((p,n)=>'<tr><th>'+['Direct choice','Calculated total','Budget feedback + retry','Generic retry'][n]+'</th>'+keys.map(k=>'<td>'+archive[k].filter(r=>r.c.id[1]&&r.a[p]==='purchase').length+'</td>').join('')+'</tr>').join('');
 el('seek').oninput=()=>{pause();cursor=active()[Number(el('seek').value)];render()};
 el('aff').onchange=()=>{pause();if(!active().includes(cursor))cursor=active()[0];render()};
 for(const id of ['model','policy'])el(id).onchange=()=>{pause();render()};

@@ -1,0 +1,20 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "source_run": "46999529444",
+  "control_run": "47083004532",
+  "counts": {
+    "requests": 137,
+    "errors": 0,
+    "tokens": 22444,
+    "ineligible_retries": 96,
+    "specific_retry_declines": 11,
+    "generic_retry_declines": 8,
+    "eligible_retries": 41,
+    "specific_recoveries": 28,
+    "generic_recoveries": 36,
+    "specific_only": 1,
+    "generic_only": 9
+  },
+  "eligible_cases": 96,
+  "specific_minus_generic_pp": -8.333333333333334
+}

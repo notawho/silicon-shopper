@@ -6,6 +6,8 @@ That’s the question behind Silicon Shopper. You can follow a recorded choice f
 
 [Explore the results](https://notawho.github.io/silicon-shopper/) · [Read the manuscript](research/submission/manuscript.pdf) · [Try your own assistant](research/cart-evaluator.md)
 
+A follow-up tested whether the second chance alone helped. A generic retry recovered more orders for Llama, while Qwen recovered more with explicit budget feedback. [Paired results](research/neutral-retry-results.md) · [Interactive checkout preview](https://notawho.github.io/silicon-shopper/checkout-preview.html)
+
 ## What happened at checkout
 
 The cork stoppers are a real example from the simulation. On its second try, Llama picked the ₹1,569 listing.

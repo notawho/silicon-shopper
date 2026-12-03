@@ -1,5 +1,9 @@
 # Silicon Shopper work checkpoint
 
+## Generic retry comparison and site preview
+
+Verified all 214 follow-up replies against the original chat histories. [Results and reproduction command](research/neutral-retry-results.md). The separate [checkout redesign](https://notawho.github.io/silicon-shopper/checkout-preview.html) is ready for design review. The working paper reports the original experiment; the follow-up is a linked research note. After design approval promote the preview, keeping earlier study URLs accessible.
+
 ## Writing update
 
 The README, site, guides and checkout manuscript now use plainer language. The next research question is still whether specific feedback helps more than a generic second chance.

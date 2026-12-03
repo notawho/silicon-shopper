@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "source_run": "46999529444",
+  "control_run": "47083004532",
+  "counts": {
+    "requests": 77,
+    "errors": 0,
+    "tokens": 13647,
+    "ineligible_retries": 62,
+    "specific_retry_declines": 29,
+    "generic_retry_declines": 9,
+    "eligible_retries": 15,
+    "specific_recoveries": 7,
+    "generic_recoveries": 3,
+    "specific_only": 4,
+    "generic_only": 0,
+    "untriggered_ineligible_declines": 34
+  },
+  "eligible_cases": 96,
+  "specific_minus_generic_pp": 4.166666666666667
+}

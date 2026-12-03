@@ -138,7 +138,7 @@ def main():
         phone.goto(url + "/checkout-preview.html")
         expect(phone.locator("#play")).to_have_text("Play")
         expect(phone.locator("#receipt")).to_contain_text("₹1,569")
-        expect(phone.locator("#counts td")).to_have_text(["55", "47", "71", "63", "83", "54"])
+        expect(phone.locator("#counts td")).to_have_text(["55", "47", "71", "63", "83", "54", "91", "50"])
         phone.locator("#policy").select_option("total")
         phone.locator("#model").select_option("qwen7")
         phone.locator("#aff").check()
