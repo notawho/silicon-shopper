@@ -1,0 +1,19 @@
+{
+  "title": "After checkout rejects an AI buyer: a paired benchmark of recovery across eight checkpoints",
+  "version": "2.4.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "When a shopping assistant exceeds a buyer’s budget, checkout can block the purchase. Can the assistant still find an affordable listing, and does explaining the rejection help? Eight open-weight checkpoints faced 96 synthetic price scenarios, each with one eligible order and one ineligible order. The original two-checkpoint experiment tested direct choice, calculated totals and one retry after an over-budget choice. Follow-ups compared a budget-specific message with a generic retry from the identical first choice. Across 4,534 archived replies, the wording comparison differed by checkpoint. Phi recovered 23 of 30 eligible rejected orders with specific feedback and 5 with a generic retry. Mistral recovered 4 of 25 and 11, respectively. Falcon declined all eligible orders and never reached a retry. The benchmark separates successful recovery, refusal and final enforcement. Its results apply to these checkpoint configurations, prompts and price scenarios.",
+  "creators": [
+    {
+      "name": "notawho"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "shopping assistants",
+    "budget constraints",
+    "checkout recovery",
+    "paired benchmark"
+  ]
+}

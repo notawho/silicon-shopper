@@ -4,7 +4,7 @@ Say you give an AI assistant ₹1,574 to buy two cork stoppers. It picks a listi
 
 That’s the question behind Silicon Shopper. You can follow a recorded choice from the buyer’s instructions to the final order, or run the same checkout test on your own assistant.
 
-[Explore the results](https://notawho.github.io/silicon-shopper/) · [Read the manuscript](research/submission/manuscript.pdf) · [Try your own assistant](research/cart-evaluator.md)
+[Explore the results](https://notawho.github.io/silicon-shopper/checkout-preview.html) · [Read the preprint](research/submission/manuscript.pdf) · [Try your own assistant](research/cart-evaluator.md)
 
 ## What happened at checkout
 
@@ -23,15 +23,15 @@ Eight open-weight checkpoints faced the same 96 orders with an affordable listin
 
 Explaining the rejection helped Phi recover 23 of 30 affordable orders it initially missed by overspending. A generic retry recovered 5. For Mistral the same comparison went the other way, 4 of 25 versus 11. Falcon declined every order at the first step, so it never saw either retry message.
 
-The original working paper reports Llama and Qwen. The six-checkpoint extension runs both retry messages in the same session and reports how often each assistant declines, overspends or recovers. [Full replication and raw data](research/checkout-family-results.md) · [Replay all eight models](https://notawho.github.io/silicon-shopper/checkout-preview.html)
+The preprint brings the original two-checkpoint experiment and six-checkpoint replication together. Both retry messages ran in the same session for the six additional checkpoints. [Download the versioned preprint and replication package](https://github.com/notawho/silicon-shopper/releases/tag/v2.4.0). [Full replication and raw data](research/checkout-family-results.md) · [Replay all eight models](https://notawho.github.io/silicon-shopper/checkout-preview.html)
 
 ## Run it yourself
 
 From the repository root, score the archived traces with Python 3.12. These commands use the standard library and require no inference credentials.
 
 ```sh
-python src/cart_eval.py score data/cart-recovery/46999529444/llama8-cart.jsonl.gz
-python src/cart_eval.py score data/cart-recovery/46999529444/qwen7-cart.jsonl.gz
+python src/summarize_checkout_families.py data/checkout-families/47110645006 > counts.csv
+python src/retry_intervals.py counts.csv
 python src/checkout_benchmark.py cart_calculator:choose
 ```
 
@@ -45,3 +45,4 @@ The last command runs the exact-price reference through the same interface. To t
 - [Checkout preselection](research/checkout-preselection-note.md) compares defaults and position, including a held-out single-checkpoint test.
 
 [Evidence index](research/data.md) · [Contributions and AI use](research/AI-USE.md) · [Citation](CITATION.cff) · [@notawho](https://github.com/notawho)
+

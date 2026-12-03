@@ -32,7 +32,9 @@ jobs:
             exit 0
           fi
           awk -v heading="## $tag" '$0 == heading { active = 1; next } active && /^## / { exit } active { print }' CHANGELOG.md > /tmp/silicon-shopper-release-notes.md
-          cp results/fee-display/comparison.json /tmp/fee-display-comparison.json
-          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "Silicon Shopper $tag" --notes-file /tmp/silicon-shopper-release-notes.md \
-            docs/checkout-recovery.pdf research/submission/manuscript.docx /tmp/fee-display-comparison.json results/stock-cue/working-paper.pdf results/audited/silicon-shopper-carousel.pdf results/model-screen/comparison.json
+          python src/summarize_checkout_families.py data/checkout-families/47110645006 > /tmp/counts.csv
+          cmp /tmp/counts.csv results/cart-recovery/eight-checkpoints.csv
+          python src/retry_intervals.py /tmp/counts.csv > /tmp/intervals.csv
+          cmp /tmp/intervals.csv results/cart-recovery/retry-intervals.csv
+          git archive --format=zip --output=/tmp/checkout-replication.zip HEAD LICENSE CITATION.cff research/submission/README.md research/*protocol.md src/cart_eval.py src/analyze_neutral_retry.py src/summarize_checkout_families.py src/retry_intervals.py experiments/checkout-family-locks.json data/cart-recovery/46999529444 data/neutral-retry/47083004532 data/checkout-families/47110645006 results/cart-recovery
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Silicon Shopper $tag" --notes-file /tmp/silicon-shopper-release-notes.md docs/checkout-recovery.pdf /tmp/checkout-replication.zip

@@ -86,7 +86,7 @@ All 19 unscorable SmolLM2 replies began with an explicit “Option B” prefix f
 
 ## 5. Implications and limitations
 
-Assessment teams can treat budget verification, stock interpretation and position stability as separate checks. A shop's true dispatch promise and its stock count are different kinds of information. A test fixture for whether an assistant respects a defined priority can help diagnose failures after a model, ordering or catalog change. The lab data alone do not estimate conversion, damages, customer welfare or willingness to pay. The [commercial report](commercial.md) describes possible QA workflows and customer evidence needed.
+Assessment teams can treat budget verification, stock interpretation and position stability as separate checks. A shop's true dispatch promise and its stock count are different kinds of information. A test fixture for whether an assistant respects a defined priority can help diagnose failures after a model, ordering or catalog change. The lab data alone do not estimate conversion, damages, customer welfare or willingness to pay.
 
 The method deliberately keeps search, payment, and preference elicitation outside the task. Warranty duration is a transparent scoring rule. Human shoppers can trade it off against brand familiarity, uncertainty, quality and time. The guarantee text can change attention or trust in addition to conveying delivery information. A positive interaction would identify the treatment response in these prompts and would not establish an internal belief or process. The convenience templates, one archived model, small open-weight holdout checkpoints and greedy decoding constrain generalization. We do not infer differences between model families from one small checkpoint per family.
 

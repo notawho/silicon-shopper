@@ -17,4 +17,4 @@ The generic prompt recovered more affordable orders for Llama. Specific feedback
 
 The new run produced 214 replies, consumed 36,091 reported tokens and logged zero request errors. The scorer matched every triggered case to its original chat, verified the weights and checked for missing or duplicate replies. To reproduce a result, run `python src/analyze_neutral_retry.py data/cart-recovery/46999529444/llama8-cart.jsonl.gz data/neutral-retry/47083004532/llama8-neutral.jsonl.gz`. Substitute qwen7 for the other model.
 
-[Protocol](neutral-retry-protocol.md) · [Raw replies](../data/neutral-retry/47083004532/) · [Original paper](submission/manuscript.pdf)
+[Protocol](neutral-retry-protocol.md) · [Raw replies](../data/neutral-retry/47083004532/) · [Original two-checkpoint paper](https://github.com/notawho/silicon-shopper/releases/tag/v2.3.0)

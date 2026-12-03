@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.4.0
+
+Integrated the original checkout experiment and its paired retry replications in one benchmark preprint. Eight checkpoints produced 4,534 replies on 96 shared synthetic pricing scenarios. The release includes the paper and a self-contained package for reproducing the tables on CPU without inference.
+
 ## v2.3.0
 
 Published the paired cart recovery study, recorded decisions, evaluator and editable manuscript. The Pages homepage now shows direct choice, calculated totals and guarded retry outcomes on the same 96 eligible cases per model.
@@ -26,3 +30,4 @@ Published the paired cart recovery study, recorded decisions, evaluator and edit
 - Audited the original 960 trial-by-framing cases and corrected the uncertainty and position analysis.
 - Added two open-weight checkpoints, 512 pilot responses and 2,048 responses on a 32-product holdout.
 - Published the reproducibility notebook, working paper, and first replay.
+

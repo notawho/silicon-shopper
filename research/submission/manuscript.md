@@ -1,11 +1,11 @@
 ---
-title: "When an AI buyer exceeds its budget: measuring recovery at checkout"
+title: "After checkout rejects an AI buyer: a paired benchmark of recovery across eight checkpoints"
 author: "notawho"
 ---
 
 ## Abstract
 
-A checkout can stop a shopping assistant from spending too much. What happens to the buyer’s order after that rejection? This study compares three policies in a simulated checkout. Two assistants chose directly, chose after seeing the total price, or received one more chance after an over-budget choice. Each faced 96 cases with an affordable listing and 96 without one. The retry policy reused each assistant’s initial choice. Llama completed 55 affordable orders directly and 83 with a retry. Qwen completed 47 directly and 54 with a retry. Showing the total brought Qwen’s affordable purchases to 63, but also increased its over-budget choices when every listing exceeded the limit. Reporting both outcomes reveals a trade-off that purchase completion alone would miss.
+When a shopping assistant exceeds a buyer’s budget, checkout can block the purchase. Can the assistant still find an affordable listing, and does explaining the rejection help? Eight open-weight checkpoints faced 96 synthetic price scenarios, each with one eligible order and one ineligible order. The original two-checkpoint experiment tested direct choice, calculated totals and one retry after an over-budget choice. Follow-ups compared a budget-specific message with a generic retry from the identical first choice. Across 4,534 archived replies, the wording comparison differed by checkpoint. Phi recovered 23 of 30 eligible rejected orders with specific feedback and 5 with a generic retry. Mistral recovered 4 of 25 and 11, respectively. Falcon declined all eligible orders and never reached a retry. The benchmark separates successful recovery, refusal and final enforcement. Its results apply to these checkpoint configurations, prompts and price scenarios.
 
 **Keywords**: delegated purchasing, shopping assistants, budget constraints, checkout design, agent evaluation
 
@@ -33,7 +33,7 @@ Both quantized checkpoints ran with llama.cpp b12754, greedy decoding, seed 2027
 
 The primary outcome was the change in affordable purchases per 96 eligible cases when checkout allowed a retry. Recovery among initially rejected orders answers a second question and uses a smaller denominator. The planned sample of 96 gives an approximate worst-case 95% interval half-width of ten percentage points for the primary binary outcome. The analysis used 10,000 paired bootstrap resamples of numerical scenarios within each checkpoint. The intervals describe variation under this task generator. Calculated totals, conditional recovery and the Qwen replication were secondary analyses.
 
-## 4. Results
+## 4. Original experiment
 
 The two checkpoints returned 982 replies across 384 model–case combinations, including retries. The logs recorded no request errors. Table 1 shows completed purchases when an offer was affordable. When none qualified, it separates an assistant’s decision to decline from checkout blocking its final selection.
 
@@ -54,21 +54,42 @@ An exploratory check resampled whole product descriptions. Each of the 12 groups
 
 In scenario 16, the buyer wanted two cork stoppers within INR 1,574. Llama chose listing T at INR 1,618. After rejection it chose listing W at INR 1,569. The archive includes the same sequence for every retry. https://github.com/notawho/silicon-shopper/tree/main/data/cart-recovery/46999529444
 
-## 5. Discussion
+## 5. Does the rejection message matter?
 
-The two assistants responded differently. Llama completed the most affordable orders with a retry (83/96). Qwen completed the most when each listing showed the calculated total (63/96). For Qwen, displaying totals also increased over-budget choices from 62 to 74 when no offer qualified. A retailer tracking only completed purchases would see the improvement and miss the extra risk to the buyer.
+The original experiment gave the assistant a second chance and a reason at the same time. A follow-up collected a generic retry on the same rejected choices for Llama and Qwen. Six more checkpoints then ran both retry messages in the same session under a protocol committed before collection. Both messages ask for an affordable listing or refusal. Only the specific message explicitly says checkout rejected the listing because its payable total exceeded the budget. The messages also differ in length and phrasing. Each starts from the original chat and first answer. The specific retry always ran first. The historical generic replies for Llama and Qwen came from a separate run.
 
-An exact-price calculator read the same prompts and correctly handled all 96 affordable and 96 unaffordable cases. For a catalog with explicit prices and a single hard spending limit, an ordinary price check can implement the buyer’s instruction. The empirical question for an existing model-based assistant is how often the buyer still gets the item after that check rejects a selection.
+Table 2. Affordable purchases out of 96 eligible orders per checkpoint. “Rejected” counts the eligible first choices that triggered a retry. The last column subtracts generic purchases from specific purchases and divides by all 96 eligible cases.
 
-The guard preserves every correct initial purchase by design. Even independent random guesses would recover some orders. With k listings, one affordable offer and a refusal option, a uniform first guess goes over budget with probability (k−1)/(k+1). A fresh uniform retry succeeds with probability 1/(k+1). Their product is 1/9 for both list sizes used here. The models used greedy decoding. To distinguish the effect of explaining the rejection from the effect of a second chance, a further experiment should compare specific budget feedback with a generic request to choose again after the same initial mistake.
+| Checkpoint | Direct | Total | Specific | Generic | Rejected | Difference, pp (95% interval) |
+|---|---:|---:|---:|---:|---:|---:|
+| Llama 3.1 8B | 55 | 71 | 83 | 91 | 41 | -8.3 (-14.6 to -2.1) |
+| Qwen2.5 7B | 47 | 63 | 54 | 50 | 15 | 4.2 (1.0 to 8.3) |
+| Mistral 7B | 43 | 21 | 47 | 54 | 25 | -7.3 (-12.5 to -2.1) |
+| Granite 3.3 2B | 7 | 18 | 11 | 15 | 12 | -4.2 (-9.4 to 0.0) |
+| Falcon3 1B | 0 | 0 | 0 | 0 | 0 | 0.0 (—) |
+| StableLM 3B | 41 | 45 | 61 | 44 | 55 | 17.7 (9.4 to 26.0) |
+| Gemma 3 1B | 26 | 23 | 26 | 26 | 49 | 0.0 (—) |
+| Phi-3.5 Mini | 61 | 78 | 84 | 66 | 30 | 18.8 (10.4 to 27.1) |
 
-These results cover two checkpoint configurations, one currency, fixed preferences and constrained replies. The catalog had 96 price scenarios but only 12 item descriptions, and the schedule partly confounded item wording with list size. Multiple sellers, taxes and changing inventory would require additional checkout rules. All orders were simulated. Performance in a deployed system and use by independent developers remain open questions.
+The descriptive 95% intervals use 10,000 paired resamples of eligible scenarios within each checkpoint. We added this uncertainty analysis when preparing the preprint. It uses the two discordant counts and 96 minus their sum as the respective frequencies of +1, −1 and 0. A dash marks no observed discordance, where the empirical bootstrap cannot estimate uncertainty beyond this sample. The intervals are pointwise and do not support simultaneous rankings of eight checkpoints.
 
-## 6. Data, code and contributions
+Phi recovered 23 of 30 eligible rejected orders with specific feedback and 5 with a generic retry. Nineteen orders recovered only with specific feedback and one only with the generic message. For Mistral, four recovered in both conditions and seven only with the generic message. Gemma reached a retry on 49 eligible orders but bought none of the affordable alternatives. Falcon declined every order directly and had zero recovery opportunities. Its conditional recovery rate is undefined.
 
-The protocol, model manifests and scoring code are public [6]. To reproduce a checkpoint’s results, run `python src/cart_eval.py score PATH_TO_ARCHIVE.jsonl.gz`. The evaluator also accepts a developer’s own choice function. The study involved no human participants and incurred no additional compute spending.
+When no listing fit, checkout prevented an over-budget final purchase in both retry arms. The replies still differed. Mistral needed a second block in 14 of 96 ineligible cases after explicit feedback and 54 after a generic retry. More purchases on eligible cases and fewer repeated over-budget selections on ineligible cases can favor different messages for the same checkpoint.
 
-AI assisted with finding related studies, coding, and polishing the writing. Its work on the extension also included experimental design, execution, analysis, verification and drafting. The two named checkpoints generated the shopping replies.
+## 6. Discussion
+
+Checkout teams can measure three outcomes separately. Did the assistant buy when it could? Did it decline when nothing fit? After checkout intervened, did its second choice still require enforcement? A refusal can protect a budget or abandon an affordable order. Falcon illustrates why the initial refusal rate belongs alongside conditional recovery.
+
+The guard preserves every correct initial purchase by design. Its gain over direct choice includes the value of an extra attempt. The two-message comparison asks a narrower question about which of these particular prompts helped after the same mistake. An exact-price calculator solved all 192 cases. That engineering reference verifies that the instructions admit an exact solution.
+
+All orders were simulated. The product names recur across the same 96 numerical scenarios, and item wording partly overlaps with list size. The eight checkpoints share stimuli and differ in size, training and chat template. The original pair also differs in collection schedule from the six-model replication. The design supports within-checkpoint comparisons on this catalog. Testing unseen products, new message phrasings and production checkouts would require separate evidence.
+
+## 7. Data, code and contributions
+
+The protocol, model manifests and scoring code are public [6]. To reproduce a checkpoint’s results, run `python src/cart_eval.py score PATH_TO_ARCHIVE.jsonl.gz`. The evaluator also accepts a developer’s own choice function. The [versioned replication package](https://github.com/notawho/silicon-shopper/releases/tag/v2.4.0) includes model identifiers, archived replies, message texts, all outcome counts and scripts for reproducing both tables. The study involved no human participants and incurred no additional compute spending.
+
+AI assisted with finding related studies, coding, and polishing the writing. Its work on the extension also included experimental design, execution, analysis, verification and drafting. The named checkpoints generated all shopping replies.
 
 ## References
 
@@ -85,3 +106,4 @@ AI assisted with finding related studies, coding, and polishing the writing. Its
 [6] notawho. Checkout rejection and recovery: Protocol, generator and analysis. https://github.com/notawho/silicon-shopper/tree/f30e8bb52d50bb19d9b894f3e22849072bfafc70
 
 [7] Pandya, R., Bland, M., Nguyen, D. P., Liu, C., Fisac, J. F., & Bajcsy, A. From refusal to recovery: A control-theoretic approach to generative AI guardrails. https://saferobotics.princeton.edu/research/refusal-to-recovery
+

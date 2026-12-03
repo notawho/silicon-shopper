@@ -1,0 +1,9 @@
+model,difference_pp,lower_pp,upper_pp
+meta-llama/Llama-3.1-8B-Instruct,-8.3,-14.6,-2.1
+Qwen/Qwen2.5-7B-Instruct,4.2,1.0,8.3
+mistralai/Mistral-7B-Instruct-v0.3,-7.3,-12.5,-2.1
+ibm-granite/granite-3.3-2b-instruct,-4.2,-9.4,0.0
+tiiuae/Falcon3-1B-Instruct,0.0,,
+stabilityai/stablelm-zephyr-3b,17.7,9.4,26.0
+google/gemma-3-1b-it,0.0,,
+microsoft/Phi-3.5-mini-instruct,18.8,10.4,27.1

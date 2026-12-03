@@ -1,10 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
-title: "Silicon Shopper: A reproducible benchmark for AI shopping decisions"
+title: "After checkout rejects an AI buyer: a paired benchmark of recovery across eight checkpoints"
 authors:
   - family-names: notawho
     website: "https://github.com/notawho"
-version: 2.3.0
-date-released: 2026-12-03
+version: 2.4.0
+date-released: 2026-12-04
 url: "https://github.com/notawho/silicon-shopper"
 license: MIT
+
