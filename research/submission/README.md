@@ -1,9 +1,9 @@
-# Electronic Commerce Research submission materials
+# Checkout research paper
 
-The editable manuscript and executive summary accompany the study. The public author credit remains notawho. Before submission, the corresponding author must supply their publication identity, affiliation, private contact information and ORCID to the journal, review all claims and AI contributions, supply accurate funding and competing-interest declarations and confirm originality, authorship and concurrent-submission status. The public working paper should be disclosed to the editor. Formal acceptance and independent peer review are pending. No third-party adoption is claimed.
+Start with the [paper](manuscript.pdf) or the [editable Word version](manuscript.docx). The [executive summary](executive-summary.docx) gives the question and findings in plain English. The [cover letter](cover-letter.docx) explains how this study builds on the earlier public working paper.
 
-The author should assess whether this simulation-only scope fits their intended outlet and whether the privacy implications of journal authorship are acceptable. A human external read would be valuable. The named venue uses single-blind review and asks for editable source, an executive summary, author information and an ORCID for the corresponding author. The draft cover letter is provided for author review.
+## Before submission
 
-[Official submission instructions](https://link.springer.com/journal/10660/submission-guidelines)
+The paper is public under @notawho and has not been submitted. The corresponding author still needs to review the claims and AI disclosure, complete the funding and competing-interest declarations, confirm authorship and submission status, and supply each author’s publication name, affiliation and contact details, including the corresponding author’s ORCID. Disclose the earlier working paper to the editor. [Electronic Commerce Research author instructions](https://link.springer.com/journal/10660/submission-guidelines)
 
-Scientific scope for an editorial decision: ReGuard already tests budget recovery in virtual carts. This work contributes a controlled, auditable measurement of a single retry in an explicitly priced catalog. The data establish system behavior for two pinned checkpoints. Independent developer validation, effects on actual shoppers, and comparative performance against a learned guardrail remain untested. Additional copies of the same synthetic prompts would not resolve these questions.
+ReGuard already studied recovery in virtual shopping carts. This paper measures how often one retry rescues an affordable order under a specific checkout rule. It leaves open how the rule performs in a real store or against a learned guardrail.

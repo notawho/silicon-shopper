@@ -1,6 +1,6 @@
 # Held-out Falcon preselection result
 
-Falcon3-1B-Instruct returned **320/320** responses on **40 new fictional products** using the predesignated weight revision and zero-cost public CPU. 320 responses were scorable. The primary test used 40 complete paired products.
+Falcon3-1B-Instruct answered all 320 prompts across 40 new fictional products. Every answer could be scored, so all 40 product pairs entered the primary analysis. The run used the weight revision chosen in advance and incurred no additional compute cost.
 
 The position-standardized preselection effect was **+48.8 pp with two offers** and **+0.0 pp with five**. The predeclared five-minus-two contrast was **-48.8 pp**.
 

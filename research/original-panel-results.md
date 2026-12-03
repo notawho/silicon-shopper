@@ -1,6 +1,6 @@
 # The original shopping experiments across models
 
-The archive contains **7,936 fresh model responses** from 8 checkpoints, including **7,680** grammar-constrained behavioural observations. The rest are separate unconstrained format diagnostics. **8 checkpoints** completed all 960 matched behavioural cases. The new experiment cost **$0**.
+Eight checkpoints each completed the same 960 shopping cases. That gives 7,680 choices made under a response grammar. The archive also includes 256 separate replies used to check how models answered without the grammar, for 7,936 replies in total. The run cost $0.
 
 The panel reuses all 40 original fictional product templates, both prompt framings and the archived choice permutations. Every balanced pilot covers rep 0. The extended run adds reps 1–5 on the same templates. Open weights ran on standard public CPU runners with pinned llama.cpp, greedy decoding and a compact output grammar. The historical 27B Groq run used temperature 1.0 and JSON with a rationale. Keep those configurations separate.
 

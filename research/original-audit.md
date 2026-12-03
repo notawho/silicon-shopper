@@ -1,6 +1,6 @@
 # Audit of the November 2026 pilot
 
-An offline reanalysis of the archive at [0a9233c](https://github.com/notawho/silicon-shopper/tree/0a9233cacd31259a937f94335c32dde57afe8fcd). The original methods, response log, trial file and results are retained in Git. The effect estimates below apply to the archived choices of one model under two prompt framings.
+This audit starts from the [November archive](https://github.com/notawho/silicon-shopper/tree/0a9233cacd31259a937f94335c32dde57afe8fcd). The original trial file, replies, methods and results are all in Git. The estimates below describe one model answering under two different instructions.
 
 ## Reproduction
 

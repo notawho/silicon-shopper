@@ -1,6 +1,6 @@
 # Methods - do LLM shopping agents show human choice biases?
 
-The [checkout recovery protocol](research/cart-recovery-protocol.md) defines the current paper’s design and primary outcome. The historical methods below describe the original consumer-choice studies.
+The [checkout recovery protocol](research/cart-recovery-protocol.md) explains how the current study counts a recovered order. The methods below cover the original shopping experiments.
 
 
 [@notawho](https://github.com/notawho)

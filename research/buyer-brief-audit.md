@@ -1,6 +1,6 @@
 # Does an AI shopper preserve the buyer’s budget when listings change?
 
-Silicon Shopper helps shopping-agent builders find cases where a change to a listing changes whether the agent follows the buyer’s brief. The first audit asks whether a model selects an affordable product in both presentations of the same offers.
+If you swap two listings, does the assistant still buy the one that fits the budget? This audit follows each pair back to the model’s two replies.
 
 ## Position relative to earlier work
 

@@ -1,6 +1,6 @@
 # Methods and reproducibility review
 
-This review checks the analysis through a second implementation and documents issues that remain open to an external researcher. It is part of the AI-assisted work and has no independent human sign-off.
+A second implementation checked the calculations below. The review also records questions that an outside reader can check. AI helped with this work. Independent human verification is still open.
 
 | Issue | Verification and interpretation |
 |---|---|

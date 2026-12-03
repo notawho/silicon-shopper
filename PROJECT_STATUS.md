@@ -1,5 +1,7 @@
-# Silicon Shopper project status
+# Where the project stands
 
-The [checkout recovery manuscript](research/submission/manuscript.pdf), [raw data](data/cart-recovery/46999529444/) and [evaluator](research/cart-evaluator.md) are public. The manuscript has not been submitted or peer reviewed. The current study evaluates two checkpoint configurations on a simulated checkout. Independent use on a deployed shopping assistant remains unverified.
+The checkout study is complete. You can read the working paper, inspect the choices or run the test on another assistant. The paper is public and awaiting author review before journal submission. [Paper](research/submission/manuscript.pdf) · [Recorded choices](data/cart-recovery/46999529444/) · [Evaluator](research/cart-evaluator.md)
 
-The [data index](research/data.md) covers earlier studies. [Work checkpoint](WORK_STATUS.md) records decisions and continuation details.
+One question is still open. Did the message about the budget help the assistant recover, or would asking it to choose again have worked just as well? The experiment gave it both at once. We also don't yet know how this would work in a live store.
+
+[Earlier studies](research/data.md) · [Research decisions and next steps](WORK_STATUS.md)

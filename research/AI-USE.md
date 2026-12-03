@@ -1,7 +1,7 @@
-# Contributions and AI use
+# Who did what
 
-[@notawho](https://github.com/notawho) initiated Silicon Shopper and ran the original pilot. ChatGPT Work assisted with literature review, research design, coding, analysis, documentation, illustrations and the website.
+I started Silicon Shopper and ran the original pilot. AI helped me find related studies, write code, and polish the writing. For the later studies, AI also helped design and run the experiments, analyze and verify the results, draft the paper, and build the website.
 
-Each experimental log identifies the checkpoint that generated its responses. The toolkit also includes a rule-based reference for testing whether the scorer handles the declared warranty and budget correctly. The reference output is labeled as a fixture and excluded from the model results.
+The shopping replies came from the model named in each run. You can read each prompt alongside its reply. The price calculator is a separate check on the software. Its results show what happens when a program applies the buyer’s rule exactly.
 
-The draft records the evidence and code for human verification before any scholarly submission.
+[@notawho](https://github.com/notawho)

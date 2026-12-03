@@ -1,6 +1,6 @@
 # How five checkpoints handled the same shopping prompts
 
-The original four-effect study used Qwen3.8-27B. A later pilot and 32-product holdout tested Qwen2.5-0.5B and SmolLM2-360M on stock warnings, dispatch guarantees and explicit buyer preferences. This extension asked whether three more families would behave similarly on the same prompts and whether that pattern would carry to four new products.
+The original four shopping experiments used Qwen3.8-27B. A later pilot and 32-product holdout asked Qwen2.5-0.5B and SmolLM2-360M to shop with stock warnings, dispatch guarantees and explicit buyer preferences. Here the question was whether three other model families would make similar choices, first on matched prompts and then on four new products.
 
 The [matched protocol](model-family-screen-plan.md) fixed four products from the 32-product holdout by hashing their IDs without reading outcomes. Falcon3, OLMo 2 and Granite each generated 128 new responses. The Qwen and SmolLM2 columns reuse their archived responses on the exact prompts. The [fresh protocol](fresh-product-plan.md) fixed a standing desk, a tire inflator, a dehumidifier and a thermal label printer before inference. All five checkpoints generated 128 responses each, adding 640 outputs. The two screens contributed **1,024 new model responses** at $0 in project spending. Each condition used stateless greedy decoding and the strict original answer parser.
 

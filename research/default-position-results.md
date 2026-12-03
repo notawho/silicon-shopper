@@ -1,6 +1,6 @@
 # Preselection and offer count
 
-Four pinned open-weight checkpoints returned **384 responses** on 12 new fictional products. **384** were scorable. Each model saw 96 prompts. The public CPU run consumed 49,272 reported tokens and cost **$0**.
+Four open-weight checkpoints each answered 96 prompts about 12 new fictional products. All 384 replies could be scored. The run used public CPUs, consumed 49,272 reported tokens and cost $0.
 
 The focal offer was shown first or last in sets of two or five. The same offer order and wording were used with and without the preselection label. Options had the same terms and switching cost. The position-standardized difference averages first and last equally.
 

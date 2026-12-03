@@ -1,5 +1,9 @@
 # Silicon Shopper work checkpoint
 
+## Writing update
+
+The README, site, guides and checkout manuscript now use plainer language. The next research question is still whether specific feedback helps more than a generic second chance.
+
 ## Public release 2.3.0
 
 Aligned the repository About, README, Pages homepage, data index, toolkit, citation and release with the cart-recovery manuscript. The archived display study keeps its original PDF address. The next design question is whether specific rejection feedback improves recovery beyond an equally long generic second attempt. External replication and author review remain open.

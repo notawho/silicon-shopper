@@ -1,6 +1,6 @@
 # Zero-cost inference availability
 
-Public documentation checked 2 December 2026. Published quotas describe the service, and authenticated limits are unverified for this repository. Only the open-weight CPU route was used for new inference. Hugging Face Hub supplied weight files.
+This page records what providers advertised on 2 December 2026. Account-specific limits were unverified. The new experiments ran open-weight models on CPUs, using weight files from Hugging Face Hub.
 
 | Route | Model IDs and free allowance | Access and capacity |
 |---|---|---|
