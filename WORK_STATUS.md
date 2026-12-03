@@ -1,5 +1,9 @@
 # Silicon Shopper work checkpoint
 
+## Checkout family replication
+
+Six additional checkpoint revisions are frozen. See [protocol](research/checkout-family-protocol.md). After the checkout-families workflow archives its outputs, replay each cart log and generic retry, then publish per-checkpoint counts and failure checks.
+
 ## Generic retry comparison and site preview
 
 Verified all 214 follow-up replies against the original chat histories. [Results and reproduction command](research/neutral-retry-results.md). The separate [checkout redesign](https://notawho.github.io/silicon-shopper/checkout-preview.html) is ready for design review. The working paper reports the original experiment; the follow-up is a linked research note. After design approval promote the preview, keeping earlier study URLs accessible.

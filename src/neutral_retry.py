@@ -5,7 +5,7 @@ from urllib.request import Request,urlopen
 import gzip,json,os,time
 
 key=os.environ["CHECKPOINT"]
-source=Path(f"data/cart-recovery/46999529444/{key}-cart.jsonl.gz")
+source=Path(os.environ.get("CART_SOURCE", f"data/cart-recovery/46999529444/{key}-cart.jsonl.gz"))
 out=Path("runs/checkout")
 with gzip.open(source,"rt") as f:
  manifest,*records=map(json.loads,f)
