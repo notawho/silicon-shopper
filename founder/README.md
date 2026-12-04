@@ -1,0 +1,21 @@
+# Launch Rehearsal
+
+A founder brings a decision with two feasible versions. The workbench records what the founder expects, what each checkpoint predicts and what customer action could settle the disagreement. It opens with a freelance designer's revision tracker. All model replies are tied to that example. Edited briefs can be downloaded.
+
+## Use the workbench
+
+Open launch-rehearsal.html, edit the decision brief, and define one primary action and its denominator. Under Try the example, walk through paste-first and sample-first onboarding. Under Field results, record a forecast before looking at model forecasts when comparing against your own judgment. Local records can be cleared or changed by the browser owner. For a study, independently timestamp the forecast and analysis plan. The field pane accepts aggregate outcomes from an independently run randomized experiment. The workbench does not collect traffic.
+
+## Evidence and verification
+
+The pilot checks whether a forecast survives reversing the options. Each model sees both orders in fresh conversations and then critiques its own forecast. The two orders share a model and case. The challenge is a hypothesis. No real customers took part. Raw prompts, replies, token counts and configuration are in runs/. The same runs do not establish that showing founders model advice improves their decisions.
+
+For a new brief, use run.py with the pinned llama.cpp environment in ../.github/workflows/launch-rehearsal.yml. build.py uses template.html, brief.json and the downloaded *-rehearsal.json records in its directory to render a standalone preview.
+
+## What would make this a research contribution?
+
+Prospectively enroll consecutive eligible product tests with a traffic source, one feasible change, a prespecified meaningful effect and a founder who can run both variants. Freeze briefs, randomization and independent forecasts before outcomes. Conceal results and company identity where practicable. Record founders' unaided forecasts and compare with a fixed fewer-steps heuristic, one model and the full procedure. Counterbalance presentation order. Keep inconclusive cases and attrition visible. Do not tune on the held-out cohort.
+
+For each launch, report visitor counts, conversion difference and uncertainty at the assignment level. Across launches report directional accuracy on resolved tests, abstention coverage and uncertainty using launches as the unit. Prespecify resolution criteria and sample sizes from baseline rates and minimum worthwhile effects. Estimate total founder effort as well as accuracy. For the separate question of whether advice improves founder choices, randomize access to advice across independent decisions and compare prespecified decision-quality outcomes.
+
+One activation test cannot establish product-market fit. For a recurring product, follow the intended users into repeated use, continued payment where applicable and switching away from their existing workaround.

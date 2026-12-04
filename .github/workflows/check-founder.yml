@@ -1,0 +1,14 @@
+name: Verify founder workbench
+on:
+  push:
+    branches: [founder-rehearsal]
+    paths: ['founder/launch-rehearsal.html', 'founder/check.py']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: pip install selenium==4.29.0
+      - run: python founder/check.py

@@ -2,7 +2,7 @@ name: Founder rehearsal pilot
 on:
   push:
     branches: [founder-rehearsal]
-    paths: ['.github/workflows/launch-rehearsal.yml']
+    paths: ['founder/run.py', 'founder/brief.json']
   workflow_dispatch:
 
 permissions:
@@ -92,7 +92,7 @@ jobs:
           out="founder/runs/$GITHUB_RUN_ID"
           mkdir -p "$out"
           find runs/collected -name '*-rehearsal.json' -exec cp {} "$out/" \;
-          git add "$out"
+          git add -f "$out"/*-rehearsal.json
           git diff --cached --quiet && exit 0
           git -c user.name=notawho -c user.email=71432096+notawho@users.noreply.github.com commit -m 'Archive founder rehearsal judgments'
           git pull --rebase origin founder-rehearsal

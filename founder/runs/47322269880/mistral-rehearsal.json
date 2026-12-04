@@ -1,0 +1,121 @@
+{
+  "lock": {
+    "key": "mistral",
+    "model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "weight_repository": "bartowski/Mistral-7B-Instruct-v0.3-GGUF",
+    "revision": "61fd4167fff3ab01ee1cfe0da183fa27a944db48",
+    "weight_file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+    "weight_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+    "runtime": "llama.cpp b12754"
+  },
+  "brief": {
+    "product": "A revision tracker for freelance designers. Import client comments and see which changes remain open.",
+    "audience": "Independent designers managing at least two active client projects. They currently copy comments from email into a checklist.",
+    "moment": "A client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.",
+    "alternative": "Keep the existing email and checklist open. Costs no money and requires no new account.",
+    "decision": "Which experience should the founder offer first to increase the share of visitors who import their own comments?",
+    "A": "A visitor can paste comments immediately. The checklist appears; an account is optional to save it.",
+    "B": "A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.",
+    "metric": "Visitors who import their own comments during the first session, divided by all eligible assigned visitors."
+  },
+  "run": "47322269880",
+  "commit": "c61d01064ecf887ecdf634df6f327dddd5d0366a",
+  "records": [
+    {
+      "order": "AB",
+      "choice": "A",
+      "forecast": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nOption Y: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."
+          }
+        ],
+        "reply": "X",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 224,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "errors": []
+      },
+      "challenge": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nOption Y: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."
+          },
+          {
+            "role": "assistant",
+            "content": "X"
+          },
+          {
+            "role": "user",
+            "content": "Name one concrete reason this forecast could be wrong for this audience and one observable action that would distinguish the explanations. Use at most 45 words. No invented numbers, quotations or research results."
+          }
+        ],
+        "reply": "Forecast could be wrong if designers prefer a familiar workflow (Option Y). Distinguishing action: comparing user feedback and feedback forms after launching both options.",
+        "usage": {
+          "completion_tokens": 34,
+          "prompt_tokens": 272,
+          "total_tokens": 306,
+          "prompt_tokens_details": {
+            "cached_tokens": 224
+          }
+        },
+        "errors": []
+      }
+    },
+    {
+      "order": "BA",
+      "choice": "B",
+      "forecast": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nOption Y: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."
+          }
+        ],
+        "reply": "X",
+        "usage": {
+          "completion_tokens": 2,
+          "prompt_tokens": 224,
+          "total_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 137
+          }
+        },
+        "errors": []
+      },
+      "challenge": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nOption Y: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."
+          },
+          {
+            "role": "assistant",
+            "content": "X"
+          },
+          {
+            "role": "user",
+            "content": "Name one concrete reason this forecast could be wrong for this audience and one observable action that would distinguish the explanations. Use at most 45 words. No invented numbers, quotations or research results."
+          }
+        ],
+        "reply": "The forecast could be wrong if the audience prefers a clean interface without pre-populated content. Distinguishing action: Visitors who choose the blank checklist over the pre-populated one.",
+        "usage": {
+          "completion_tokens": 42,
+          "prompt_tokens": 272,
+          "total_tokens": 314,
+          "prompt_tokens_details": {
+            "cached_tokens": 224
+          }
+        },
+        "errors": []
+      }
+    }
+  ]
+}
