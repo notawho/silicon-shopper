@@ -1,0 +1,24 @@
+name: Grocery swap data audit
+on:
+  push:
+    branches: [study/grocery-swaps]
+    paths: ['studies/grocery-swaps/**', '.github/workflows/grocery-swaps.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python -m pip install openpyxl==3.1.5 numpy==2.3.5
+      - name: Download the original published workbooks
+        run: |
+          mkdir -p /tmp/swaps
+          for suffix in 005 006; do
+            curl -fLsS --retry 3 --max-time 90 "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0246455.s${suffix}&type=supplementary" -o "/tmp/swaps/s${suffix}.xlsx"
+          done
+          sha256sum /tmp/swaps/*.xlsx
+      - name: Audit source and calculate results
+        run: python studies/grocery-swaps/analyze.py /tmp/swaps
