@@ -4,7 +4,7 @@ Say you give an AI assistant ₹1,574 to buy two cork stoppers. It picks a listi
 
 That’s the question behind Silicon Shopper. You can follow a recorded choice from the buyer’s instructions to the final order, or run the same checkout test on your own assistant.
 
-[Explore the results](https://notawho.github.io/silicon-shopper/checkout-preview.html) · [Read the preprint](research/submission/manuscript.pdf) · [Try your own assistant](research/cart-evaluator.md)
+[Explore the results](https://notawho.github.io/silicon-shopper/checkout-preview.html) · [Read the Zenodo preprint](https://doi.org/10.5281/zenodo.24799655) · [Try your own assistant](research/cart-evaluator.md)
 
 ## What happened at checkout
 

@@ -4,6 +4,7 @@ title: "After checkout rejects an AI buyer: a paired benchmark of recovery acros
 authors:
   - family-names: notawho
     website: "https://github.com/notawho"
+doi: "10.5281/zenodo.24799655"
 version: 2.4.0
 date-released: 2026-12-04
 url: "https://github.com/notawho/silicon-shopper"
