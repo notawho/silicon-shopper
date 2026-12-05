@@ -72,6 +72,7 @@ try:
     id_("kit-size").send_keys("1")
     id_("kit-window").send_keys("Recruit two eligible participants. Observe each for one day.")
     id_("new-kit").click()
+    WebDriverWait(browser, 8).until(lambda _: id_("enroll").is_displayed(), id_("kit-status").text)
     id_("enroll").click()
     id_("record-outcome").click()
     WebDriverWait(browser, 8).until(lambda _: "Saved outcome for participant 1" in id_("kit-status").text)
