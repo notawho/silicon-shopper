@@ -2,6 +2,7 @@
 from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
 options = webdriver.ChromeOptions()
 for arg in ["--headless", "--no-sandbox", "--disable-dev-shm-usage"]:
     options.add_argument(arg)
@@ -39,6 +40,7 @@ try:
     id_("new-kit").click()
     id_("enroll").click()
     id_("record-outcome").click()
+    WebDriverWait(browser, 8).until(lambda _: "Saved outcome for participant 1" in id_("kit-status").text)
     id_("enroll").click()
     assert "pending outcomes" in id_("kit-effect").text
     assert not id_("enroll").is_enabled()
@@ -49,6 +51,6 @@ try:
     Select(id_("slot")).select_by_value("2")
     Select(id_("outcome")).select_by_value("did_not_complete")
     id_("record-outcome").click()
-    assert "Observed B minus A" in id_("kit-effect").text
+    WebDriverWait(browser, 8).until(lambda _: "Observed B minus A" in id_("kit-effect").text, id_("kit-status").text + " | " + id_("kit-counts").text)
 finally:
     browser.quit()
