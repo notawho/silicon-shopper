@@ -2,7 +2,7 @@ name: Verify founder workbench
 on:
   push:
     branches: [founder-rehearsal]
-    paths: ['founder/launch-rehearsal.html', 'founder/check.py']
+    paths: ['founder/**', '.github/workflows/check-founder.yml']
 permissions:
   contents: read
 jobs:
@@ -10,5 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python founder/build.py && git diff --exit-code founder/launch-rehearsal.html
+      - run: node founder/kit-test.mjs
       - run: pip install selenium==4.29.0
       - run: python founder/check.py

@@ -31,5 +31,24 @@ try:
     assert "no recorded model run" in id_("results").text
     tab("Field results")
     assert id_("An").get_attribute("value") == ""
+    tab("Run customer test")
+    id_("new-kit").click()
+    assert "Choose 1" in id_("kit-status").text
+    id_("kit-size").send_keys("1")
+    id_("kit-window").send_keys("Recruit two eligible participants. Observe each for one day.")
+    id_("new-kit").click()
+    id_("enroll").click()
+    id_("record-outcome").click()
+    id_("enroll").click()
+    assert "pending outcomes" in id_("kit-effect").text
+    assert not id_("enroll").is_enabled()
+    browser.refresh()
+    tab("Run customer test")
+    assert len(id_("slot").find_elements(By.TAG_NAME, "option")) == 2
+    from selenium.webdriver.support.ui import Select
+    Select(id_("slot")).select_by_value("2")
+    Select(id_("outcome")).select_by_value("did_not_complete")
+    id_("record-outcome").click()
+    assert "Observed B minus A" in id_("kit-effect").text
 finally:
     browser.quit()

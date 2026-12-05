@@ -19,3 +19,9 @@ Prospectively enroll consecutive eligible product tests with a traffic source, o
 For each launch, report visitor counts, conversion difference and uncertainty at the assignment level. Across launches report directional accuracy on resolved tests, abstention coverage and uncertainty using launches as the unit. Prespecify resolution criteria and sample sizes from baseline rates and minimum worthwhile effects. Estimate total founder effort as well as accuracy. For the separate question of whether advice improves founder choices, randomize access to advice across independent decisions and compare prespecified decision-quality outcomes.
 
 One activation test cannot establish product-market fit. For a recurring product, follow the intended users into repeated use, continued payment where applicable and switching away from their existing workaround.
+
+## Run an observed customer test
+
+Edit the audience, alternatives and measurable action under Decision brief. In Run customer test, choose a recruitment target and observation window and freeze your prediction. Assign the next slot only after an eligible person agrees to participate. Show the assigned version through your own prototype or service. Record the action when observed and leave unknown outcomes pending. The workbench shows the range of observed differences compatible with missing outcomes. That range excludes sampling uncertainty. The chosen target is a recruitment plan and carries no automatic statistical power guarantee.
+
+Use Backup and restore to move the versioned JSON record between browsers. Export and close the study before starting another. One researcher operates each study. Browser data clearing removes local records. The kit stores participant numbers only. Its local snapshot supports repeatable analysis but is editable outside the app. Use the separate Field results pane only for manually supplied aggregates from other experiments.
