@@ -20,11 +20,12 @@ def inline(value):
 page = (folder / "template.html").read_text()
 for marker, content in {
     "/*CONSOLE*/": (folder / "console.css").read_text(),
+    "<!--STUDIO-->": (folder / "studio.html").read_text(),
     "<!--REPLAY-->": (folder / "replay.html").read_text(),
     "<!--FIELD_KIT-->": (folder / "kit.html").read_text(),
     "/*BRIEF*/null": inline(brief),
     "/*RUNS*/[]": inline(runs),
-    "/*FIELD_CODE*/": (folder / "field-kit.js").read_text() + "\n" + (folder / "field-ui.js").read_text() + "\n" + (folder / "replay.js").read_text(),
+    "/*FIELD_CODE*/": (folder / "field-kit.js").read_text() + "\n" + (folder / "field-ui.js").read_text() + "\n" + (folder / "replay.js").read_text() + "\n" + (folder / "graph.js").read_text(),
 }.items():
     if page.count(marker) != 1:
         raise ValueError(f"Expected one {marker}")

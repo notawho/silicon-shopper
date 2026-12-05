@@ -1,5 +1,11 @@
 <section id="replay" aria-label="Switching rehearsal">
-<div class="console"><aside class="module controls"><p class="eyebrow">Offer settings</p><h2>Rehearse a switch</h2>
+<article class="sheet"><h2><b>01</b> Launch brief</h2><dl><dt>Offer</dt><dd>Revision tracker</dd><dt>Audience</dt><dd>Freelance designers</dd></dl></article>
+<article class="sheet"><h2><b>02</b> Customer scenarios</h2><div class="profiles">
+<button data-profile="10"><strong>Deadline-driven freelancer</strong><span>Can tolerate setup to resolve an urgent task.</span></button>
+<button data-profile="6"><strong>Cautious evaluator</strong><span>Wants to see how the offer works with real comments.</span></button>
+<button data-profile="1"><strong>Established workflow</strong><span>Already maintains a checklist. Moving work adds friction.</span></button></div></article>
+<article class="sheet"><h2><b>03</b> Compare first experience</h2><dl><dt>A</dt><dd>Paste client comments</dd><dt>B</dt><dd>Explore a sample checklist</dd></dl><button class="black" id="compare-launch">Replay comparison</button><p id="comparison-note" role="status"></p></article>
+<details id="params" class="sheet"><summary>Adjust switching assumptions</summary><div class="console"><aside class="module controls"><p class="eyebrow">Offer settings</p><h2>Rehearse a switch</h2>
 <label for="offer-name">Your offer</label><textarea id="offer-name" maxlength="400" rows="2">Turn client comments into a revision checklist.</textarea>
 <label for="segment">Target customer</label><input id="segment" maxlength="220" value="Freelance designers">
 <label for="effort">First-use effort</label><select id="effort"><option value="0">One easy step</option><option selected value="1">A few steps</option><option value="2">Move existing work</option></select>
@@ -10,7 +16,7 @@
 <svg id="route-map" viewBox="0 0 560 288" role="img" aria-label="Scenario paths from offer to decision"></svg>
 <div class="legend">● Try offer　 ◆ Ask for proof　 ○ Keep workaround</div>
 <p id="delta" role="status"></p><label for="inspect">Inspect a scenario</label><select id="inspect"></select>
-<div id="reason" aria-live="polite"></div><button id="save-trace">Export comparison</button></div></div>
+<div id="reason" aria-live="polite"></div><button id="save-trace">Export comparison</button></div></div></details>
 <details class="module"><summary>Replay a recorded AI decision</summary><p>Two checkpoints evaluated the revision tracker example. Reverse the presentation order to inspect the recorded choice and follow-up response.</p><label for="trace-model">Checkpoint</label><select id="trace-model"></select> <button id="reverse-order">Reverse offer order</button><div id="trace-response" aria-live="polite"></div></details>
 <details class="module"><summary>What drives these paths?</summary><p>The twelve scenarios combine three effort tolerances, two levels of confidence required and two levels of attachment to the current workaround. These are design assumptions. The offer and audience label the run. Only the three settings change the paths. Select a scenario to inspect its calculation.</p><p>Set a baseline, change one setting, then compare the same twelve scenarios. Use the result to pick an assumption for a customer test.</p></details>
 </section>

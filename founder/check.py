@@ -11,6 +11,20 @@ try:
     browser.get((Path(__file__).parent / "launch-rehearsal.html").resolve().as_uri())
     id_ = lambda name: browser.find_element(By.ID, name)
     tab = lambda name: browser.find_element(By.XPATH, f"//nav/button[text()='{name}']").click()
+    browser.set_window_size(1440,960)
+    assert id_("studio").get_attribute("data-view")=="split"
+    browser.save_screenshot("launch-desktop.png")
+    browser.find_element(By.CSS_SELECTOR,"#network [aria-label='Client feedback'] .pin").click()
+    assert id_("node-name").text=="Client feedback"
+    id_("compare-launch").click()
+    assert "of 12" in id_("comparison-note").text
+    browser.find_element(By.CSS_SELECTOR,".modes [data-view=graph]").click()
+    assert not id_("desk").is_displayed()
+    browser.find_element(By.CSS_SELECTOR,".modes [data-view=split]").click()
+    browser.find_element(By.CSS_SELECTOR,"#params summary").click()
+    from selenium.webdriver.support.ui import Select
+    Select(id_("effort")).select_by_value("1")
+    id_("baseline").click()
     assert id_("route-map").is_displayed()
     from selenium.webdriver.support.ui import Select
     Select(id_("effort")).select_by_value("2")
@@ -26,7 +40,11 @@ try:
     assert id_("trace-response").text!=before
     browser.set_window_size(390,844)
     assert browser.execute_script("return document.documentElement.scrollWidth <= innerWidth")
+    assert id_("studio").get_attribute("data-view")=="work"
+    browser.find_element(By.CSS_SELECTOR,".modes [data-view=graph]").click()
+    assert id_("network").is_displayed()
     browser.set_window_size(1200,900)
+    browser.find_element(By.CSS_SELECTOR,"#tool-menu summary").click()
     tab("Try the example")
     id_("example").click()
     assert len(id_("surface").find_elements(By.CSS_SELECTOR, "input[type=checkbox]")) == 3
@@ -61,6 +79,7 @@ try:
     assert "pending outcomes" in id_("kit-effect").text
     assert not id_("enroll").is_enabled()
     browser.refresh()
+    browser.find_element(By.CSS_SELECTOR,"#tool-menu summary").click()
     tab("Run customer test")
     assert len(id_("slot").find_elements(By.TAG_NAME, "option")) == 2
     from selenium.webdriver.support.ui import Select
