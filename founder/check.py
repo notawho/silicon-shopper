@@ -17,6 +17,12 @@ try:
     browser.find_element(By.CSS_SELECTOR,"#network [aria-label='Client feedback'] .pin").click()
     assert id_("node-name").text=="Client feedback"
     id_("compare-launch").click()
+    WebDriverWait(browser,8).until(lambda _: "of 12" in id_("comparison-note").text)
+    WebDriverWait(browser,8).until(lambda _: "(1)" in id_("history-label").text)
+    browser.refresh()
+    WebDriverWait(browser,8).until(lambda _: "(1)" in id_("history-label").text)
+    id_("history-label").click()
+    id_("history-list").find_element(By.TAG_NAME,"button").click()
     assert "of 12" in id_("comparison-note").text
     browser.find_element(By.CSS_SELECTOR,".modes [data-view=graph]").click()
     assert not id_("desk").is_displayed()

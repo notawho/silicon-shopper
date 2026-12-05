@@ -57,11 +57,5 @@
   document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>view(b.dataset.view));
   function initial(){view(narrow.matches?'work':'split')}narrow.addEventListener('change',initial);initial();
   document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{ $('inspect').value=b.dataset.profile;$('inspect').dispatchEvent(new Event('change'));select(0);log('Inspecting · '+b.firstElementChild.textContent);$('params').open=true;$('reason').scrollIntoView({block:'nearest'})});
-  $('compare-launch').onclick=()=>{
-    $('effort').value='1';$('proof').value='1';$('baseline').click();
-    $('effort').value='0';$('proof').value='2';$('effort').dispatchEvent(new Event('change'));
-    $('comparison-note').textContent=$('delta').textContent+' Sample first → paste first. Assumed effort falls from 1 to 0 and evidence rises from 1 to 2.';
-    log('Rule-based replay · '+$('delta').textContent);select(5);
-  };
   select(0);
 })();

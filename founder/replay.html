@@ -1,13 +1,15 @@
 <section id="replay" aria-label="Switching rehearsal">
-<article class="sheet"><h2><b>01</b> Launch brief</h2><dl><dt>Offer</dt><dd>Revision tracker</dd><dt>Audience</dt><dd>Freelance designers</dd></dl></article>
-<article class="sheet"><h2><b>02</b> Customer scenarios</h2><div class="profiles">
+<article class="sheet start"><small>SWITCHING EXPERIMENT</small><h2>What would get your customer to switch?</h2><p>Change one part of your offer. See which customer scenarios respond and what to test with real people.</p>
+<div class="brief-pair"><label>Your offer<input id="offer-name" maxlength="400" value="Revision tracker"></label><label>Who it’s for<input id="segment" maxlength="220" value="Freelance designers"></label></div>
+<small class="model-note">These labels name your run. The selected change drives the simulation.</small><label for="change-choice">What would you change?</label><select id="change-choice"><option value="effort">Make the first step easier</option><option value="proof">Let people try their own work</option><option value="urgency">Reach people closer to a deadline</option></select>
+<button class="black" id="compare-launch">Compare customer decisions →</button><small id="run-status" role="status"></small></article>
+<article class="sheet finding" id="finding" hidden><small>COMPARISON RESULT</small><h2 id="comparison-note"></h2><p id="changed-example"></p><h3>What to test with customers</h3><p id="next-test"></p><button id="view-why">Inspect the decisions</button></article>
+<details class="sheet"><summary id="history-label">Saved comparisons</summary><div id="history-list"></div></details>
+<details class="sheet"><summary>Explore example customers</summary><div class="profiles">
 <button data-profile="10"><strong>Deadline-driven freelancer</strong><span>Can tolerate setup to resolve an urgent task.</span></button>
 <button data-profile="6"><strong>Cautious evaluator</strong><span>Wants to see how the offer works with real comments.</span></button>
-<button data-profile="1"><strong>Established workflow</strong><span>Already maintains a checklist. Moving work adds friction.</span></button></div></article>
-<article class="sheet"><h2><b>03</b> Compare first experience</h2><dl><dt>A</dt><dd>Paste client comments</dd><dt>B</dt><dd>Explore a sample checklist</dd></dl><button class="black" id="compare-launch">Replay comparison</button><p id="comparison-note" role="status"></p></article>
+<button data-profile="1"><strong>Established workflow</strong><span>Already maintains a checklist. Moving work adds friction.</span></button></div></details>
 <details id="params" class="sheet"><summary>Adjust switching assumptions</summary><div class="console"><aside class="module controls"><p class="eyebrow">Offer settings</p><h2>Rehearse a switch</h2>
-<label for="offer-name">Your offer</label><textarea id="offer-name" maxlength="400" rows="2">Turn client comments into a revision checklist.</textarea>
-<label for="segment">Target customer</label><input id="segment" maxlength="220" value="Freelance designers">
 <label for="effort">First-use effort</label><select id="effort"><option value="0">One easy step</option><option selected value="1">A few steps</option><option value="2">Move existing work</option></select>
 <label for="proof">Evidence of value</label><select id="proof"><option value="0">Description only</option><option value="1" selected>Worked example</option><option value="2">Try with own work</option></select>
 <label for="urgency">Need to switch</label><select id="urgency"><option value="0">No deadline</option><option selected value="1">A recurring problem</option><option value="2">A pressing deadline</option></select>

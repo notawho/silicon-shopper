@@ -1,10 +1,34 @@
-# Launch Rehearsal
+# Switchtrial
 
-A founder brings a decision with two feasible versions. The workbench records what the founder expects, what each checkpoint predicts and what customer action could settle the disagreement. It opens with a freelance designer's revision tracker. All model replies are tied to that example. Edited briefs can be downloaded.
+Change one part of an offer and inspect which simulated customers switch. The default run compares a moderately effortful first use against an easier one, holding evidence and urgency fixed. The twelve scenarios are deliberately constructed. Their proportions do not estimate market demand.
 
-## Use the workbench
+[Open Switchtrial](https://notawho.github.io/silicon-shopper/launch-rehearsal.html)
 
-Open launch-rehearsal.html, edit the decision brief, and define one primary action and its denominator. Under Try the example, walk through paste-first and sample-first onboarding. Under Field results, record a forecast before looking at model forecasts when comparing against your own judgment. Local records can be cleared or changed by the browser owner. For a study, independently timestamp the forecast and analysis plan. The field pane accepts aggregate outcomes from an independently run randomized experiment. The workbench does not collect traffic.
+## First run
+
+Name the offer and audience, pick one change, and select **Compare customer decisions**. The result gives a changed scenario and a customer action you could measure next. Open **Saved comparisons** to revisit a previous run. Repeating identical inputs reopens the same record. The labels identify your experiment. The switching rules use the numeric assumptions. The left graph illustrates the revision tracker example.
+
+## Architecture
+
+The presentation layer collects inputs. A versioned, dependency-free JavaScript engine validates them, evaluates the same twelve scenarios twice and returns a record with both configurations and all outcome transitions. Each scenario has an effort tolerance, required evidence and attachment to the existing workaround. A negative switching margin keeps the workaround. Otherwise insufficient evidence leads to asking for proof. The remaining scenarios try the offer. Inspect the decisions to see the calculation.
+
+The guided workflow saves a snapshot before reporting success. The SHA-256 digest of the canonical result identifies the record, including the engine version. IndexedDB transactions serialize duplicate browser writes. The run list displays the 25 most recent comparisons. Browser storage belongs to that origin and browser profile. Clearing it deletes the local history. Export comparisons you need to keep.
+
+For a private installation, Node 24 runs the same UI and engine through a loopback HTTP service backed by SQLite. From this directory run:
+
+```sh
+node service.cjs
+```
+
+Open the loopback URL printed at startup. The service validates inputs and recomputes results on POST /api/runs. A primary-key constraint deduplicates retries. GET /api/runs returns recent records from disk. SQLite uses write-ahead logging. Data lives in ~/.switchtrial/runs.sqlite. The service binds to 127.0.0.1 and accepts same-origin JSON writes. This mode is for one operator on their own machine. The private server and public browser keep separate histories. Field-study records still use their original browser storage in both modes.
+
+The Pages build embeds the runtime and applies a hash-based content security policy. Browser and service tests cover engine parity, concurrent duplicate submissions, invalid input, cross-origin rejection, persistence after restart, and opening saved browser runs. CI rebuilds the release and checks for differences before the browser suite. Model inference remains a separate offline pipeline with archived raw responses.
+
+## Design and validation
+
+The workbench opens with a concrete offer, an editable audience, three named changes, and one primary action. A result shows the state change before asking the founder to inspect the underlying rules. Stored comparisons make returning to past work useful. These choices draw on [Nielsen’s usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/), [Fogg’s behavior model](https://www.behaviormodel.org/) and [self-determination theory](https://selfdeterminationtheory.org/the-theory/).
+
+Usability remains unmeasured. Give first-time founders a decision, ask them to run a comparison without coaching, identify its assumption, reopen the comparison, and describe a customer test. Observe completion, errors and whether founders mistake simulated counts for customer evidence.
 
 ## Evidence and verification
 
@@ -32,4 +56,3 @@ Journey replay varies first-use effort, evidence and urgency across twelve fixed
 
 The standalone release includes its scripts, styles and model records. Its build generates content hashes for a restrictive Content Security Policy. The page requires no network requests after loading. Imports validate file size, schema, allowed fields, assignment identifiers and outcome values before replacing state. User text is rendered with DOM text APIs. Browser exports and study files are unencrypted. Other pages on the same origin, local extensions and a compromised browser or release pipeline are outside this isolation boundary. Use anonymous participant numbers. Server-side header policy, including frame-ancestors, requires control of the hosting response headers. This review covers the founder workbench, not every page under the GitHub Pages origin.
 
-The opening view pairs the revision tracker example graph with its workbench. Select any node to inspect its source and connections. Replay comparison runs the same twelve scenarios under two stated first-use assumptions. Adjust switching assumptions opens the detailed controls. Research tools contains the editable brief, customer study runner, recorded forecasts and field results.

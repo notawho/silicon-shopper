@@ -25,7 +25,8 @@ for marker, content in {
     "<!--FIELD_KIT-->": (folder / "kit.html").read_text(),
     "/*BRIEF*/null": inline(brief),
     "/*RUNS*/[]": inline(runs),
-    "/*FIELD_CODE*/": (folder / "field-kit.js").read_text() + "\n" + (folder / "field-ui.js").read_text() + "\n" + (folder / "replay.js").read_text() + "\n" + (folder / "graph.js").read_text(),
+    "/*FIELD_CODE*/": "\n".join((folder / name).read_text() for name in
+        ("switch-engine.cjs", "field-kit.js", "field-ui.js", "replay.js", "graph.js", "ledger.js", "guided.js")),
 }.items():
     if page.count(marker) != 1:
         raise ValueError(f"Expected one {marker}")

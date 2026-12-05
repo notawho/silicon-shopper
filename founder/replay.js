@@ -1,13 +1,5 @@
 (() => {
-  const agents=[];
-  for(const tolerance of [0,1,2]) for(const confidence of [1,2]) for(const attachment of [0,1])
-    agents.push({tolerance,confidence,attachment});
-  const outcomes=['Try offer','Ask for proof','Keep workaround'];
-  function verdict(agent,s){
-    const margin=s.urgency+agent.tolerance-s.effort-agent.attachment;
-    const outcome=margin<0?2:s.proof<agent.confidence?1:0;
-    return {margin,outcome};
-  }
+  const {agents,outcomes,verdict}=SwitchEngine;
   const settings=()=>({effort:Number($('effort').value),proof:Number($('proof').value),urgency:Number($('urgency').value)});
   function scenario(i){return 'Scenario '+String(i+1).padStart(2,'0')}
   for(const [i] of agents.entries()){
@@ -46,8 +38,9 @@
   $('baseline').onclick=()=>{baseline=settings();draw()};
   for(const key of ['effort','urgency','proof','inspect'])$(key).onchange=draw;
   $('save-trace').onclick=()=>{
-    const current=settings(),record={version:1,method:'rule-based switching sensitivity',offer:$('offer-name').value,audience:$('segment').value,baseline,current,
-      traces:agents.map((a,i)=>({scenario:i+1,...a,before:outcomes[verdict(a,baseline).outcome],after:outcomes[verdict(a,current).outcome]}))};
+    let record;
+    try{record=SwitchEngine.run({offer:$('offer-name').value,audience:$('segment').value,baseline,current:settings()})}
+    catch(error){$('delta').textContent=error.message;return}
     const link=el('a','');link.download='switching-rehearsal.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   };
   let order=0;
