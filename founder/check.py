@@ -68,16 +68,17 @@ try:
     assert id_("An").get_attribute("value") == ""
     tab("Run customer test")
     id_("new-kit").click()
-    assert "Choose 1" in id_("kit-status").text
+    WebDriverWait(browser, 8).until(lambda _: "Choose 1" in id_("kit-status").text)
     id_("kit-size").send_keys("1")
     id_("kit-window").send_keys("Recruit two eligible participants. Observe each for one day.")
     id_("new-kit").click()
     WebDriverWait(browser, 8).until(lambda _: id_("enroll").is_displayed(), id_("kit-status").text)
     id_("enroll").click()
+    WebDriverWait(browser, 8).until(lambda _: id_("record-outcome").is_enabled())
     id_("record-outcome").click()
     WebDriverWait(browser, 8).until(lambda _: "Saved outcome for participant 1" in id_("kit-status").text)
     id_("enroll").click()
-    assert "pending outcomes" in id_("kit-effect").text
+    WebDriverWait(browser, 8).until(lambda _: "pending outcomes" in id_("kit-effect").text)
     assert not id_("enroll").is_enabled()
     browser.refresh()
     browser.find_element(By.CSS_SELECTOR,"#tool-menu summary").click()
