@@ -1,0 +1,439 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-518VwWzgOjl95FzgVsKz518Q4BhT6aN0sgT2KmLWY/w='; style-src 'sha256-YGnL/oCfIGX0+MYhWZnLwFuffBKGZf5XnWFAY7NdE5A='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Switchtrial · Founder workbench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#172b28;font:16px/1.55 "Inter",system-ui,sans-serif}main,header{max-width:1100px;margin:auto;padding:24px}header{border-bottom:1px solid #a4aaa3;display:flex;justify-content:space-between;align-items:center}header strong,.eyebrow,nav button,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.05em}header strong{font-size:17px}h1{font:500 clamp(44px,7vw,85px)/.98 Georgia,serif;letter-spacing:-.055em;margin:.35em 0 .22em;max-width:830px}h2{font:500 32px/1.05 Georgia,serif;margin:12px 0}p{max-width:72ch}.eyebrow{color:#397367;text-transform:uppercase}.hero{padding:28px 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid #a4aaa3;background:#fffdf6;padding:22px;margin:12px 0}.dark{background:#173c35;color:#f9faf0}.dark .eyebrow{color:#aee3bd}button{font:inherit;cursor:pointer;padding:9px 16px;border:1px solid #547269;background:#fffdf6;color:#173c35}.selected,button:hover{background:#173c35;color:white}nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}label{display:block;font-weight:650;margin:14px 0 4px}textarea,input,select{font:inherit;padding:9px;color:inherit;background:#fffef9;border:1px solid #9aa89f;max-width:100%}textarea{width:100%;min-height:80px}details{margin:10px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin:32px 0;color:#586a63}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ce672e} [hidden]{display:none!important}@media(max-width:680px){.grid{grid-template-columns:1fr}main,header{padding:16px}}
+:root{color-scheme:light;--line:#e5e5e8;--pink:#e92379;--muted:#62646b}body{margin:0;background:#fafafa;color:#19191b;font:14px/1.45 Inter,system-ui,sans-serif}header.bar{height:53px;max-width:none;background:white;border-bottom:1px solid var(--line);padding:0 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.bar strong,.sheet b,.canvas-title h1,.sheet h2,#event-log{font-family:ui-monospace,monospace}.bar strong{font-size:16px}.bar small{justify-self:end}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1d9e76}.modes{background:#f4f4f5;border-radius:6px;padding:3px;display:flex}.modes button{padding:3px 13px;background:transparent;border:1px solid transparent;font:600 12px system-ui}.modes button[aria-pressed=true]{background:white;border-color:#e5e5e5;box-shadow:0 1px 2px #0001}
+#studio{padding:0;max-width:none;display:grid;grid-template-columns:1fr 1fr;height:calc(100dvh - 53px);margin:0}#studio[data-view=graph],#studio[data-view=work]{grid-template-columns:1fr}#studio[data-view=graph] #desk,#studio[data-view=work] #canvas-panel{display:none}#canvas-panel{min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden;background:white radial-gradient(#dedee3 .8px,transparent .8px);background-size:17px 17px;border-right:1px solid var(--line)}.canvas-title{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:1}.canvas-title h1{font-size:14px;letter-spacing:0;margin:0}.canvas-title button{font-size:11px;padding:4px 9px}#network{height:100%;min-height:0;width:100%}#network path{stroke:#d5d6db;stroke-width:1;fill:none}#network .linked{stroke:var(--pink);stroke-width:1.5}#network g{cursor:pointer}#network .hit{fill:transparent}#network .pin{fill:#3984ed;stroke:white;stroke-width:.9}#network .Audience .pin{fill:#8554bd}#network .Tool .pin{fill:#189478}#network .Constraint .pin{fill:#f59244}#network .focus-node .pin,#network g:focus .pin{fill:var(--pink);stroke:#ffb0ce;stroke-width:3}#network text{paint-order:stroke;stroke:white;stroke-width:5px;fill:#212124;font:600 12px system-ui}.inspector,.graph-key{position:absolute;border:1px solid var(--line);background:#fff;box-shadow:0 3px 12px #20202c0d;border-radius:6px}.inspector{top:61px;right:14px;width:min(220px,42%);padding:12px}.inspector>div{display:flex;justify-content:space-between;align-items:center}.inspector button{padding:0 7px}.inspector h3{margin:10px 0 4px}.inspector p{font-size:12px}.inspector small,.graph-key small{font-size:10px;color:var(--muted)}.graph-key{bottom:14px;left:14px;padding:8px 12px;font-size:11px}.graph-key small{color:#a81b56}
+#desk{min-width:0;min-height:0;display:flex;flex-direction:column}#tools{padding:12px 18px 20px;overflow:auto;flex:1}#tool-menu{margin:0 0 8px;font-size:12px}nav{display:flex;flex-wrap:wrap;margin:10px 0}button,textarea,input,select{font:inherit;background:#fff;color:#202025;border:1px solid #dcdce1;border-radius:5px}button{padding:7px 12px;cursor:pointer}button:hover,.selected{background:#f0f0f3;color:#17171a}button:focus-visible,summary:focus-visible,g:focus-visible{outline:2px solid #753cce}button.black,.primary{background:#111;color:white;font-weight:600}.sheet,.module,.card{border:1px solid var(--line);border-radius:7px;background:white;color:inherit;padding:16px;margin:0 0 12px;box-shadow:0 2px 6px #00000004}.sheet h2,h2{font:650 17px/1.3 system-ui;letter-spacing:-.025em;margin:0 0 14px}.sheet h2 b{margin-right:8px}.sheet dl{display:grid;grid-template-columns:auto 1fr;background:#f7f7f8;margin:0}.sheet dt,.sheet dd{padding:7px 10px;border-bottom:1px solid white;margin:0}.sheet dt{color:#626268}.profiles{display:grid;gap:6px}.profiles button{display:grid;text-align:left;padding:9px 14px}.profiles span{font-size:12px;color:var(--muted)}.sheet dl+button{margin-top:12px}#comparison-note:empty{display:none}#event-log{padding:10px 18px;min-height:70px;max-height:106px;background:#111;color:#ececef;font-size:11px;overflow:auto}#event-log small{font-size:9px;color:#bbbcc2}.console{margin-top:12px}.controls input,.controls textarea,.controls select{width:100%}.controls button{margin-top:8px}.dark{background:#f2f2f5;color:#222}.map-head small,.legend{color:var(--muted);font:11px monospace}.eyebrow{color:#6a3b79}#route-map{width:100%}.track{fill:currentColor;stroke:currentColor;color:#46876d;opacity:.6}.t1{color:#c27916}.t2{color:#5578c5}.track.active{opacity:1;stroke-width:3}.map-head h2{margin-bottom:0}.module summary,.sheet summary{font-weight:600}details.module{margin-top:10px}p,dd,small{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){.pulse{display:none}}@media(max-width:760px){header.bar{padding:0 8px;grid-template-columns:1fr auto}.bar small,.modes [data-view=split]{display:none}.modes button{padding:5px 8px}.bar strong{font-size:13px}#tools{padding:8px}#studio{grid-template-columns:1fr}.inspector{top:52px}.graph-key{bottom:6px;left:6px}}
+.start{padding:clamp(18px,3vw,36px);border-top:3px solid #e92379}.start>small,.finding>small{color:#9f1855;font:650 10px/1.5 ui-monospace,monospace;letter-spacing:.1em}.start h2{font-size:clamp(24px,2.6vw,40px);line-height:1.07;letter-spacing:-.05em;margin:10px 0}.start p{color:#50515a;max-width:52ch}.brief-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.start input,.start select{display:block;width:100%;margin:5px 0 14px}.start button.black{padding:11px 16px}.start #run-status{display:block;margin-top:8px;color:#62646b;letter-spacing:0}.finding{border-left:3px solid #188f72}.finding h2{margin-top:6px}.finding h3{font-size:14px}.sheet summary{cursor:pointer}.profiles,#history-list{margin-top:10px}#history-list button{display:block;width:100%;text-align:left;margin:5px 0}@media(max-width:420px){.brief-pair{grid-template-columns:1fr;gap:0}}
+.start small.model-note{display:block;color:#65626b;font:12px/1.4 system-ui;letter-spacing:0;margin:2px 0 14px}
+
+</style><header class="bar"><strong>SWITCHTRIAL</strong><div class="modes" aria-label="Workspace layout"><button data-view="graph">Graph</button><button data-view="split">Split</button><button data-view="work">Workbench</button></div><small><span class="dot"></span> Ready</small></header>
+<main id="studio" data-view="split"><aside id="canvas-panel"><div class="canvas-title"><h1>Revision tracker · example graph</h1><button id="reset-focus" title="Select the audience node">Reset focus</button></div>
+<svg id="network" viewBox="0 0 660 620" aria-label="Interactive revision tracker example graph"></svg>
+<article class="inspector"><div><strong>Node details</strong><button id="toggle-info" aria-label="Collapse node details" aria-expanded="true">−</button></div><section id="node-fields"><h3 id="node-name"></h3><small id="node-kind"></small><p id="node-note"></p><small id="node-source"></small></section></article>
+<div class="graph-key"><small>EXAMPLE GRAPH</small><div>🟣 Audience　🔵 Action　🟢 Tool　🟠 Constraint</div></div></aside>
+<div id="desk"><div id="tools">
+<p id="storage-note" role="status" hidden>Browser storage is unavailable. Download your work before closing.</p><details id="tool-menu"><summary>Research tools</summary><nav aria-label="Workspace sections"></nav></details>
+<section id="replay" aria-label="Switching rehearsal">
+<article class="sheet start"><small>SWITCHING EXPERIMENT</small><h2>What would get your customer to switch?</h2><p>Change one part of your offer. See which customer scenarios respond and what to test with real people.</p>
+<div class="brief-pair"><label>Your offer<input id="offer-name" maxlength="400" value="Revision tracker"></label><label>Who it’s for<input id="segment" maxlength="220" value="Freelance designers"></label></div>
+<small class="model-note">These labels name your run. The selected change drives the simulation.</small><label for="change-choice">What would you change?</label><select id="change-choice"><option value="effort">Make the first step easier</option><option value="proof">Let people try their own work</option><option value="urgency">Reach people closer to a deadline</option></select>
+<button class="black" id="compare-launch">Compare customer decisions →</button><small id="run-status" role="status"></small></article>
+<article class="sheet finding" id="finding" hidden><small>COMPARISON RESULT</small><h2 id="comparison-note"></h2><p id="changed-example"></p><h3>What to test with customers</h3><p id="next-test"></p><button id="view-why">Inspect the decisions</button></article>
+<details class="sheet"><summary id="history-label">Saved comparisons</summary><div id="history-list"></div></details>
+<details class="sheet"><summary>Explore example customers</summary><div class="profiles">
+<button data-profile="10"><strong>Deadline-driven freelancer</strong><span>Can tolerate setup to resolve an urgent task.</span></button>
+<button data-profile="6"><strong>Cautious evaluator</strong><span>Wants to see how the offer works with real comments.</span></button>
+<button data-profile="1"><strong>Established workflow</strong><span>Already maintains a checklist. Moving work adds friction.</span></button></div></details>
+<details id="params" class="sheet"><summary>Adjust switching assumptions</summary><div class="console"><aside class="module controls"><p class="eyebrow">Offer settings</p><h2>Rehearse a switch</h2>
+<label for="effort">First-use effort</label><select id="effort"><option value="0">One easy step</option><option selected value="1">A few steps</option><option value="2">Move existing work</option></select>
+<label for="proof">Evidence of value</label><select id="proof"><option value="0">Description only</option><option value="1" selected>Worked example</option><option value="2">Try with own work</option></select>
+<label for="urgency">Need to switch</label><select id="urgency"><option value="0">No deadline</option><option selected value="1">A recurring problem</option><option value="2">A pressing deadline</option></select>
+<button class="primary" id="baseline">Set baseline</button></aside>
+<div class="module routes"><div class="map-head"><div><p class="eyebrow">Routing grid</p><h2>Customer journeys</h2></div><small id="journey-count"></small></div>
+<svg id="route-map" viewBox="0 0 560 288" role="img" aria-label="Scenario paths from offer to decision"></svg>
+<div class="legend">● Try offer　 ◆ Ask for proof　 ○ Keep workaround</div>
+<p id="delta" role="status"></p><label for="inspect">Inspect a scenario</label><select id="inspect"></select>
+<div id="reason" aria-live="polite"></div><button id="save-trace">Export comparison</button></div></div></details>
+<details class="module"><summary>Replay a recorded AI decision</summary><p>Two checkpoints evaluated the revision tracker example. Reverse the presentation order to inspect the recorded choice and follow-up response.</p><label for="trace-model">Checkpoint</label><select id="trace-model"></select> <button id="reverse-order">Reverse offer order</button><div id="trace-response" aria-live="polite"></div></details>
+<details class="module"><summary>What drives these paths?</summary><p>The twelve scenarios combine three effort tolerances, two levels of confidence required and two levels of attachment to the current workaround. These are design assumptions. The offer and audience label the run. Only the three settings change the paths. Select a scenario to inspect its calculation.</p><p>Set a baseline, change one setting, then compare the same twelve scenarios. Use the result to pick an assumption for a customer test.</p></details>
+</section>
+
+<section id="brief" hidden><h2>The decision brief</h2><p>Start with the revision tracker example or write your own. Edits stay in this browser. Download the brief to run it through the research pipeline.</p><div id="fields" class="grid"></div><button id="download">Download brief</button> <button id="reset">Restore example</button></section>
+<section id="try" hidden><h2>Try both entry points</h2><p>Both paths turn a designer’s client comments into a checklist. Switch paths to experience the difference. Use fictional comments here. Inputs stay on this page.</p><button id="immediate">A · Paste first</button> <button id="example">B · Example first</button><div class="card" id="surface"></div></section>
+<section id="forecast" hidden><h2>Recorded forecasts</h2><p>Each checkpoint saw the same revision tracker brief twice, with the options reversed. The second prompt asked the same checkpoint to challenge its own prediction.</p><div id="results"></div></section>
+<section id="field" hidden><h2>Compare the forecast with customers</h2><p>Record your own prediction before collecting outcomes. Randomly assign eligible visitors to one version and count each visitor once. Set the recruitment window and stopping rule before launch.</p><div class="card"><label for="pred">Founder forecast</label><select id="pred"><option>A</option><option>B</option><option>Uncertain</option></select> <button id="lock">Record locally</button><p id="stamp"></p></div><div class="grid" id="arms"></div><p aria-live="polite" id="rates"></p><small>Counts are entered manually. Differences are descriptive. No visitors are tracked by this demo.</small></section>
+<section id="study" hidden><div class="eyebrow">Customer experiment</div><h2>Run a field test</h2><p>Use this for a test you can observe yourself. Recruit from the audience in your brief. Once an eligible participant agrees, assign them here and show them their version. Keep participant numbers with your own observation notes.</p>
+<div id="kit-setup" class="card"><h3>Freeze the plan</h3><p>The study takes a snapshot of your current decision brief. Later edits apply to future studies.</p>
+<label for="kit-size">Planned participants per version</label><input id="kit-size" type="number" min="1" max="1000" placeholder="Enter a recruitment target">
+<label for="kit-window">When will recruitment end, and how long can each participant act?</label><textarea id="kit-window" placeholder="For example, recruit until Friday. Observe each participant for 48 hours."></textarea>
+<label for="kit-forecast">Which version do you expect to lead?</label><select id="kit-forecast"><option>Uncertain</option><option>A</option><option>B</option></select> <button id="new-kit">Freeze and create study</button></div>
+<div id="kit-active" hidden><div class="card"><h3 id="kit-question"></h3><details><summary>Frozen study plan</summary><pre id="kit-method"></pre></details><button id="enroll"></button></div>
+<div class="card"><h3>Record an observation</h3><label for="slot">Assigned participant</label><select id="slot"></select><label for="outcome">Observed outcome</label><select id="outcome"><option value="completed">Completed the action</option><option value="did_not_complete">Observation window ended without completion</option><option value="pending">Pending or unknown</option></select> <button id="record-outcome">Save outcome</button></div>
+<div class="card dark"><h3>Observed customer behavior</h3><pre id="kit-counts"></pre><p id="kit-effect"></p></div><button id="archive-kit">Export and close study</button></div>
+<p id="kit-status" role="status"></p><details><summary>Backup and restore</summary><p>One active study lives in this browser. Export regularly. The file contains your brief, assignments and observations.</p><button id="backup-kit">Download study</button><label for="restore-kit">Restore a study file</label><input type="file" id="restore-kit" accept=".json,application/json"></details></section>
+
+</div><aside id="event-log"><small>SESSION LOG</small><div id="events" role="log"></div></aside></div></main>
+<script>
+const demo={"product": "A revision tracker for freelance designers. Import client comments and see which changes remain open.", "audience": "Independent designers managing at least two active client projects. They currently copy comments from email into a checklist.", "moment": "A client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.", "alternative": "Keep the existing email and checklist open. Costs no money and requires no new account.", "decision": "Which experience should the founder offer first to increase the share of visitors who import their own comments?", "A": "A visitor can paste comments immediately. The checklist appears; an account is optional to save it.", "B": "A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.", "metric": "Visitors who import their own comments during the first session, divided by all eligible assigned visitors."}, runs=[{"lock": {"key": "phi", "model": "microsoft/Phi-3.5-mini-instruct", "weight_repository": "itlwas/Phi-3.5-mini-instruct-Q4_K_M-GGUF", "revision": "9881fdb4226059c16d9f7fb007224315f62458a5", "weight_file": "phi-3.5-mini-instruct-q4_k_m.gguf", "weight_sha256": "9c547fc0b8ecc2ff64f11e3180e00f8ba0e823a56c591efd9f1773fe7537a526", "runtime": "llama.cpp b12754"}, "brief": {"product": "A revision tracker for freelance designers. Import client comments and see which changes remain open.", "audience": "Independent designers managing at least two active client projects. They currently copy comments from email into a checklist.", "moment": "A client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.", "alternative": "Keep the existing email and checklist open. Costs no money and requires no new account.", "decision": "Which experience should the founder offer first to increase the share of visitors who import their own comments?", "A": "A visitor can paste comments immediately. The checklist appears; an account is optional to save it.", "B": "A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.", "metric": "Visitors who import their own comments during the first session, divided by all eligible assigned visitors."}, "run": "47322269880", "commit": "c61d01064ecf887ecdf634df6f327dddd5d0366a", "records": [{"order": "AB", "choice": "uncertain", "forecast": {"messages": [{"role": "user", "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nOption Y: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."}], "reply": "U", "usage": {"completion_tokens": 2, "prompt_tokens": 236, "total_tokens": 238, "prompt_tokens_details": {"cached_tokens": 0}}, "errors": []}, "challenge": {"messages": [{"role": "user", "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nOption Y: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."}, {"role": "assistant", "content": "U"}, {"role": "user", "content": "Name one concrete reason this forecast could be wrong for this audience and one observable action that would distinguish the explanations. Use at most 45 words. No invented numbers, quotations or research results."}], "reply": "Reason: Visitors may prefer a more guided experience. Action: Measure click-through rates on the sample checklist (Option Y) versus direct paste option (Option X). Higher rates for Y suggest a preference for guidance.", "usage": {"completion_tokens": 50, "prompt_tokens": 292, "total_tokens": 342, "prompt_tokens_details": {"cached_tokens": 237}}, "errors": []}}, {"order": "BA", "choice": "uncertain", "forecast": {"messages": [{"role": "user", "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nOption Y: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."}], "reply": "U", "usage": {"completion_tokens": 2, "prompt_tokens": 236, "total_tokens": 238, "prompt_tokens_details": {"cached_tokens": 144}}, "errors": []}, "challenge": {"messages": [{"role": "user", "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nOption Y: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."}, {"role": "assistant", "content": "U"}, {"role": "user", "content": "Name one concrete reason this forecast could be wrong for this audience and one observable action that would distinguish the explanations. Use at most 45 words. No invented numbers, quotations or research results."}], "reply": "Reason: Visitors may prefer direct commenting over navigating a sample checklist. Action: Monitor user engagement metrics; higher click-through rates on direct commenting options indicate preference.", "usage": {"completion_tokens": 41, "prompt_tokens": 292, "total_tokens": 333, "prompt_tokens_details": {"cached_tokens": 237}}, "errors": []}}]}, {"lock": {"key": "mistral", "model": "mistralai/Mistral-7B-Instruct-v0.3", "weight_repository": "bartowski/Mistral-7B-Instruct-v0.3-GGUF", "revision": "61fd4167fff3ab01ee1cfe0da183fa27a944db48", "weight_file": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf", "weight_sha256": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6", "runtime": "llama.cpp b12754"}, "brief": {"product": "A revision tracker for freelance designers. Import client comments and see which changes remain open.", "audience": "Independent designers managing at least two active client projects. They currently copy comments from email into a checklist.", "moment": "A client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.", "alternative": "Keep the existing email and checklist open. Costs no money and requires no new account.", "decision": "Which experience should the founder offer first to increase the share of visitors who import their own comments?", "A": "A visitor can paste comments immediately. The checklist appears; an account is optional to save it.", "B": "A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.", "metric": "Visitors who import their own comments during the first session, divided by all eligible assigned visitors."}, "run": "47322269880", "commit": "c61d01064ecf887ecdf634df6f327dddd5d0366a", "records": [{"order": "AB", "choice": "A", "forecast": {"messages": [{"role": "user", "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nOption Y: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."}], "reply": "X", "usage": {"completion_tokens": 2, "prompt_tokens": 224, "total_tokens": 226, "prompt_tokens_details": {"cached_tokens": 0}}, "errors": []}, "challenge": {"messages": [{"role": "user", "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nOption Y: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."}, {"role": "assistant", "content": "X"}, {"role": "user", "content": "Name one concrete reason this forecast could be wrong for this audience and one observable action that would distinguish the explanations. Use at most 45 words. No invented numbers, quotations or research results."}], "reply": "Forecast could be wrong if designers prefer a familiar workflow (Option Y). Distinguishing action: comparing user feedback and feedback forms after launching both options.", "usage": {"completion_tokens": 34, "prompt_tokens": 272, "total_tokens": 306, "prompt_tokens_details": {"cached_tokens": 224}}, "errors": []}}, {"order": "BA", "choice": "B", "forecast": {"messages": [{"role": "user", "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nOption Y: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."}], "reply": "X", "usage": {"completion_tokens": 2, "prompt_tokens": 224, "total_tokens": 226, "prompt_tokens_details": {"cached_tokens": 137}}, "errors": []}, "challenge": {"messages": [{"role": "user", "content": "A revision tracker for freelance designers. Import client comments and see which changes remain open.\nIndependent designers managing at least two active client projects. They currently copy comments from email into a checklist.\nA client sends a second round of comments just before handoff. The designer needs to see whether anything was missed.\nKeep the existing email and checklist open. Costs no money and requires no new account.\nWhich experience should the founder offer first to increase the share of visitors who import their own comments?\nVisitors who import their own comments during the first session, divided by all eligible assigned visitors.\nOption X: A visitor first opens a populated sample checklist. They can then paste their own comments. An account is optional to save it.\nOption Y: A visitor can paste comments immediately. The checklist appears; an account is optional to save it.\nForecast the relative activation rate. Reply X or Y for the option you expect to lead, or U if the evidence is insufficient. There are no user results."}, {"role": "assistant", "content": "X"}, {"role": "user", "content": "Name one concrete reason this forecast could be wrong for this audience and one observable action that would distinguish the explanations. Use at most 45 words. No invented numbers, quotations or research results."}], "reply": "The forecast could be wrong if the audience prefers a clean interface without pre-populated content. Distinguishing action: Visitors who choose the blank checklist over the pre-populated one.", "usage": {"completion_tokens": 42, "prompt_tokens": 272, "total_tokens": 314, "prompt_tokens_details": {"cached_tokens": 224}}, "errors": []}}]}], $=id=>document.getElementById(id), labels={product:'Product',audience:'Ideal customer and current behavior',moment:'Trigger',alternative:'What happens if they skip it?',decision:'Launch decision',A:'Version A',B:'Version B',metric:'Customer action and denominator'};
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}, write=(key,v)=>{try{localStorage.setItem(key,JSON.stringify(v))}catch{$('storage-note').hidden=false}};
+const storedBrief=read('lr-brief',{});let brief=Object.fromEntries(Object.entries(demo).map(([k,value])=>[k,typeof storedBrief?.[k]==='string'?storedBrief[k].slice(0,5000):value]));const same=()=>Object.keys(demo).every(k=>brief[k]===demo[k]);
+function el(tag,txt){const x=document.createElement(tag);x.textContent=txt;return x}
+for(const [k,name] of Object.entries(labels)){const c=el('div',''),l=el('label',name),t=el('textarea','');l.htmlFor=t.id='input-'+k;t.maxLength=5000;t.value=brief[k];t.oninput=()=>{brief[k]=t.value;write('lr-brief',brief);state()};c.append(l,t);$('fields').append(c)}
+for(const [i,[id,name]] of [['replay','Journey replay'],['brief','Decision brief'],['study','Run customer test'],['try','Try the example'],['forecast','Model forecasts'],['field','Field results']].entries()){const b=el('button',name);b.classList.toggle('selected',i===0);b.onclick=()=>{document.querySelectorAll('#tools>section[id]').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('selected',x===b));state()};b.setAttribute('aria-pressed',String(i===0));b.addEventListener('click',()=>document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))));document.querySelector('nav').append(b)}
+$('download').onclick=()=>{const a=el('a','');a.href=URL.createObjectURL(new Blob([JSON.stringify(brief,null,2)],{type:'application/json'}));a.download='decision-brief.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)};
+$('reset').onclick=()=>{brief={...demo};write('lr-brief',brief);for(const k in demo)$('input-'+k).value=brief[k];state()};
+function checklist(lines){const list=el('div','');lines.forEach(line=>{const label=el('label',''),box=el('input','');box.type='checkbox';label.append(box,document.createTextNode(' '+line));list.append(label)});return list}
+function paste(){const s=$('surface');s.replaceChildren(el('h2','Import comments'));const t=el('textarea','');t.setAttribute('aria-label','One client comment per line');t.placeholder='One client comment per line';const b=el('button','Create checklist');b.onclick=()=>{const lines=t.value.split(/\n/).map(x=>x.trim()).filter(Boolean);if(lines.length)s.replaceChildren(el('h2','Your revision checklist'),checklist(lines));else t.focus()};s.append(t,b)}
+$('immediate').onclick=paste;$('example').onclick=()=>{const b=el('button','Import my comments');b.onclick=paste;$('surface').replaceChildren(el('h2','Example revision checklist'),checklist(['Update the cover date','Increase the caption size','Export a print-ready PDF']),b)};paste();
+for(const arm of ['A','B']){const c=el('div','');c.className='card';c.append(el('h2','Version '+arm));for(const [suffix,name] of [['n','Assigned visitors'],['y','Visitors who completed the action']]){const l=el('label',name),t=el('input','');t.id=arm+suffix;l.htmlFor=t.id;t.type='number';t.min=0;t.oninput=()=>{const z=read('lr-results',{});z[JSON.stringify(brief)]=Object.fromEntries(['An','Ay','Bn','By'].map(k=>[k,$(k).value]));write('lr-results',z);rates()};c.append(l,t)}$('arms').append(c)}
+function rates(){const vals=['An','Ay','Bn','By'].map(k=>$(k).value===''?NaN:Number($(k).value));const [a,x,b,y]=vals;$('rates').textContent=vals.every(Number.isInteger)&&a>0&&b>0&&x>=0&&y>=0&&x<=a&&y<=b?'A '+(100*x/a).toFixed(1)+'% · B '+(100*y/b).toFixed(1)+'% · B minus A '+(100*(y/b-x/a)).toFixed(1)+' percentage points.':'Enter valid assigned and completed counts for both versions.'}
+$('lock').onclick=()=>{const z=read('lr-locks',{}),key=JSON.stringify(brief);if(!z[key])z[key]={choice:$('pred').value,time:new Date().toISOString()};write('lr-locks',z);state()};
+function state(){const r=$('results');r.replaceChildren();if(!same())r.append(el('p','Your edited brief has no recorded model run. Restore the example to inspect its forecasts.'));else if(!runs.length)r.append(el('p','No archived model responses are included in this build.'));else for(const run of runs){const c=el('article','');c.className='card';const choices=run.records.map(v=>v.choice);c.append(el('h2',run.lock.model||run.lock.model_id||run.lock.repo_id||run.lock.repo||'Checkpoint'),el('p',choices[0]===choices[1]?'Same judgment in both orders: '+choices[0]:'Order-sensitive forecast: '+choices.join(' / ')));for(const row of run.records){const d=el('details','');d.append(el('summary',row.order.split('').join(' then ')+' · '+row.choice),el('p',row.challenge.reply));c.append(d)}r.append(c)}const key=JSON.stringify(brief),l=read('lr-locks',{})[key];$('lock').disabled=$('pred').disabled=!!l;if(l)$('pred').value=l.choice;$('stamp').textContent=l?'Recorded '+l.choice+' on '+l.time:'No prediction recorded for this brief.';const vals=read('lr-results',{})[key]||{};for(const k of ['An','Ay','Bn','By'])$(k).value=vals[k]??'';rates()}state()
+// Shared by the browser workspace and the private HTTP service.
+const SwitchEngine = (() => {
+  const version='switching/1';
+  const agents=[];
+  for(const tolerance of [0,1,2]) for(const confidence of [1,2]) for(const attachment of [0,1])
+    agents.push(Object.freeze({tolerance,confidence,attachment}));
+  Object.freeze(agents);
+  const outcomes=['Try offer','Ask for proof','Keep workaround'];
+  function verdict(agent,s){
+    const margin=s.urgency+agent.tolerance-s.effort-agent.attachment;
+    return {margin,outcome:margin<0?2:s.proof<agent.confidence?1:0};
+  }
+  function settings(s){
+    const result={};
+    for(const k of ['effort','proof','urgency']){
+      if(!Number.isInteger(s?.[k])||s[k]<0||s[k]>2)throw Error('Settings must be whole numbers from 0 to 2.');
+      result[k]=s[k];
+    }
+    return result;
+  }
+  function run(input){
+    const meta={};
+    for(const k of ['offer','audience']){
+      if(typeof input?.[k]!=='string'||!input[k].trim()||input[k].length>400)throw Error('Enter a short offer and audience.');
+      meta[k]=input[k].trim();
+    }
+    const baseline=settings(input.baseline),current=settings(input.current);
+    const traces=agents.map((a,i)=>({scenario:i+1,...a,before:outcomes[verdict(a,baseline).outcome],after:outcomes[verdict(a,current).outcome]}));
+    return {version,method:'rule-based switching sensitivity',...meta,baseline,current,traces,changed:traces.filter(t=>t.before!==t.after).length};
+  }
+  return {agents,outcomes,verdict,run};
+})();
+if(typeof module==='object' && module.exports)module.exports=SwitchEngine;
+
+// Versioned, portable experiment records. No participant names or contact details.
+const Kit = (() => {
+  const schema = 'launch-rehearsal/field-kit-1';
+  const outcomes = ['unassigned', 'pending', 'completed', 'did_not_complete'];
+  function fieldsMatch(value, keys){
+    return value !== null && typeof value === 'object' && !Array.isArray(value) &&
+      Object.keys(value).length===keys.length && keys.every(key=>Object.hasOwn(value,key));
+  }
+  function validate(k) {
+    if (!fieldsMatch(k,['schema','created','forecast','rows','window','brief']) || typeof k.created !== 'string' || k.created.length>40 || k.schema !== schema || !Array.isArray(k.rows) || k.rows.length < 2 ||
+        k.rows.length > 2000 || k.rows.length % 2 || !Number.isFinite(Date.parse(k.created)) ||
+        !['A','B','Uncertain'].includes(k.forecast)) throw Error('Unrecognized experiment file.');
+    const required = ['audience','metric','decision','product','alternative','moment','A','B'];
+    if(!fieldsMatch(k.brief,required)) throw Error('Invalid brief fields.');
+    for (const s of [...required.map(key => k.brief?.[key]), k.window]) {
+      if (typeof s !== 'string' || !s.trim() || s.length > 5000) throw Error('Complete the brief and observation window (maximum 5,000 characters per field).');
+    }
+    if(k.brief.A.trim() === k.brief.B.trim()) throw Error('Describe two different versions.');
+    let a = 0;
+    k.rows.forEach((r,i) => {
+      if(!fieldsMatch(r,['id','arm','status']) || r.id !== i+1 || !['A','B'].includes(r.arm) || !outcomes.includes(r.status)) throw Error('Invalid assignment or outcome.');
+      a += Number(r.arm === 'A');
+    });
+    if(a !== k.rows.length/2) throw Error('Assignment counts must balance.');
+    return k;
+  }
+  function make(brief, perArm, window, forecast) {
+    if (!Number.isInteger(perArm) || perArm < 1 || perArm > 1000) throw Error('Choose 1 to 1,000 participants per version.');
+    const arms = Array.from({length:perArm*2}, (_,i)=>i<perArm?'A':'B');
+    for(let i=arms.length-1; i>0; i--){
+      // Rejection sampling avoids bias from taking a random integer modulo i+1.
+      const limit=2**32-(2**32%(i+1));
+      let random;
+      do {random=crypto.getRandomValues(new Uint32Array(1))[0]} while(random>=limit);
+      const j=random%(i+1);
+      [arms[i],arms[j]]=[arms[j],arms[i]];
+    }
+    return validate({schema,brief:{...brief},created:new Date().toISOString(),window,forecast,
+      rows:arms.map((arm,i)=>({id:i+1,arm,status:'unassigned'}))});
+  }
+  function counts(k,arm){
+    const rows=k.rows.filter(r=>r.arm===arm);
+    const assigned=rows.filter(r=>r.status!=='unassigned').length;
+    const yes=rows.filter(r=>r.status==='completed').length;
+    const pending=rows.filter(r=>r.status==='pending').length;
+    return {assigned,yes,pending,no:assigned-pending-yes};
+  }
+  return {validate,make,counts};
+})();
+
+(() => {
+  const storageKey='lr-active-field-kit-v1';
+  let active=null, raw=null, blocked=false;
+  function message(text){$('kit-status').textContent=text}
+  function save(next){
+    Kit.validate(next);
+    if(localStorage.getItem(storageKey)!==raw) throw Error('Another tab changed the study. Reload before saving.');
+    const encoded=JSON.stringify(next);
+    localStorage.setItem(storageKey,encoded);
+    raw=encoded; active=next; draw();
+  }
+  function action(fn){return async()=>{try{if(navigator.locks){await navigator.locks.request(storageKey,fn)}else{await fn()}}catch(error){message(error.message)}}}
+  function download(name,body){
+    const a=el('a','');a.download=name;a.href=URL.createObjectURL(new Blob([body],{type:'application/json'}));a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  }
+  function draw(){
+    $('kit-setup').hidden=!!active;
+    $('kit-active').hidden=!active;
+    if(!active)return;
+    $('kit-question').textContent=active.brief.decision;
+    $('kit-method').textContent=[active.brief.audience, 'A — '+active.brief.A, 'B — '+active.brief.B,
+      'Outcome — '+active.brief.metric, 'Observation window — '+active.window, 'Forecast — '+active.forecast].join('\n');
+    const next=active.rows.find(r=>r.status==='unassigned');
+    $('enroll').disabled=!next;
+    $('enroll').textContent=next?'Assign next eligible participant':'Recruitment complete';
+    const selector=$('slot'),previous=selector.value;selector.replaceChildren();
+    for(const r of active.rows.filter(r=>r.status!=='unassigned')){
+      const o=el('option','Participant '+r.id+' · '+r.arm+' · '+r.status.replaceAll('_',' '));o.value=r.id;selector.append(o);
+    }
+    if([...selector.options].some(o=>o.value===previous))selector.value=previous;
+    $('record-outcome').disabled=!selector.options.length;
+    const [a,b]=['A','B'].map(arm=>Kit.counts(active,arm));
+    $('kit-counts').textContent=[a,b].map((s,i)=>'Version '+('AB'[i])+' · '+s.assigned+' assigned · '+s.yes+' completed · '+s.no+' did not complete · '+s.pending+' pending').join('\n');
+    let result='Assign participants to both versions to compare outcomes.';
+    if(a.assigned && b.assigned){
+      const low=100*(b.yes/b.assigned-(a.yes+a.pending)/a.assigned);
+      const high=100*((b.yes+b.pending)/b.assigned-a.yes/a.assigned);
+      result=a.pending||b.pending?'Depending on pending outcomes, B minus A could range from '+low.toFixed(1)+' to '+high.toFixed(1)+' percentage points among assigned participants.':'Observed B minus A: '+low.toFixed(1)+' percentage points among assigned participants.';
+    }
+    $('kit-effect').textContent=result+' Sampling uncertainty is additional. This is a descriptive comparison.';
+  }
+  try{
+    raw=localStorage.getItem(storageKey);
+    if(raw!==null)active=Kit.validate(JSON.parse(raw));draw();
+  }catch{blocked=true;message('Stored study could not be opened. You can download the stored file for recovery.');$('new-kit').disabled=true}
+  $('new-kit').onclick=action(()=>{save(Kit.make(brief,Number($('kit-size').value),$('kit-window').value,$('kit-forecast').value));message('Study created. Export a backup before recruiting.')});
+  $('enroll').onclick=action(()=>{
+    const k=structuredClone(active), r=k.rows.find(x=>x.status==='unassigned');
+    if(!r)return;
+    r.status='pending';save(k);$('slot').value=r.id;
+    message('Participant '+r.id+' is assigned to version '+r.arm+'. Show that version now.');
+  });
+  $('record-outcome').onclick=action(()=>{
+    const k=structuredClone(active),r=k.rows[Number($('slot').value)-1];
+    const value=$('outcome').value;
+    if(!r||r.status==='unassigned')throw Error('Assign the participant first.');
+    if(r.status!=='pending' && r.status!==value && !confirm('Correct this previously recorded outcome?'))return;
+    r.status=value;save(k);message('Saved outcome for participant '+r.id+'.');
+  });
+  $('backup-kit').onclick=action(()=>{if(raw===null)throw Error('Create a study first.');download('launch-rehearsal-study.json',raw)});
+  $('restore-kit').onchange=action(async()=>{
+    const f=$('restore-kit').files[0];$('restore-kit').value='';if(!f)return;
+    if(f.size>1000000)throw Error('Study files must be smaller than 1 MB.');
+    const k=Kit.validate(JSON.parse(await f.text()));
+    if((active||blocked)&&!confirm('Replace this browser’s study with the imported backup?'))return;
+    save(k);blocked=false;message('Restored study and outcomes.');
+  });
+  $('archive-kit').onclick=action(()=>{
+    if(!confirm('Download a backup and clear the active study from this browser?'))return;
+    if(localStorage.getItem(storageKey)!==raw)throw Error('Another tab changed the study. Reload first.');
+    download('launch-rehearsal-study.json',raw);localStorage.removeItem(storageKey);raw=null;active=null;draw();message('Backup downloaded. Ready for a new study.');
+  });
+})();
+
+(() => {
+  const {agents,outcomes,verdict}=SwitchEngine;
+  const settings=()=>({effort:Number($('effort').value),proof:Number($('proof').value),urgency:Number($('urgency').value)});
+  function scenario(i){return 'Scenario '+String(i+1).padStart(2,'0')}
+  for(const [i] of agents.entries()){
+    const o=el('option',scenario(i));o.value=i;$('inspect').append(o);
+  }
+  let baseline=settings();
+  function svg(name,attributes){
+    const node=document.createElementNS('http://www.w3.org/2000/svg',name);
+    for(const [k,v] of Object.entries(attributes))node.setAttribute(k,v);
+    return node;
+  }
+  function draw(){
+    const s=settings(),index=Number($('inspect').value),map=$('route-map');map.replaceChildren();
+    const changed=agents.filter(a=>verdict(a,baseline).outcome!==verdict(a,s).outcome).length;
+    $('delta').textContent=changed+' of 12 scenarios changed destination from baseline.';
+    $('journey-count').textContent='12 RULE-BASED SCENARIOS';
+    const order=agents.map((a,i)=>i).filter(i=>i!==index).concat(index);
+    for(const i of order){
+      const y=25+i*21,out=verdict(agents[i],s).outcome,end=50+out*94;
+      const d='M 18 '+y+' H 85 C 145 '+y+' 145 '+end+' 210 '+end+' H 354';
+      const g=svg('g',{'class':'track t'+out+(i===index?' active':'')});
+      const p=svg('path',{d,fill:'none'});g.append(p,svg('circle',{cx:18,cy:y,r:3}));
+      const pulse=svg('circle',{r:i===index?4:2,'class':'pulse'});
+      pulse.append(svg('animateMotion',{dur:'4s',repeatCount:'indefinite',path:d,begin:(-i*.29)+'s'}));g.append(pulse);
+      g.addEventListener('click',()=>{$('inspect').value=i;draw()});map.append(g);
+    }
+    for(const [i,label] of outcomes.entries()){
+      const count=agents.filter(a=>verdict(a,s).outcome===i).length;
+      const t=svg('text',{x:366,y:55+i*94});t.textContent=label+' · '+count;map.append(t);
+    }
+    const a=agents[index],v=verdict(a,s);
+    $('reason').replaceChildren(el('h3',outcomes[verdict(a,baseline).outcome]+' → '+outcomes[v.outcome]),
+      el('p',v.margin<0?'The cost of switching exceeds the pressure to act.':s.proof<a.confidence?'Switching is feasible, but this scenario needs stronger proof.':'The offer clears both the switching and evidence requirements.'),
+      el('small','Switching margin = need '+s.urgency+' + tolerance '+a.tolerance+' − effort '+s.effort+' − attachment '+a.attachment+' = '+v.margin+'. Evidence '+s.proof+' / required '+a.confidence+'.'));
+  }
+  $('baseline').onclick=()=>{baseline=settings();draw()};
+  for(const key of ['effort','urgency','proof','inspect'])$(key).onchange=draw;
+  $('save-trace').onclick=()=>{
+    let record;
+    try{record=SwitchEngine.run({offer:$('offer-name').value,audience:$('segment').value,baseline,current:settings()})}
+    catch(error){$('delta').textContent=error.message;return}
+    const link=el('a','');link.download='switching-rehearsal.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  let order=0;
+  function showTrace(){
+    const run=runs[Number($('trace-model').value)];
+    const record=run.records[order];
+    $('trace-response').replaceChildren(el('h3',record.order.split('').join(' then ')+' → '+record.choice),
+      el('p','A offers immediate paste. B opens a worked example first.'),el('p',record.challenge.reply),
+      el('small','Archived inference · GitHub run '+run.run));
+  }
+  runs.forEach((run,i)=>{const o=el('option',run.lock.model);o.value=i;$('trace-model').append(o)});
+  $('trace-model').onchange=showTrace;
+  $('reverse-order').onclick=()=>{order=1-order;showTrace()};
+  showTrace();
+  draw();
+})();
+
+(() => {
+  const groups=[
+    ['Freelance designer','Audience',270,325,'Reviews client feedback and tracks requested changes.',[
+      'Solo projects','Client work','Design handoff']],
+    ['Client feedback','Action',108,150,'Comments arrive during review and must become actionable revisions.',[
+      'Feedback round','Client reply','Requested edits']],
+    ['Deadline','Constraint',318,128,'A looming delivery date can make switching workflows more costly.',[
+      'Revision window','Review time','Delivery date']],
+    ['Revision checklist','Tool',507,327,'Tracks open changes in the current workflow.',[
+      'Open tasks','Completed edits','Checklist owner']],
+    ['Worked example','Tool',410,481,'The sample-first version opens an example before asking for client comments.',[
+      'Sample content','Explore checklist','Replace sample']],
+    ['First import','Action',130,469,'The paste-first version opens the input for the designer’s own comments.',[
+      'Paste comments','Create checklist','Mark complete']],
+    ['Email thread','Tool',100,308,'An existing place to keep feedback if the designer skips the offer.',[
+      'Inbox','Reply chain','Search history']],
+    ['Project handoff','Action',268,553,'Review the outstanding changes before delivering the final files.',[
+      'Final review','Deliver files','Close project']]
+  ];
+  const nodes=[],edges=[];
+  groups.forEach(([name,kind,x,y,note,children],i)=>{
+    nodes.push({name,kind,x,y,note,main:true});
+    if(i)edges.push([0,i]);
+  });
+  groups.forEach((g,i)=>g[5].forEach((name,j)=>{
+    const angle=i*1.12+j*2.09,r=39+j*7;
+    const n=nodes.length;nodes.push({name,kind:g[1],x:g[2]+Math.cos(angle)*r,y:g[3]+Math.sin(angle)*r,note:'Illustrative detail linked to '+g[0]+'.'});
+    edges.push([i,n]);if(j===2)edges.push([n,n-1]);
+  }));
+  edges.push([1,6],[2,7],[4,5],[3,7],[3,5]);
+  const svg=$('network'),ns=svg.namespaceURI;
+  function shape(tag,attrs){const s=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))s.setAttribute(k,v);return s}
+  const lines=edges.map(([a,b])=>{
+    const p=nodes[a],q=nodes[b],line=shape('path',{d:'M '+p.x+' '+p.y+' Q '+((p.x+q.x)/2+14)+' '+((p.y+q.y)/2-12)+' '+q.x+' '+q.y});svg.append(line);return line;
+  });
+  function log(msg){const line=el('div',msg);$('events').prepend(line);while($('events').children.length>4)$('events').lastChild.remove()}
+  function select(i){
+    const n=nodes[i];$('node-name').textContent=n.name;$('node-kind').textContent=n.kind;
+    $('node-note').textContent=n.note;$('node-source').textContent='Source · Illustrative launch brief';
+    lines.forEach((line,j)=>line.classList.toggle('linked',edges[j].includes(i)));
+    elements.forEach((e,j)=>{e.classList.toggle('focus-node',j===i);e.setAttribute('aria-pressed',j===i)});
+    $('node-fields').hidden=false;syncInspector();log('Selected node · '+n.name);
+  }
+  function syncInspector(){const closed=$('node-fields').hidden;$('toggle-info').textContent=closed?'+':'−';$('toggle-info').setAttribute('aria-expanded',!closed);$('toggle-info').setAttribute('aria-label',closed?'Expand node details':'Collapse node details')}
+  const elements=nodes.map((n,i)=>{
+    const g=shape('g',{transform:'translate('+n.x+' '+n.y+')',tabindex:0,role:'button','aria-label':n.name,class:n.kind});
+    const title=shape('title',{});title.textContent=n.name;g.append(title,shape('circle',{r:12,class:'hit'}),shape('circle',{r:n.main?5.5:3.8,class:'pin'}));
+    if(n.main){const t=shape('text',{x:10,y:4});t.textContent=n.name;g.append(t)}
+    g.onclick=()=>select(i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(i)}};svg.append(g);return g;
+  });
+  $('toggle-info').onclick=()=>{$('node-fields').hidden=!$('node-fields').hidden;syncInspector()};
+  $('reset-focus').onclick=()=>select(0);
+  const narrow=matchMedia('(max-width:760px)');
+  function view(which){
+    $('studio').dataset.view=which;document.querySelectorAll('[data-view][type=button],.modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===which));
+  }
+  document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>view(b.dataset.view));
+  function initial(){view(narrow.matches?'work':'split')}narrow.addEventListener('change',initial);initial();
+  document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{ $('inspect').value=b.dataset.profile;$('inspect').dispatchEvent(new Event('change'));select(0);log('Inspecting · '+b.firstElementChild.textContent);$('params').open=true;$('reason').scrollIntoView({block:'nearest'})});
+  select(0);
+})();
+
+const RunLedger=(()=>{
+  const server=document.documentElement.dataset.ledger==='server';
+  let opened;
+  function database(){
+    if(!opened)opened=new Promise((resolve,reject)=>{
+      const req=indexedDB.open('switchtrial',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('runs',{keyPath:'id'}).createIndex('created','created');
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>{opened=null;reject(req.error)};
+    });
+    return opened;
+  }
+  async function remote(input){
+    const response=await fetch('/api/runs',input?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}:{});
+    if(!response.ok)throw Error('The local service could not open the run ledger.');
+    return response.json();
+  }
+  async function save(input){
+    if(server)return remote(input);
+    const result=SwitchEngine.run(input);
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(result)));
+    const id=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+    const db=await database();
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('runs','readwrite'),store=tx.objectStore('runs'),request=store.get(id);
+      let record;
+      request.onsuccess=()=>{record=request.result||{id,created:new Date().toISOString(),result};if(!request.result)store.add(record)};
+      tx.oncomplete=()=>resolve(record);tx.onabort=()=>reject(tx.error);
+    });
+  }
+  async function list(){
+    if(server)return remote();
+    const db=await database();
+    return new Promise((resolve,reject)=>{
+      const rows=[],cursor=db.transaction('runs').objectStore('runs').index('created').openCursor(null,'prev');
+      cursor.onsuccess=()=>{const c=cursor.result;if(!c||rows.length===25)return resolve(rows);rows.push(c.value);c.continue()};
+      cursor.onerror=()=>reject(cursor.error);
+    });
+  }
+  return {save,list,server};
+})();
+
+(() => {
+  const presets={
+    effort:{title:'Make the first step easier',value:0,test:'Offer the same proof in both versions. Count who completes the first step when it takes less effort.'},
+    proof:{title:'Let people try their own work',value:2,test:'Keep the setup steps identical. Compare a worked example with a trial using the customer’s own material.'},
+    urgency:{title:'Reach people closer to a deadline',value:2,test:'Record the timing of the need before exposure. Check whether customers closer to a deadline actually try the offer more often.'}
+  };
+  function restore(r){
+    const x=r.result;
+    $('offer-name').value=x.offer;$('segment').value=x.audience;
+    for(const k of Object.keys(x.baseline))$(k).value=x.baseline[k];
+    $('baseline').click();
+    for(const k of Object.keys(x.current))$(k).value=x.current[k];
+    $('effort').dispatchEvent(new Event('change'));
+    const lever=Object.keys(presets).find(k=>x.current[k]!==x.baseline[k]);
+    if(lever)$('change-choice').value=lever;
+    $('comparison-note').textContent=x.changed+' of 12 scenarios changed their decision. These are simulated responses to your assumptions.';
+    $('next-test').textContent=lever?presets[lever].test:'The settings are identical.';
+    const first=x.traces.find(t=>t.before!==t.after);
+    $('changed-example').textContent=first?'For example, scenario '+first.scenario+' moves from “'+first.before+'” to “'+first.after+'”.':'Every scenario keeps its original decision.';
+    $('finding').hidden=false;
+    $('run-status').textContent='Saved · '+new Date(r.created).toLocaleString();
+  }
+  async function history(){
+    const rows=await RunLedger.list();$('history-list').replaceChildren();
+    $('history-label').textContent='Saved comparisons ('+rows.length+(rows.length===25?'+':'')+')';
+    if(!rows.length)$('history-list').append(el('p','Run a comparison to save it here.'));
+    for(const r of rows){
+      const key=Object.keys(presets).find(k=>r.result.baseline[k]!==r.result.current[k]);
+      const b=el('button',r.result.offer+' · '+(presets[key]?.title||'Same settings')+' · '+r.result.changed+'/12');
+      b.onclick=()=>restore(r);$('history-list').append(b);
+    }
+  }
+  $('compare-launch').onclick=async()=>{
+    const b=$('compare-launch'),k=$('change-choice').value;
+    const base={effort:1,proof:1,urgency:1},input={offer:$('offer-name').value,audience:$('segment').value,baseline:base,current:{...base,[k]:presets[k].value}};
+    b.disabled=true;$('run-status').textContent='Saving comparison…';
+    try{restore(await RunLedger.save(input));await history()}catch(error){$('run-status').textContent='Could not save. '+error.message}finally{b.disabled=false}
+  };
+  $('view-why').onclick=()=>{$('params').open=true;$('params').scrollIntoView({block:'start'});$('inspect').focus()};
+  for(const id of ['offer-name','segment','change-choice'])$(id).addEventListener('input',()=>{$('finding').hidden=true;$('run-status').textContent='Ready to compare.'});
+  history().catch(()=>{$('history-label').textContent='Saved comparisons unavailable'});
+})();
+
+</script></html>

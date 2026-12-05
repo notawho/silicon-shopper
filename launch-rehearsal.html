@@ -1,27 +1,31 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Dj/dXjL302uNMaxPy324bk6bEDy1gpaVMXQo0gsmre0='; style-src 'sha256-6UmrXScSnw/RjGGuII7fNIs8dtadvdc5Del9GcM056g='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Launch Rehearsal · Founder workbench</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-518VwWzgOjl95FzgVsKz518Q4BhT6aN0sgT2KmLWY/w='; style-src 'sha256-YGnL/oCfIGX0+MYhWZnLwFuffBKGZf5XnWFAY7NdE5A='; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Switchtrial · Founder workbench</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#172b28;font:16px/1.55 "Inter",system-ui,sans-serif}main,header{max-width:1100px;margin:auto;padding:24px}header{border-bottom:1px solid #a4aaa3;display:flex;justify-content:space-between;align-items:center}header strong,.eyebrow,nav button,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.05em}header strong{font-size:17px}h1{font:500 clamp(44px,7vw,85px)/.98 Georgia,serif;letter-spacing:-.055em;margin:.35em 0 .22em;max-width:830px}h2{font:500 32px/1.05 Georgia,serif;margin:12px 0}p{max-width:72ch}.eyebrow{color:#397367;text-transform:uppercase}.hero{padding:28px 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid #a4aaa3;background:#fffdf6;padding:22px;margin:12px 0}.dark{background:#173c35;color:#f9faf0}.dark .eyebrow{color:#aee3bd}button{font:inherit;cursor:pointer;padding:9px 16px;border:1px solid #547269;background:#fffdf6;color:#173c35}.selected,button:hover{background:#173c35;color:white}nav{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0}label{display:block;font-weight:650;margin:14px 0 4px}textarea,input,select{font:inherit;padding:9px;color:inherit;background:#fffef9;border:1px solid #9aa89f;max-width:100%}textarea{width:100%;min-height:80px}details{margin:10px 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin:32px 0;color:#586a63}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ce672e} [hidden]{display:none!important}@media(max-width:680px){.grid{grid-template-columns:1fr}main,header{padding:16px}}
 :root{color-scheme:light;--line:#e5e5e8;--pink:#e92379;--muted:#62646b}body{margin:0;background:#fafafa;color:#19191b;font:14px/1.45 Inter,system-ui,sans-serif}header.bar{height:53px;max-width:none;background:white;border-bottom:1px solid var(--line);padding:0 20px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.bar strong,.sheet b,.canvas-title h1,.sheet h2,#event-log{font-family:ui-monospace,monospace}.bar strong{font-size:16px}.bar small{justify-self:end}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1d9e76}.modes{background:#f4f4f5;border-radius:6px;padding:3px;display:flex}.modes button{padding:3px 13px;background:transparent;border:1px solid transparent;font:600 12px system-ui}.modes button[aria-pressed=true]{background:white;border-color:#e5e5e5;box-shadow:0 1px 2px #0001}
 #studio{padding:0;max-width:none;display:grid;grid-template-columns:1fr 1fr;height:calc(100dvh - 53px);margin:0}#studio[data-view=graph],#studio[data-view=work]{grid-template-columns:1fr}#studio[data-view=graph] #desk,#studio[data-view=work] #canvas-panel{display:none}#canvas-panel{min-width:0;position:relative;display:flex;flex-direction:column;overflow:hidden;background:white radial-gradient(#dedee3 .8px,transparent .8px);background-size:17px 17px;border-right:1px solid var(--line)}.canvas-title{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:1}.canvas-title h1{font-size:14px;letter-spacing:0;margin:0}.canvas-title button{font-size:11px;padding:4px 9px}#network{height:100%;min-height:0;width:100%}#network path{stroke:#d5d6db;stroke-width:1;fill:none}#network .linked{stroke:var(--pink);stroke-width:1.5}#network g{cursor:pointer}#network .hit{fill:transparent}#network .pin{fill:#3984ed;stroke:white;stroke-width:.9}#network .Audience .pin{fill:#8554bd}#network .Tool .pin{fill:#189478}#network .Constraint .pin{fill:#f59244}#network .focus-node .pin,#network g:focus .pin{fill:var(--pink);stroke:#ffb0ce;stroke-width:3}#network text{paint-order:stroke;stroke:white;stroke-width:5px;fill:#212124;font:600 12px system-ui}.inspector,.graph-key{position:absolute;border:1px solid var(--line);background:#fff;box-shadow:0 3px 12px #20202c0d;border-radius:6px}.inspector{top:61px;right:14px;width:min(220px,42%);padding:12px}.inspector>div{display:flex;justify-content:space-between;align-items:center}.inspector button{padding:0 7px}.inspector h3{margin:10px 0 4px}.inspector p{font-size:12px}.inspector small,.graph-key small{font-size:10px;color:var(--muted)}.graph-key{bottom:14px;left:14px;padding:8px 12px;font-size:11px}.graph-key small{color:#a81b56}
 #desk{min-width:0;min-height:0;display:flex;flex-direction:column}#tools{padding:12px 18px 20px;overflow:auto;flex:1}#tool-menu{margin:0 0 8px;font-size:12px}nav{display:flex;flex-wrap:wrap;margin:10px 0}button,textarea,input,select{font:inherit;background:#fff;color:#202025;border:1px solid #dcdce1;border-radius:5px}button{padding:7px 12px;cursor:pointer}button:hover,.selected{background:#f0f0f3;color:#17171a}button:focus-visible,summary:focus-visible,g:focus-visible{outline:2px solid #753cce}button.black,.primary{background:#111;color:white;font-weight:600}.sheet,.module,.card{border:1px solid var(--line);border-radius:7px;background:white;color:inherit;padding:16px;margin:0 0 12px;box-shadow:0 2px 6px #00000004}.sheet h2,h2{font:650 17px/1.3 system-ui;letter-spacing:-.025em;margin:0 0 14px}.sheet h2 b{margin-right:8px}.sheet dl{display:grid;grid-template-columns:auto 1fr;background:#f7f7f8;margin:0}.sheet dt,.sheet dd{padding:7px 10px;border-bottom:1px solid white;margin:0}.sheet dt{color:#626268}.profiles{display:grid;gap:6px}.profiles button{display:grid;text-align:left;padding:9px 14px}.profiles span{font-size:12px;color:var(--muted)}.sheet dl+button{margin-top:12px}#comparison-note:empty{display:none}#event-log{padding:10px 18px;min-height:70px;max-height:106px;background:#111;color:#ececef;font-size:11px;overflow:auto}#event-log small{font-size:9px;color:#bbbcc2}.console{margin-top:12px}.controls input,.controls textarea,.controls select{width:100%}.controls button{margin-top:8px}.dark{background:#f2f2f5;color:#222}.map-head small,.legend{color:var(--muted);font:11px monospace}.eyebrow{color:#6a3b79}#route-map{width:100%}.track{fill:currentColor;stroke:currentColor;color:#46876d;opacity:.6}.t1{color:#c27916}.t2{color:#5578c5}.track.active{opacity:1;stroke-width:3}.map-head h2{margin-bottom:0}.module summary,.sheet summary{font-weight:600}details.module{margin-top:10px}p,dd,small{overflow-wrap:anywhere}@media(prefers-reduced-motion:reduce){.pulse{display:none}}@media(max-width:760px){header.bar{padding:0 8px;grid-template-columns:1fr auto}.bar small,.modes [data-view=split]{display:none}.modes button{padding:5px 8px}.bar strong{font-size:13px}#tools{padding:8px}#studio{grid-template-columns:1fr}.inspector{top:52px}.graph-key{bottom:6px;left:6px}}
+.start{padding:clamp(18px,3vw,36px);border-top:3px solid #e92379}.start>small,.finding>small{color:#9f1855;font:650 10px/1.5 ui-monospace,monospace;letter-spacing:.1em}.start h2{font-size:clamp(24px,2.6vw,40px);line-height:1.07;letter-spacing:-.05em;margin:10px 0}.start p{color:#50515a;max-width:52ch}.brief-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.start input,.start select{display:block;width:100%;margin:5px 0 14px}.start button.black{padding:11px 16px}.start #run-status{display:block;margin-top:8px;color:#62646b;letter-spacing:0}.finding{border-left:3px solid #188f72}.finding h2{margin-top:6px}.finding h3{font-size:14px}.sheet summary{cursor:pointer}.profiles,#history-list{margin-top:10px}#history-list button{display:block;width:100%;text-align:left;margin:5px 0}@media(max-width:420px){.brief-pair{grid-template-columns:1fr;gap:0}}
+.start small.model-note{display:block;color:#65626b;font:12px/1.4 system-ui;letter-spacing:0;margin:2px 0 14px}
 
-</style><header class="bar"><strong>LAUNCH REHEARSAL</strong><div class="modes" aria-label="Workspace layout"><button data-view="graph">Graph</button><button data-view="split">Split</button><button data-view="work">Workbench</button></div><small><span class="dot"></span> Ready</small></header>
-<main id="studio" data-view="split"><aside id="canvas-panel"><div class="canvas-title"><h1>Customer relationship graph</h1><button id="reset-focus" title="Select the audience node">Reset focus</button></div>
+</style><header class="bar"><strong>SWITCHTRIAL</strong><div class="modes" aria-label="Workspace layout"><button data-view="graph">Graph</button><button data-view="split">Split</button><button data-view="work">Workbench</button></div><small><span class="dot"></span> Ready</small></header>
+<main id="studio" data-view="split"><aside id="canvas-panel"><div class="canvas-title"><h1>Revision tracker · example graph</h1><button id="reset-focus" title="Select the audience node">Reset focus</button></div>
 <svg id="network" viewBox="0 0 660 620" aria-label="Interactive revision tracker example graph"></svg>
 <article class="inspector"><div><strong>Node details</strong><button id="toggle-info" aria-label="Collapse node details" aria-expanded="true">−</button></div><section id="node-fields"><h3 id="node-name"></h3><small id="node-kind"></small><p id="node-note"></p><small id="node-source"></small></section></article>
 <div class="graph-key"><small>EXAMPLE GRAPH</small><div>🟣 Audience　🔵 Action　🟢 Tool　🟠 Constraint</div></div></aside>
 <div id="desk"><div id="tools">
 <p id="storage-note" role="status" hidden>Browser storage is unavailable. Download your work before closing.</p><details id="tool-menu"><summary>Research tools</summary><nav aria-label="Workspace sections"></nav></details>
 <section id="replay" aria-label="Switching rehearsal">
-<article class="sheet"><h2><b>01</b> Launch brief</h2><dl><dt>Offer</dt><dd>Revision tracker</dd><dt>Audience</dt><dd>Freelance designers</dd></dl></article>
-<article class="sheet"><h2><b>02</b> Customer scenarios</h2><div class="profiles">
+<article class="sheet start"><small>SWITCHING EXPERIMENT</small><h2>What would get your customer to switch?</h2><p>Change one part of your offer. See which customer scenarios respond and what to test with real people.</p>
+<div class="brief-pair"><label>Your offer<input id="offer-name" maxlength="400" value="Revision tracker"></label><label>Who it’s for<input id="segment" maxlength="220" value="Freelance designers"></label></div>
+<small class="model-note">These labels name your run. The selected change drives the simulation.</small><label for="change-choice">What would you change?</label><select id="change-choice"><option value="effort">Make the first step easier</option><option value="proof">Let people try their own work</option><option value="urgency">Reach people closer to a deadline</option></select>
+<button class="black" id="compare-launch">Compare customer decisions →</button><small id="run-status" role="status"></small></article>
+<article class="sheet finding" id="finding" hidden><small>COMPARISON RESULT</small><h2 id="comparison-note"></h2><p id="changed-example"></p><h3>What to test with customers</h3><p id="next-test"></p><button id="view-why">Inspect the decisions</button></article>
+<details class="sheet"><summary id="history-label">Saved comparisons</summary><div id="history-list"></div></details>
+<details class="sheet"><summary>Explore example customers</summary><div class="profiles">
 <button data-profile="10"><strong>Deadline-driven freelancer</strong><span>Can tolerate setup to resolve an urgent task.</span></button>
 <button data-profile="6"><strong>Cautious evaluator</strong><span>Wants to see how the offer works with real comments.</span></button>
-<button data-profile="1"><strong>Established workflow</strong><span>Already maintains a checklist. Moving work adds friction.</span></button></div></article>
-<article class="sheet"><h2><b>03</b> Compare first experience</h2><dl><dt>A</dt><dd>Paste client comments</dd><dt>B</dt><dd>Explore a sample checklist</dd></dl><button class="black" id="compare-launch">Replay comparison</button><p id="comparison-note" role="status"></p></article>
+<button data-profile="1"><strong>Established workflow</strong><span>Already maintains a checklist. Moving work adds friction.</span></button></div></details>
 <details id="params" class="sheet"><summary>Adjust switching assumptions</summary><div class="console"><aside class="module controls"><p class="eyebrow">Offer settings</p><h2>Rehearse a switch</h2>
-<label for="offer-name">Your offer</label><textarea id="offer-name" maxlength="400" rows="2">Turn client comments into a revision checklist.</textarea>
-<label for="segment">Target customer</label><input id="segment" maxlength="220" value="Freelance designers">
 <label for="effort">First-use effort</label><select id="effort"><option value="0">One easy step</option><option selected value="1">A few steps</option><option value="2">Move existing work</option></select>
 <label for="proof">Evidence of value</label><select id="proof"><option value="0">Description only</option><option value="1" selected>Worked example</option><option value="2">Try with own work</option></select>
 <label for="urgency">Need to switch</label><select id="urgency"><option value="0">No deadline</option><option selected value="1">A recurring problem</option><option value="2">A pressing deadline</option></select>
@@ -66,6 +70,40 @@ for(const arm of ['A','B']){const c=el('div','');c.className='card';c.append(el(
 function rates(){const vals=['An','Ay','Bn','By'].map(k=>$(k).value===''?NaN:Number($(k).value));const [a,x,b,y]=vals;$('rates').textContent=vals.every(Number.isInteger)&&a>0&&b>0&&x>=0&&y>=0&&x<=a&&y<=b?'A '+(100*x/a).toFixed(1)+'% · B '+(100*y/b).toFixed(1)+'% · B minus A '+(100*(y/b-x/a)).toFixed(1)+' percentage points.':'Enter valid assigned and completed counts for both versions.'}
 $('lock').onclick=()=>{const z=read('lr-locks',{}),key=JSON.stringify(brief);if(!z[key])z[key]={choice:$('pred').value,time:new Date().toISOString()};write('lr-locks',z);state()};
 function state(){const r=$('results');r.replaceChildren();if(!same())r.append(el('p','Your edited brief has no recorded model run. Restore the example to inspect its forecasts.'));else if(!runs.length)r.append(el('p','No archived model responses are included in this build.'));else for(const run of runs){const c=el('article','');c.className='card';const choices=run.records.map(v=>v.choice);c.append(el('h2',run.lock.model||run.lock.model_id||run.lock.repo_id||run.lock.repo||'Checkpoint'),el('p',choices[0]===choices[1]?'Same judgment in both orders: '+choices[0]:'Order-sensitive forecast: '+choices.join(' / ')));for(const row of run.records){const d=el('details','');d.append(el('summary',row.order.split('').join(' then ')+' · '+row.choice),el('p',row.challenge.reply));c.append(d)}r.append(c)}const key=JSON.stringify(brief),l=read('lr-locks',{})[key];$('lock').disabled=$('pred').disabled=!!l;if(l)$('pred').value=l.choice;$('stamp').textContent=l?'Recorded '+l.choice+' on '+l.time:'No prediction recorded for this brief.';const vals=read('lr-results',{})[key]||{};for(const k of ['An','Ay','Bn','By'])$(k).value=vals[k]??'';rates()}state()
+// Shared by the browser workspace and the private HTTP service.
+const SwitchEngine = (() => {
+  const version='switching/1';
+  const agents=[];
+  for(const tolerance of [0,1,2]) for(const confidence of [1,2]) for(const attachment of [0,1])
+    agents.push(Object.freeze({tolerance,confidence,attachment}));
+  Object.freeze(agents);
+  const outcomes=['Try offer','Ask for proof','Keep workaround'];
+  function verdict(agent,s){
+    const margin=s.urgency+agent.tolerance-s.effort-agent.attachment;
+    return {margin,outcome:margin<0?2:s.proof<agent.confidence?1:0};
+  }
+  function settings(s){
+    const result={};
+    for(const k of ['effort','proof','urgency']){
+      if(!Number.isInteger(s?.[k])||s[k]<0||s[k]>2)throw Error('Settings must be whole numbers from 0 to 2.');
+      result[k]=s[k];
+    }
+    return result;
+  }
+  function run(input){
+    const meta={};
+    for(const k of ['offer','audience']){
+      if(typeof input?.[k]!=='string'||!input[k].trim()||input[k].length>400)throw Error('Enter a short offer and audience.');
+      meta[k]=input[k].trim();
+    }
+    const baseline=settings(input.baseline),current=settings(input.current);
+    const traces=agents.map((a,i)=>({scenario:i+1,...a,before:outcomes[verdict(a,baseline).outcome],after:outcomes[verdict(a,current).outcome]}));
+    return {version,method:'rule-based switching sensitivity',...meta,baseline,current,traces,changed:traces.filter(t=>t.before!==t.after).length};
+  }
+  return {agents,outcomes,verdict,run};
+})();
+if(typeof module==='object' && module.exports)module.exports=SwitchEngine;
+
 // Versioned, portable experiment records. No participant names or contact details.
 const Kit = (() => {
   const schema = 'launch-rehearsal/field-kit-1';
@@ -192,15 +230,7 @@ const Kit = (() => {
 })();
 
 (() => {
-  const agents=[];
-  for(const tolerance of [0,1,2]) for(const confidence of [1,2]) for(const attachment of [0,1])
-    agents.push({tolerance,confidence,attachment});
-  const outcomes=['Try offer','Ask for proof','Keep workaround'];
-  function verdict(agent,s){
-    const margin=s.urgency+agent.tolerance-s.effort-agent.attachment;
-    const outcome=margin<0?2:s.proof<agent.confidence?1:0;
-    return {margin,outcome};
-  }
+  const {agents,outcomes,verdict}=SwitchEngine;
   const settings=()=>({effort:Number($('effort').value),proof:Number($('proof').value),urgency:Number($('urgency').value)});
   function scenario(i){return 'Scenario '+String(i+1).padStart(2,'0')}
   for(const [i] of agents.entries()){
@@ -239,8 +269,9 @@ const Kit = (() => {
   $('baseline').onclick=()=>{baseline=settings();draw()};
   for(const key of ['effort','urgency','proof','inspect'])$(key).onchange=draw;
   $('save-trace').onclick=()=>{
-    const current=settings(),record={version:1,method:'rule-based switching sensitivity',offer:$('offer-name').value,audience:$('segment').value,baseline,current,
-      traces:agents.map((a,i)=>({scenario:i+1,...a,before:outcomes[verdict(a,baseline).outcome],after:outcomes[verdict(a,current).outcome]}))};
+    let record;
+    try{record=SwitchEngine.run({offer:$('offer-name').value,audience:$('segment').value,baseline,current:settings()})}
+    catch(error){$('delta').textContent=error.message;return}
     const link=el('a','');link.download='switching-rehearsal.json';link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
   };
   let order=0;
@@ -317,13 +348,92 @@ const Kit = (() => {
   document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>view(b.dataset.view));
   function initial(){view(narrow.matches?'work':'split')}narrow.addEventListener('change',initial);initial();
   document.querySelectorAll('[data-profile]').forEach(b=>b.onclick=()=>{ $('inspect').value=b.dataset.profile;$('inspect').dispatchEvent(new Event('change'));select(0);log('Inspecting · '+b.firstElementChild.textContent);$('params').open=true;$('reason').scrollIntoView({block:'nearest'})});
-  $('compare-launch').onclick=()=>{
-    $('effort').value='1';$('proof').value='1';$('baseline').click();
-    $('effort').value='0';$('proof').value='2';$('effort').dispatchEvent(new Event('change'));
-    $('comparison-note').textContent=$('delta').textContent+' Sample first → paste first. Assumed effort falls from 1 to 0 and evidence rises from 1 to 2.';
-    log('Rule-based replay · '+$('delta').textContent);select(5);
-  };
   select(0);
+})();
+
+const RunLedger=(()=>{
+  const server=document.documentElement.dataset.ledger==='server';
+  let opened;
+  function database(){
+    if(!opened)opened=new Promise((resolve,reject)=>{
+      const req=indexedDB.open('switchtrial',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('runs',{keyPath:'id'}).createIndex('created','created');
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>{opened=null;reject(req.error)};
+    });
+    return opened;
+  }
+  async function remote(input){
+    const response=await fetch('/api/runs',input?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input)}:{});
+    if(!response.ok)throw Error('The local service could not open the run ledger.');
+    return response.json();
+  }
+  async function save(input){
+    if(server)return remote(input);
+    const result=SwitchEngine.run(input);
+    const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(result)));
+    const id=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+    const db=await database();
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('runs','readwrite'),store=tx.objectStore('runs'),request=store.get(id);
+      let record;
+      request.onsuccess=()=>{record=request.result||{id,created:new Date().toISOString(),result};if(!request.result)store.add(record)};
+      tx.oncomplete=()=>resolve(record);tx.onabort=()=>reject(tx.error);
+    });
+  }
+  async function list(){
+    if(server)return remote();
+    const db=await database();
+    return new Promise((resolve,reject)=>{
+      const rows=[],cursor=db.transaction('runs').objectStore('runs').index('created').openCursor(null,'prev');
+      cursor.onsuccess=()=>{const c=cursor.result;if(!c||rows.length===25)return resolve(rows);rows.push(c.value);c.continue()};
+      cursor.onerror=()=>reject(cursor.error);
+    });
+  }
+  return {save,list,server};
+})();
+
+(() => {
+  const presets={
+    effort:{title:'Make the first step easier',value:0,test:'Offer the same proof in both versions. Count who completes the first step when it takes less effort.'},
+    proof:{title:'Let people try their own work',value:2,test:'Keep the setup steps identical. Compare a worked example with a trial using the customer’s own material.'},
+    urgency:{title:'Reach people closer to a deadline',value:2,test:'Record the timing of the need before exposure. Check whether customers closer to a deadline actually try the offer more often.'}
+  };
+  function restore(r){
+    const x=r.result;
+    $('offer-name').value=x.offer;$('segment').value=x.audience;
+    for(const k of Object.keys(x.baseline))$(k).value=x.baseline[k];
+    $('baseline').click();
+    for(const k of Object.keys(x.current))$(k).value=x.current[k];
+    $('effort').dispatchEvent(new Event('change'));
+    const lever=Object.keys(presets).find(k=>x.current[k]!==x.baseline[k]);
+    if(lever)$('change-choice').value=lever;
+    $('comparison-note').textContent=x.changed+' of 12 scenarios changed their decision. These are simulated responses to your assumptions.';
+    $('next-test').textContent=lever?presets[lever].test:'The settings are identical.';
+    const first=x.traces.find(t=>t.before!==t.after);
+    $('changed-example').textContent=first?'For example, scenario '+first.scenario+' moves from “'+first.before+'” to “'+first.after+'”.':'Every scenario keeps its original decision.';
+    $('finding').hidden=false;
+    $('run-status').textContent='Saved · '+new Date(r.created).toLocaleString();
+  }
+  async function history(){
+    const rows=await RunLedger.list();$('history-list').replaceChildren();
+    $('history-label').textContent='Saved comparisons ('+rows.length+(rows.length===25?'+':'')+')';
+    if(!rows.length)$('history-list').append(el('p','Run a comparison to save it here.'));
+    for(const r of rows){
+      const key=Object.keys(presets).find(k=>r.result.baseline[k]!==r.result.current[k]);
+      const b=el('button',r.result.offer+' · '+(presets[key]?.title||'Same settings')+' · '+r.result.changed+'/12');
+      b.onclick=()=>restore(r);$('history-list').append(b);
+    }
+  }
+  $('compare-launch').onclick=async()=>{
+    const b=$('compare-launch'),k=$('change-choice').value;
+    const base={effort:1,proof:1,urgency:1},input={offer:$('offer-name').value,audience:$('segment').value,baseline:base,current:{...base,[k]:presets[k].value}};
+    b.disabled=true;$('run-status').textContent='Saving comparison…';
+    try{restore(await RunLedger.save(input));await history()}catch(error){$('run-status').textContent='Could not save. '+error.message}finally{b.disabled=false}
+  };
+  $('view-why').onclick=()=>{$('params').open=true;$('params').scrollIntoView({block:'start'});$('inspect').focus()};
+  for(const id of ['offer-name','segment','change-choice'])$(id).addEventListener('input',()=>{$('finding').hidden=true;$('run-status').textContent='Ready to compare.'});
+  history().catch(()=>{$('history-label').textContent='Saved comparisons unavailable'});
 })();
 
 </script></html>
