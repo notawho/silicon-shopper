@@ -20,3 +20,7 @@ for(const n of [0,1.5,NaN,1001])assert.throws(()=>kit.make(brief,n,'one day','A'
 assert.throws(()=>kit.make({...brief,B:brief.A},1,'one day','A'));
 assert.throws(()=>kit.make(brief,1,'','A'));
 console.log('Assignment, round-trip, missing outcome and invalid input checks passed.');
+const source=kit.make(brief,1,'one day','A');
+assert.throws(()=>kit.validate({...source,unexpected:'field'}));
+assert.throws(()=>kit.validate({...source,rows:[null,null]}));
+assert.throws(()=>kit.validate({...source,brief:{...brief,decision:'a'.repeat(5001)}}));

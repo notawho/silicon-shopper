@@ -2,18 +2,23 @@
 const Kit = (() => {
   const schema = 'launch-rehearsal/field-kit-1';
   const outcomes = ['unassigned', 'pending', 'completed', 'did_not_complete'];
+  function fieldsMatch(value, keys){
+    return value !== null && typeof value === 'object' && !Array.isArray(value) &&
+      Object.keys(value).length===keys.length && keys.every(key=>Object.hasOwn(value,key));
+  }
   function validate(k) {
-    if (!k || k.schema !== schema || !Array.isArray(k.rows) || k.rows.length < 2 ||
+    if (!fieldsMatch(k,['schema','created','forecast','rows','window','brief']) || typeof k.created !== 'string' || k.created.length>40 || k.schema !== schema || !Array.isArray(k.rows) || k.rows.length < 2 ||
         k.rows.length > 2000 || k.rows.length % 2 || !Number.isFinite(Date.parse(k.created)) ||
         !['A','B','Uncertain'].includes(k.forecast)) throw Error('Unrecognized experiment file.');
     const required = ['audience','metric','decision','product','alternative','moment','A','B'];
+    if(!fieldsMatch(k.brief,required)) throw Error('Invalid brief fields.');
     for (const s of [...required.map(key => k.brief?.[key]), k.window]) {
       if (typeof s !== 'string' || !s.trim() || s.length > 5000) throw Error('Complete the brief and observation window (maximum 5,000 characters per field).');
     }
     if(k.brief.A.trim() === k.brief.B.trim()) throw Error('Describe two different versions.');
     let a = 0;
     k.rows.forEach((r,i) => {
-      if(r.id !== i+1 || !['A','B'].includes(r.arm) || !outcomes.includes(r.status)) throw Error('Invalid assignment or outcome.');
+      if(!fieldsMatch(r,['id','arm','status']) || r.id !== i+1 || !['A','B'].includes(r.arm) || !outcomes.includes(r.status)) throw Error('Invalid assignment or outcome.');
       a += Number(r.arm === 'A');
     });
     if(a !== k.rows.length/2) throw Error('Assignment counts must balance.');

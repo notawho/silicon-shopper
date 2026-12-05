@@ -11,6 +11,22 @@ try:
     browser.get((Path(__file__).parent / "launch-rehearsal.html").resolve().as_uri())
     id_ = lambda name: browser.find_element(By.ID, name)
     tab = lambda name: browser.find_element(By.XPATH, f"//nav/button[text()='{name}']").click()
+    assert id_("route-map").is_displayed()
+    from selenium.webdriver.support.ui import Select
+    Select(id_("effort")).select_by_value("2")
+    assert not id_("delta").text.startswith("0 of")
+    id_("baseline").click()
+    assert id_("delta").text.startswith("0 of")
+    Select(id_("inspect")).select_by_value("11")
+    assert "Switching margin" in id_("reason").text
+    assert "connect-src 'none'" in browser.find_element(By.CSS_SELECTOR, 'meta[http-equiv]').get_attribute("content")
+    browser.find_element(By.XPATH,"//summary[text()='Replay a recorded AI decision']").click()
+    before=id_("trace-response").text
+    id_("reverse-order").click()
+    assert id_("trace-response").text!=before
+    browser.set_window_size(390,844)
+    assert browser.execute_script("return document.documentElement.scrollWidth <= innerWidth")
+    browser.set_window_size(1200,900)
     tab("Try the example")
     id_("example").click()
     assert len(id_("surface").find_elements(By.CSS_SELECTOR, "input[type=checkbox]")) == 3

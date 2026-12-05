@@ -1,0 +1,16 @@
+<section id="replay" aria-label="Switching rehearsal">
+<div class="console"><aside class="module controls"><p class="eyebrow">Offer settings</p><h2>Rehearse a switch</h2>
+<label for="offer-name">Your offer</label><textarea id="offer-name" maxlength="400" rows="2">Turn client comments into a revision checklist.</textarea>
+<label for="segment">Target customer</label><input id="segment" maxlength="220" value="Freelance designers">
+<label for="effort">First-use effort</label><select id="effort"><option value="0">One easy step</option><option selected value="1">A few steps</option><option value="2">Move existing work</option></select>
+<label for="proof">Evidence of value</label><select id="proof"><option value="0">Description only</option><option value="1" selected>Worked example</option><option value="2">Try with own work</option></select>
+<label for="urgency">Need to switch</label><select id="urgency"><option value="0">No deadline</option><option selected value="1">A recurring problem</option><option value="2">A pressing deadline</option></select>
+<button class="primary" id="baseline">Set baseline</button></aside>
+<div class="module routes"><div class="map-head"><div><p class="eyebrow">Routing grid</p><h2>Customer journeys</h2></div><small id="journey-count"></small></div>
+<svg id="route-map" viewBox="0 0 560 288" role="img" aria-label="Scenario paths from offer to decision"></svg>
+<div class="legend">● Try offer　 ◆ Ask for proof　 ○ Keep workaround</div>
+<p id="delta" role="status"></p><label for="inspect">Inspect a scenario</label><select id="inspect"></select>
+<div id="reason" aria-live="polite"></div><button id="save-trace">Export comparison</button></div></div>
+<details class="module"><summary>Replay a recorded AI decision</summary><p>Two checkpoints evaluated the revision tracker example. Reverse the presentation order to inspect the recorded choice and follow-up response.</p><label for="trace-model">Checkpoint</label><select id="trace-model"></select> <button id="reverse-order">Reverse offer order</button><div id="trace-response" aria-live="polite"></div></details>
+<details class="module"><summary>What drives these paths?</summary><p>The twelve scenarios combine three effort tolerances, two levels of confidence required and two levels of attachment to the current workaround. These are design assumptions. The offer and audience label the run. Only the three settings change the paths. Select a scenario to inspect its calculation.</p><p>Set a baseline, change one setting, then compare the same twelve scenarios. Use the result to pick an assumption for a customer test.</p></details>
+</section>
